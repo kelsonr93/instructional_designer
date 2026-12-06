@@ -927,6 +927,7 @@ ${reflect("ask","What question do you want to bring to the live session?","")}`}
 </ol>
 <p class="small"><b>Who to go to:</b> RSS for New Accounts questions · Deposit Servicing for CoT questions · A qualified NMLS loan officer for loans. HawaiiUSA's CoT covers deposit accounts only, not loans secured by real property, such as home equity loans.</p></div>
 <div class="btn-row no-print"><button type="button" class="btn" id="copy">Copy the checklist</button><span id="copy-status" role="status" class="small muted"></span></div>
+<div class="callout sage"><strong>One last step</strong>Select <b>Finish course</b> below to record your completion.</div>
 <h3>Learn more</h3>
 <p>Want to go deeper? These optional resources reinforce what you practiced. Each one opens in a new tab.</p>
 <ul class="resources">
@@ -1027,7 +1028,88 @@ $next.addEventListener("click",()=>{
     const tgt=gateTarget(left[0]); if(tgt){ tgt.scrollIntoView({block:"center",behavior:document.body.classList.contains("reduce-motion")?"auto":"smooth"}); tgt.focus({preventScroll:true}); }
     return;
   }
-  if(store.i<S.length-1) go(store.i+1); else { store.done=true; save(); $count.textContent="Course complete. Nice work!"; } });
+  if(store.i<S.length-1) go(store.i+1); else finishCourse(); });
+
+/* ---------------- LMS completion (SCORM 2004 via Parta) ----------------
+   Parta wraps this file in a player that provides a SCORM bridge (API_1484_11)
+   in a parent window and listens for {type:"complete"}. We report completion only
+   when the learner selects Finish course and every gated activity is done. */
+function allDone(){ return S.every((s,k)=>unmet(k).length===0); }
+function findScorm(){
+  let w=window;
+  for(let n=0;n<10&&w;n++){
+    try{ if(w.API_1484_11) return w.API_1484_11; }catch(e){}
+    let p=null; try{ p=w.parent; }catch(e){}
+    if(!p||p===w) break; w=p;
+  }
+  return null;
+}
+function reportComplete(){
+  let ok=false;
+  const api=findScorm();
+  if(api){
+    try{ api.Initialize(""); }catch(e){}
+    try{ api.SetValue("cmi.completion_status","completed"); api.SetValue("cmi.success_status","passed"); api.Commit(""); ok=true; }catch(e){}
+  }
+  try{ if(window.parent&&window.parent!==window){ window.parent.postMessage({type:"complete"},"*"); ok=true; } }catch(e){}
+  setTimeout(releasePartaBlock,300);
+  return ok;
+}
+/* Parta counts a page block toward course progress only after its end marker scrolls into
+   view. Our block is position:fixed (so the course fills the screen), which hides that marker
+   from Parta. On completion, put the block back in normal flow at the same full-screen size
+   so Parta records it as viewed and sends 100% / completed to the LMS. */
+function releasePartaBlock(){
+  try{
+    let w=window, frame=null;
+    for(let n=0;n<4;n++){                       // course -> Parta wrapper -> Parta player
+      const f=w.frameElement; if(!f) break;
+      frame=f; w=f.ownerDocument.defaultView;
+      if(w.document.querySelector("[data-element-id]")) break;
+    }
+    if(!frame) return;
+    const doc=frame.ownerDocument, view=doc.defaultView;
+    let el=frame, prev=null;
+    while(el&&el!==doc.body){
+      if(view.getComputedStyle(el).position==="fixed"){
+        el.style.setProperty("position","relative","important");
+        el.style.setProperty("flex-grow","1");
+        el.style.setProperty("flex-direction","column");
+        if(prev) prev.style.setProperty("flex-grow","1");
+        return;
+      }
+      prev=el; el=el.parentElement;
+    }
+  }catch(e){}
+}
+/* External links: Parta's SCORM wrapper sandboxes this frame without allow-popups,
+   so open new tabs through the nearest window that is allowed to. */
+function openExternal(url){
+  let w=window;
+  for(let n=0;n<10&&w;n++){
+    try{ const t=w.open(url,"_blank"); if(t){ try{ t.opener=null; }catch(e){} return true; } }catch(e){}
+    let p=null; try{ p=w.parent; }catch(e){}
+    if(!p||p===w) break; w=p;
+  }
+  return false;
+}
+document.addEventListener("click",e=>{
+  const a=e.target.closest&&e.target.closest('a[target="_blank"]');
+  if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey) return;
+  e.preventDefault();
+  if(openExternal(a.href)) return;
+  let st=a.closest("ul")&&a.closest("ul").nextElementSibling;
+  if(!st||!st.classList.contains("link-status")){ st=document.createElement("p"); st.className="link-status small"; st.setAttribute("role","status"); a.closest("ul").after(st); }
+  st.textContent="Your system blocked the new tab. Copy this address into your browser: "+a.href;
+});
+function finishCourse(){
+  const g=document.getElementById("gate");
+  if(!allDone()){ const k=reachable(); g.className="gate warn"; g.textContent="A few activities are still open. Taking you to the first one."; go(k); return; }
+  store.done=true; save();
+  reportComplete();
+  g.className="gate ok"; g.textContent="✓ Course complete. Your completion is recorded, and you can close this window.";
+  $count.textContent="Course complete. Nice work!";
+}
 
 function setChrome(){
   const r=document.documentElement.style;

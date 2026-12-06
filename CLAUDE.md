@@ -29,6 +29,12 @@ projects/
   4. Add one landing section with one view block whose `embedded/0` slot is `{sourceType:"link", url:<file URL>}`.
      Then make the embed fill the screen: edit the block with a Block Builder draft so the root node is `position: fixed` with top/left/right/bottom 0, one `1fr` row and `rowsGap` 0 (all devices), and the embed spans row 1–2, columns 1–15. Otherwise the iframe gets a fixed grid height (~790px). Check it with a block preview link at 1366/1920/2560 and phone widths.
   5. Record the project link and IDs in the project README.
+- **LMS completion (SCORM via Parta):** see the CoT project README for a working reference.
+  - Embed the course as a **zip** (`sourceType:"zip"`, `zipPath:"index.html"`, `completion:"scormPassed"`) so the package carries the HTML and nothing loads from S3. Zip embeds render only in the SCORM export.
+  - In the course, report completion only on **Finish course** once every gated activity is done: post `{type:"complete"}` to `window.parent` and set `cmi.completion_status` to `completed` on the parent's `API_1484_11`.
+  - Then release the fixed block wrapper back into normal flow (`releasePartaBlock()`). Parta counts a block as viewed only when its end marker is visible, which never happens inside `position: fixed`.
+  - Open external links through the player window, because Parta's sandbox blocks pop-ups.
+  - Export SCORM with the client's LMS settings (HawaiiUSA Cornerstone: SCORM 2004 3rd Edition, course completion, 100% threshold, Passed/Incomplete). Verify by downloading the package and running a full playthrough against a mock `API_1484_11`: the LMS must stay incomplete until Finish.
 - Published pages can't use `window.print`, `alert`, `confirm` or remote images. Use in-page alternatives and embed images as data URIs.
 
 ## Design defaults
