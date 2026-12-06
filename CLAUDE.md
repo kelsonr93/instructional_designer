@@ -11,6 +11,9 @@ projects/
     source/                       the client's source material (learning plans, SME docs)
     courses/
       <course-name>/index.html    one folder per course; single-file HTML eCourses use index.html
+    exports/                      downloaded LMS packages (gitignored; rebuild from Parta)
+tools/
+  scorm-mock-lms/run.js           plays a Parta SCORM export end to end against a mock SCORM 2004 LMS
 ```
 
 - When a new project starts, create its folder and README before you build anything.
@@ -25,16 +28,19 @@ projects/
 - **Sending to Parta for development (HTML kept as is):**
   1. Create a COURSE project (named "<Course> (HTML version)") in the client's company.
   2. Assign a branding with no Parta navigation or padding (for HawaiiUSA: "Blank for HTML Creations"), because the HTML has its own header and navigation. Move the project to the In-Progress folder.
-  3. Upload the HTML to the project library (S3 multipart).
-  4. Add one landing section with one view block whose `embedded/0` slot is `{sourceType:"link", url:<file URL>}`.
-     Then make the embed fill the screen: edit the block with a Block Builder draft so the root node is `position: fixed` with top/left/right/bottom 0, one `1fr` row and `rowsGap` 0 (all devices), and the embed spans row 1–2, columns 1–15. Otherwise the iframe gets a fixed grid height (~790px). Check it with a block preview link at 1366/1920/2560 and phone widths.
-  5. Record the project link and IDs in the project README.
-- **LMS completion (SCORM via Parta):** see the CoT project README for a working reference.
-  - Embed the course as a **zip** (`sourceType:"zip"`, `zipPath:"index.html"`, `completion:"scormPassed"`) so the package carries the HTML and nothing loads from S3. Zip embeds render only in the SCORM export.
-  - In the course, report completion only on **Finish course** once every gated activity is done: post `{type:"complete"}` to `window.parent` and set `cmi.completion_status` to `completed` on the parent's `API_1484_11`.
-  - Then release the fixed block wrapper back into normal flow (`releasePartaBlock()`). Parta counts a block as viewed only when its end marker is visible, which never happens inside `position: fixed`.
-  - Open external links through the player window, because Parta's sandbox blocks pop-ups.
-  - Export SCORM with the client's LMS settings (HawaiiUSA Cornerstone: SCORM 2004 3rd Edition, course completion, 100% threshold, Passed/Incomplete). Verify by downloading the package and running a full playthrough against a mock `API_1484_11`: the LMS must stay incomplete until Finish.
+  3. Upload the course to the project library (S3 multipart: `create_s3_upload` with the exact byte size, PUT the part, then `complete_s3_upload` with its ETag). For an LMS course, upload a **zip** that holds only `index.html`.
+  4. Add one landing section with one view block. Set its `embedded/0` slot:
+     - LMS course: `{sourceType:"zip", zipFile:{id:<fileMetaId>, source:"file", url:null}, zipPath:"index.html", completion:"scormPassed"}`. The package then carries the HTML, so nothing loads from S3, which client firewalls may block. Zip embeds render only in the SCORM export.
+     - Web-only review: `{sourceType:"link", url:<file URL>, completion:"none"}`.
+
+     Then make the embed fill the screen. Edit the block with a Block Builder draft so the root node is `position: fixed` with top/left/right/bottom 0, one `1fr` row and `rowsGap` 0 (all devices), and the embed spans row 1–2, columns 1–15. Otherwise the iframe gets a fixed grid height (~790px). Check it with a block preview link at 1366/1920/2560 and phone widths.
+  5. Record the project link and IDs in the project README, and delete superseded files from the library.
+- **LMS completion (SCORM via Parta):** the CoT project README is the working reference. Start from the reference course's code.
+  - The course reports completion only on **Finish course**, once every gated activity is done. It posts `{type:"complete"}` to `window.parent` and sets `cmi.completion_status` to `completed` on the parent's `API_1484_11`.
+  - Then it calls `releasePartaBlock()`, which moves the fixed block wrapper back into normal flow. Parta counts a block as viewed only when its end marker is visible, and that never happens inside `position: fixed`. Without this step the LMS stays at 0%.
+  - External links open through the player window (`openExternal`), because Parta's sandbox blocks pop-ups.
+  - Export SCORM with the client's LMS settings. For HawaiiUSA Cornerstone: SCORM 2004 3rd Edition (`scorm2004edition3`), `trackBy: courseCompletion`, 100% threshold, `passedIncomplete`. Rebuild later exports with `update_project_export`.
+  - Verify the downloaded package with `node tools/scorm-mock-lms/run.js <export.zip>`. It must report incomplete until Finish, then completed / passed.
 - Published pages can't use `window.print`, `alert`, `confirm` or remote images. Use in-page alternatives and embed images as data URIs.
 
 ## Design defaults
@@ -62,7 +68,7 @@ Reference build: `projects/hawaiiusa-certification-of-trust/courses/cot-ecourse/
 - **Referrals:** use the client's exact referral wording (for HawaiiUSA loans: "a qualified NMLS loan officer").
 - **Learn more:** end with a resources list (title, source, time estimate) when the client supplies links.
 - **Layout:** use a fluid root font size, put the document beside the question at 1200px and wider, and progress is saved in localStorage.
-- **Verify:** script a full playthrough with Playwright (every gated page blocks until its activity is done) and measure the header and footer at all four widths before publishing.
+- **Verify:** script a full playthrough with Playwright (every gated page blocks until its activity is done) and measure the header and footer at all four widths before publishing. For LMS courses, also run the mock-LMS test on the exported package.
 
 ## Environment
 
