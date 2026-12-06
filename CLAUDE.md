@@ -47,6 +47,13 @@ Reference build: `projects/hawaiiusa-certification-of-trust/courses/cot-ecourse/
 - **Gated navigation:** Next stays locked (`aria-disabled`, with a status message saying what's left) until the page's activity is done: questions answered correctly, sorts complete, every rating given, reflections written. Learners can go back to any page they've reached. The menu shows locked and completed pages with flat, brand-colored icons (SVG masks, not emoji).
 - **Header and footer:** size them to their content, with no extra white space. The footer centers Back/Next (at least 48px tall) with the page count and lock status directly above them.
 - **Feedback:** give a short title ("Correct." / "Try again."), then an explanation of why. Don't repeat the title in the text.
+- **Answer options:** vary the correct answer's position across A–D and its length (sometimes longest, often middle or short) so neither one gives it away. Every distractor is a plausible mistake of varied length with its own feedback. After writing questions, run a quick check of each question's correct position and length rank.
+- **Scenario context:** every case gives learners all the facts the questions depend on. Use a "Who's who" list (full names and relationships) and an "In their words" list of what the member says, including each role, any changes, and signing rules. Don't ask about anything the case doesn't state.
+- **Frontline scope:** match the job. If employees guide a member through a form rather than interpret source documents, show what the member tells them, not document excerpts.
+- **Cover every tested point:** if a question tests a fact (for example, which products a form covers), teach it on a content page first.
+- **Rating tables:** keep the rating labels on one line with equal-width columns (`table-layout: fixed`). On phones, stack each row as its own box with equal-width choices and visible labels.
+- **"Viewed" states:** show opened cards, tabs and similar items with a color and border change, not check marks, plus hidden "(viewed)" text for screen readers.
+- **Referrals:** use the client's exact referral wording (for HawaiiUSA loans: "a qualified NMLS loan officer").
 - **Learn more:** end with a resources list (title, source, time estimate) when the client supplies links.
 - **Layout:** use a fluid root font size, put the document beside the question at 1200px and wider, and progress is saved in localStorage.
 - **Verify:** script a full playthrough with Playwright (every gated page blocks until its activity is done) and measure the header and footer at all four widths before publishing.
