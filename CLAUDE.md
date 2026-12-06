@@ -24,9 +24,10 @@ projects/
 - Check the layout at 1366×768, 1920×1080 and 2560×1440, plus a phone width.
 - **Sending to Parta for development (HTML kept as is):**
   1. Create a COURSE project (named "<Course> (HTML version)") in the client's company.
-  2. Assign the client branding **without** Parta course buttons (for HawaiiUSA: "HawaiiUSA brand without Course Buttons"), because the HTML has its own navigation. Move the project to the In-Progress folder.
+  2. Assign a branding with no Parta navigation or padding (for HawaiiUSA: "Blank for HTML Creations"), because the HTML has its own header and navigation. Move the project to the In-Progress folder.
   3. Upload the HTML to the project library (S3 multipart).
   4. Add one landing section with one view block whose `embedded/0` slot is `{sourceType:"link", url:<file URL>}`.
+     Then make the embed fill the screen: edit the block with a Block Builder draft so the root node is `position: fixed` with top/left/right/bottom 0, one `1fr` row and `rowsGap` 0 (all devices), and the embed spans row 1–2, columns 1–15. Otherwise the iframe gets a fixed grid height (~790px). Check it with a block preview link at 1366/1920/2560 and phone widths.
   5. Record the project link and IDs in the project README.
 - Published pages can't use `window.print`, `alert`, `confirm` or remote images. Use in-page alternatives and embed images as data URIs.
 

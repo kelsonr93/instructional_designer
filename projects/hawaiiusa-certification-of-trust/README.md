@@ -15,7 +15,8 @@
 
 ### Parta setup (CoT eCourse)
 
-- **Project:** `68c3d5d2-1893-4bd7-8f87-b58655818e2e`, in the In-Progress folder, with the "HawaiiUSA brand without Course Buttons" branding. The course has its own Back/Next, and the "with Course Buttons" branding adds a second Parta navigation bar under the embed.
+- **Project:** `68c3d5d2-1893-4bd7-8f87-b58655818e2e`, in the In-Progress folder, with the "Blank for HTML Creations" branding (`412554cf-2a1c-4162-b48a-20cc6d6e92a4`): no section padding, no Parta nav buttons, sidebar or header menu. The course has its own header and Back/Next.
+- **Block layout:** the block's root node is `position: fixed` on all four edges, with one `1fr` row, so the embed always fills the browser window and the course footer sits at the bottom of the screen. With the default 20-row grid, the iframe was a fixed ~792px tall: white space showed under the footer on 1080/1440 screens, and the footer was cut off on 768 screens.
 - **Structure:** one landing section with one block. The block embeds the course HTML by link, the same setup as "Trust Accounts: Foundations (full HTML version)."
 - **Current file in the project library:** `cot-ecourse-v4.html` (fileMetaId `48d905af-0286-4f77-bb78-a8a5e6fb71c2`). Superseded files: `cot-ecourse-v3.html` (`770cb849-4de7-46b9-a0e7-d1b612920218`), `cot-ecourse-v2.html` (`b5b15938-c47e-4c4b-bc7e-600a49280a2c`) and `cot-ecourse.html` (`4f98806a-a463-4a02-88eb-2b4ee28a2727`).
 - **Completion:** set to `none`.
