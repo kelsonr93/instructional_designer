@@ -18,7 +18,7 @@
 - **Project:** `68c3d5d2-1893-4bd7-8f87-b58655818e2e`, in the In-Progress folder, with the "Blank for HTML Creations" branding (`412554cf-2a1c-4162-b48a-20cc6d6e92a4`): no section padding, no Parta nav buttons, sidebar or header menu. The course has its own header and Back/Next.
 - **Block layout:** the block's root node is `position: fixed` on all four edges, with one `1fr` row, so the embed always fills the browser window and the course footer sits at the bottom of the screen. With the default 20-row grid, the iframe was a fixed ~792px tall: white space showed under the footer on 1080/1440 screens, and the footer was cut off on 768 screens.
 - **Structure:** one landing section with one block. The block embeds the course HTML by link, the same setup as "Trust Accounts: Foundations (full HTML version)."
-- **Current file in the project library:** `cot-ecourse-v5.html` (fileMetaId `f0bf27a0-ae96-41e7-b930-a65de7d8d7ec`). Superseded files: `cot-ecourse-v4.html` (`48d905af-0286-4f77-bb78-a8a5e6fb71c2`), `cot-ecourse-v3.html` (`770cb849-4de7-46b9-a0e7-d1b612920218`), `cot-ecourse-v2.html` (`b5b15938-c47e-4c4b-bc7e-600a49280a2c`) and `cot-ecourse.html` (`4f98806a-a463-4a02-88eb-2b4ee28a2727`).
+- **Current file in the project library:** `cot-ecourse-v6.html` (fileMetaId `f77ae123-e644-454d-8916-330d4eb66966`). Superseded files: `cot-ecourse-v5.html` (`f0bf27a0-ae96-41e7-b930-a65de7d8d7ec`), `cot-ecourse-v4.html` (`48d905af-0286-4f77-bb78-a8a5e6fb71c2`), `cot-ecourse-v3.html` (`770cb849-4de7-46b9-a0e7-d1b612920218`), `cot-ecourse-v2.html` (`b5b15938-c47e-4c4b-bc7e-600a49280a2c`) and `cot-ecourse.html` (`4f98806a-a463-4a02-88eb-2b4ee28a2727`).
 - **Completion:** set to `none`.
 - **To update:** upload the new HTML, then point the block's embed URL at it, or use `replace_asset`.
 
@@ -35,6 +35,8 @@
 - **Design:** Merrill's First Principles; scenario-centered with guidance that fades; worked example (Kainoa).
 - **Navigation:** Next stays locked until the page's activity is complete (questions answered correctly, sorts and error review all correct, every rating given, reflections written). Learners can go back to any page they've reached.
 - **Voice:** present tense, active voice, conversational. You watch Kainoa guide the Akanas through the CoT in the worked example, then you're the MSR in the practice cases.
+- **Scenarios (v6):** each case has a "Who's who" card with full names and relationships, plus what the member says about the trust (settlor, trustees, successor, beneficiaries, changes). Correct answers vary in position (A–D) and length, so the longest answer isn't a cue.
+- **Loans:** HawaiiUSA's CoT covers deposit accounts only. Members asking about home equity loans or other loans secured by real property go to a qualified NMLS loan officer.
 - **Scenarios (v5):** members tell the MSR about their trust (no trust excerpts to read), and the MSR explains what each part of the CoT asks. v5 adds a "What is a trust?" page and a trustor/settlor check, which brings the course to 27 pages.
 - **Branding:** HawaiiUSA brand from the Parta workspace (logo, `#A22D22` red, `#83762E` gold, `#D0DC9D` sage, `#F3EEE6` sand, Montserrat).
 

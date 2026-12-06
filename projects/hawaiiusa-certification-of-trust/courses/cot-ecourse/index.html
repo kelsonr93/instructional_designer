@@ -101,7 +101,10 @@ tbody th{background:var(--sand);font-weight:600}
 .roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.75rem;margin:1rem 0}
 .role-btn{font:inherit;text-align:left;background:#fff;border:2px solid var(--border);border-radius:var(--radius);padding:1rem;cursor:pointer;min-height:110px;display:flex;flex-direction:column;gap:.25rem}
 .role-btn:hover{border-color:var(--red)}
+.role-btn.viewed{background:var(--sage);border-color:var(--olive)}
+.role-btn.viewed .rname{color:#3D4529}
 .role-btn[aria-expanded="true"]{border-color:var(--red);background:#FBF1EF}
+.role-btn[aria-expanded="true"] .rname{color:var(--red)}
 .role-btn .rname{font-weight:700;font-size:1.05rem;color:var(--red)}
 .role-btn .rshort{font-size:.92rem}
 .role-detail{border:2px solid var(--red);border-radius:var(--radius);padding:1.25rem;margin-top:.25rem;background:#fff}
@@ -130,6 +133,8 @@ tbody th{background:var(--sand);font-weight:600}
 .doc.notes h4{text-align:left;letter-spacing:0;font-size:1rem;margin:0 0 .6rem}
 .doc.notes ul{margin:0;padding-left:1.1rem}
 .doc.notes li{font-size:1rem;margin-bottom:.55rem}
+.doc.notes .notes-sub{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--olive);margin:.9rem 0 .4rem}
+.doc.notes ul.people{margin-bottom:.25rem}
 details.docs{border:2px solid var(--border);border-radius:var(--radius);margin:1rem 0;background:#fff}
 details.docs>summary{cursor:pointer;padding:.85rem 1rem;font-weight:700;min-height:44px;list-style-position:inside}
 details.docs[open]>summary{border-bottom:1px solid var(--border)}
@@ -204,7 +209,25 @@ fieldset.q legend{font-weight:700;font-size:1.15rem;margin-bottom:.75rem;padding
 
 /* Confidence */
 .conf{width:100%;border-collapse:collapse;margin:1rem 0}
+.conf{table-layout:fixed}
 .conf th,.conf td{border:1px solid var(--border);padding:.6rem;text-align:center}
+.conf col.c-topic{width:36%}
+.conf thead th{white-space:nowrap;line-height:1.25;padding:.6rem .3rem}
+.conf.compare col.c-topic{width:30%}
+.conf.compare thead th{font-size:.78rem}
+.conf .lvl{position:absolute;left:-9999px}
+@media (max-width:759px){
+  .conf,.conf tbody,.conf tr{display:block}
+  .conf colgroup,.conf thead{display:none}
+  .conf tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--border);border-radius:8px;margin-bottom:.75rem;overflow:hidden}
+  .conf th,.conf td{border:none}
+  .conf th[scope=row]{grid-column:1/-1;background:var(--sand)}
+  .conf td label{padding:.5rem .2rem;min-height:44px}
+  .conf .lvl{position:static;display:block;font-size:.72rem;line-height:1.2;margin-top:.25rem}
+  .conf caption{display:block;width:100%}
+  .conf td.compare{grid-column:1/-1;text-align:left;border-top:1px solid var(--border);font-size:.9rem}
+  .conf td.compare::before{content:"At the start: ";font-weight:400}
+}
 .conf th[scope=row]{text-align:left;font-weight:600;background:#fff}
 .conf thead th{background:var(--sand);color:var(--ink);font-size:.85rem}
 .conf input{width:1.3rem;height:1.3rem;accent-color:var(--red);cursor:pointer}
@@ -404,27 +427,50 @@ function t(key, label){ return `<button type="button" class="term" data-term="${
 
 /* ---------------- What members tell you (fictional) ---------------- */
 const FLAG = `<span class="doc-flag">Training example · fictional</span>`;
-function notes(label, title, items){
-  return `<article class="doc notes" aria-label="${label}">${FLAG}<h4>${title}</h4><ul>${items.map(i=>`<li>${i}</li>`).join("")}</ul></article>`;
+function notes(label, title, people, items){
+  return `<article class="doc notes" aria-label="${label}">${FLAG}<h4>${title}</h4>
+  <p class="notes-sub">Who's who</p><ul class="people">${people.map(p=>`<li>${p}</li>`).join("")}</ul>
+  <p class="notes-sub">In their words</p><ul>${items.map(i=>`<li>${i}</li>`).join("")}</ul></article>`;
 }
 const DOCS = {
-  akana:notes("What the Akanas tell Kainoa","What the Akanas tell Kainoa",[
-    "\"It's The Akana Family Trust, dated March 3, 2018.\"",
-    "\"We set it up together, and we're both trustees. Either of us can handle things alone.\"",
-    "\"If something happens to both of us, our daughter Noelani takes over.\"",
-    "\"After we're both gone, everything goes to Noelani and our son Makoa.\"",
-    "\"We can change it or cancel it whenever we want.\""]),
-  nakamura:notes("What Grace tells you","What Grace tells you",[
+  akana:notes("What the Akanas tell Kainoa","The Akana Family Trust",[
+    "<b>Daniel K. Akana</b> and <b>Leilani M. Akana</b>, a married couple, sitting at Kainoa's desk",
+    "<b>Noelani Akana-Ruiz</b>, their daughter",
+    "<b>Makoa Akana</b>, their son"],[
+    "\"Our trust is The Akana Family Trust, dated March 3, 2018.\"",
+    "\"We created it together. The trust calls us the trustors.\"",
+    "\"We're both trustees, and the trust says either of us can act alone.\"",
+    "\"While we're alive, the trust is for our own benefit.\"",
+    "\"If we both die or can't serve, Noelani takes over as successor trustee.\"",
+    "\"After we're both gone, everything goes to Noelani and Makoa in equal shares.\"",
+    "\"We can change or cancel the trust anytime.\""]),
+  nakamura:notes("What Grace tells you","The Hiroshi Nakamura Revocable Living Trust",[
+    "<b>Grace Nakamura</b>, sitting at your desk",
+    "<b>Hiroshi T. Nakamura</b>, her father, who passed away in October",
+    "<b>Alan Nakamura</b>, her brother"],[
     "\"It's The Hiroshi Nakamura Revocable Living Trust, dated August 22, 2016.\"",
-    "\"Dad set it up and was the trustee. He passed away in October.\"",
-    "\"The trust names me to take over as trustee. My brother Alan is the backup if I can't.\"",
-    "\"Alan and I split everything equally.\"",
-    "\"Dad could change or cancel it while he was alive.\""]),
-  kahale:notes("What Malia tells you","What Malia tells you",[
-    "\"The original is The Kahale Family Trust, dated June 10, 2012. Back then, I was the only trustee.\"",
-    "\"In 2021, my attorney did a <b>restatement</b>. It rewrote the whole trust. Now Sam Palakiko and I are co-trustees, and <mark>it says we must act together</mark>.\"",
-    "\"In 2024, I signed an <b>amendment</b> that changed one thing: Hana Palakiko is now the successor trustee instead of my son Kekoa.\"",
-    "\"I can still change or cancel the trust.\""])
+    "\"Dad created the trust. It calls him the settlor, and he was also the trustee.\"",
+    "\"The trust names me as successor trustee if Dad dies or can't serve. If I can't serve, Alan is next.\"",
+    "\"After Dad's death, everything goes to Alan and me in equal shares.\"",
+    "\"Dad could change or cancel the trust during his lifetime.\""]),
+  kahale:notes("What Malia tells you","The Kahale Family Trust",[
+    "<b>Malia Kahale</b>, sitting at your desk",
+    "<b>Sam Palakiko</b>, a longtime family friend",
+    "<b>Hana Palakiko</b>, Sam's daughter",
+    "<b>Kekoa Kahale</b>, Malia's son"],[
+    "\"I created The Kahale Family Trust, dated June 10, 2012. It calls me the settlor. Back then, I was the only trustee, and Kekoa was the successor trustee.\"",
+    "\"In 2021, my attorney did a <b>restatement</b>. It rewrote the whole trust. Now Sam and I are co-trustees, and <mark>it says we must act together</mark>.\"",
+    "\"In 2024, I signed an <b>amendment</b> that changed one thing: Hana is now the successor trustee instead of Kekoa.\"",
+    "\"When I'm gone, the trust goes to Kekoa.\"",
+    "\"I can still change or cancel the trust.\""]),
+  kealoha:notes("What Robert tells you","The Kealoha Education Trust",[
+    "<b>Robert Kealoha</b>, sitting at your desk",
+    "<b>Pua Kealoha</b>, his sister",
+    "Robert's grandchildren"],[
+    "\"I created the Kealoha Education Trust in 2019. It's an irrevocable trust.\"",
+    "\"My sister Pua is the trustee.\"",
+    "\"The trust pays for my grandkids' college.\"",
+    "\"It's my money. I put it in there, so I should be able to sign too.\""])
 };
 function split(l,r,label){ return `<div class="split"><div class="split-l" role="region" aria-label="${label||"What the member tells you"}" tabindex="0">${l}</div><div class="split-r">${r}</div></div>`; }
 function docsPanel(keys, label, open){
@@ -436,101 +482,101 @@ function docsPanel(keys, label, open){
 const Q = {
   pod:{stem:"Auntie Rose opens a savings account and names her nephew Kai as POD beneficiary. While Rose is alive, can Kai withdraw money from the account?",
     options:[
-      {t:"No. Kai receives the funds only after Rose dies.",c:true,fb:"Exactly. Being named to receive something later doesn't give Kai any control today. Keep this idea handy: trust beneficiaries work the same way. Being named to benefit doesn't give anyone the right to sign."},
-      {t:"Yes. A POD beneficiary shares ownership of the account.",fb:"A POD beneficiary isn't an owner. Rose owns the account alone while she's alive, and Kai has no access until after her death. You'll see the same pattern with trust beneficiaries."},
-      {t:"Yes, as long as Kai brings ID showing he's the named beneficiary.",fb:"ID proves who Kai is, but it doesn't give him authority. As a POD beneficiary, Kai has no access while Rose is alive. Being named isn't the same as being authorized, and that's true for trusts too."}
+      {t:"Yes. A POD beneficiary co-owns the account, so Kai can withdraw as long as Rose doesn't object.",fb:"A POD beneficiary isn't an owner. Rose owns the account alone while she's alive, and Kai has no access until after her death. You'll see the same pattern with trust beneficiaries."},
+      {t:"No. Kai has no access while Rose is alive. He receives the funds only after she dies.",c:true,fb:"Exactly. Being named to receive something later doesn't give Kai any control today. Keep this idea handy: trust beneficiaries work the same way. Being named to benefit doesn't give anyone the right to sign."},
+      {t:"Yes, if Kai brings ID that matches the name on the POD designation.",fb:"ID proves who Kai is, but it doesn't give him authority. As a POD beneficiary, Kai has no access while Rose is alive. Being named isn't the same as being authorized, and that's true for trusts too."}
     ]},
   names:{stem:"Leilani Akana says, \"Our trust calls us the trustors, but your form says settlor. Are those different?\" What do you tell her?",
     options:[
-      {t:"\"They're the same role: the person who created the trust. Trusts use different words for it, like trustor, settlor, or grantor.\"",c:true,fb:"Right. Trustor, settlor, and grantor all name the person who creates the trust and puts assets into it. Leilani can fill in the settlor line with confidence."},
-      {t:"\"They're different. The trustor manages the trust, and the settlor puts the assets in.\"",fb:"This mixes up trustor with trustee. The person who manages the trust is the trustee. Trustor and settlor are two names for the same role: the person who created the trust."},
+      {t:"\"They're different. The trustor manages the trust day to day, and the settlor is the one who put the assets in.\"",fb:"This mixes up trustor with trustee. The person who manages the trust is the trustee. Trustor and settlor are two names for the same role: the person who created the trust."},
       {t:"\"The trustor is whoever inherits from the trust.\"",fb:"The people who inherit or benefit are the beneficiaries. The trustor is another name for the settlor, the person who created the trust."},
-      {t:"\"You'll need to ask your attorney which one you are.\"",fb:"This is a definition question, and you can answer it. Sending Leilani away slows the opening down for no reason. Save attorney referrals for questions about how a trust should be set up."}
+      {t:"\"Same role. Both mean the person who created the trust.\"",c:true,fb:"Right. Trustor, settlor, and grantor all name the person who creates the trust and puts assets into it. Leilani can fill in the settlor line with confidence."},
+      {t:"\"Your attorney chose that word for a reason, so check with them before you fill in that line.\"",fb:"This is a definition question, and you can answer it. Sending Leilani away slows the opening down for no reason. Save attorney referrals for questions about how a trust should be set up."}
     ]},
   what:{stem:"A member asks, \"If I put my savings into a trust account, whose money is it?\" Which answer is accurate?",
     options:[
-      {t:"\"The trust holds it, and the trustee manages it by the trust's rules. In a living trust, that trustee is often you.\"",c:true,fb:"Yes. The trust holds the assets, and the trustee manages them. In a living trust, the member is often the settlor, the trustee, and a beneficiary all at once, so they still manage the money. They do it as trustee."},
-      {t:"\"It's still yours personally. The trust is just a name on the account.\"",fb:"A trust is more than a name. Once assets go into the trust, the trust holds them, and the trustee manages them under the trust's rules."},
-      {t:"\"It belongs to your beneficiaries now.\"",fb:"Beneficiaries benefit from the trust, but they don't own or control the assets. The trustee manages them. In a living trust, the beneficiaries usually receive their share only later."},
-      {t:"\"HawaiiUSA holds it until we review your trust.\"",fb:"HawaiiUSA doesn't take control of trust assets, and with the CoT there's no multi-day review. The trust holds the money, and the trustee manages it."}
+      {t:"\"It's still yours personally. The trust is just a name we put on the account.\"",fb:"A trust is more than a name. Once assets go into the trust, the trust holds them, and the trustee manages them under the trust's rules."},
+      {t:"\"It belongs to your beneficiaries now, and they'll be able to see the account.\"",fb:"Beneficiaries benefit from the trust, but they don't own or control the assets. The trustee manages them. In a living trust, the beneficiaries usually receive their share only later."},
+      {t:"\"HawaiiUSA holds it until our team finishes reviewing your trust documents.\"",fb:"HawaiiUSA doesn't take control of trust assets, and with the CoT there's no multi-day review. The trust holds the money, and the trustee manages it."},
+      {t:"\"The trust holds it, and the trustee manages it by the trust's rules. In a living trust, that's often you.\"",c:true,fb:"Yes. The trust holds the assets, and the trustee manages them by the trust's rules. In a living trust, the member is often the settlor, the trustee, and a beneficiary all at once, so they still manage the money. They do it as trustee."}
     ]},
   scope:{stem:"A member who just opened a trust savings account asks, \"Great, can I use this same Certification of Trust for the home equity loan I'm applying for?\" What do you know?",
     options:[
-      {t:"HawaiiUSA's CoT covers deposit accounts only. It doesn't apply to loans secured by real property.",c:true,fb:"Right. HawaiiUSA's CoT is built for deposit accounts. A home equity loan is secured by real property, so the CoT doesn't carry over. Point the member to the lending team for what that process needs."},
-      {t:"Yes. Once the CoT is on file, it covers everything the trust does at HawaiiUSA.",fb:"HawaiiUSA's CoT is meant only for deposit accounts. It doesn't apply to loans secured by real property, like a home equity loan."},
-      {t:"Yes, as long as the trustee signs a new copy for the loan file.",fb:"Close, but a new signature doesn't change what the form covers. HawaiiUSA's CoT applies only to deposit accounts, not loans secured by real property."}
+      {t:"Yes. Once the CoT is on file, it covers every account and loan the trust has at HawaiiUSA.",fb:"HawaiiUSA's CoT is meant only for deposit accounts. It doesn't apply to loans secured by real property, like a home equity loan."},
+      {t:"Yes, as long as the trustee signs a fresh copy for the loan file.",fb:"Close, but a new signature doesn't change what the form covers. HawaiiUSA's CoT applies only to deposit accounts, not loans secured by real property."},
+      {t:"No. HawaiiUSA's CoT covers deposit accounts only, not loans secured by real property.",c:true,fb:"Right. A home equity loan is secured by real property, so the CoT doesn't carry over. Refer the member to a qualified NMLS loan officer for what that process needs."}
     ]},
   n1:{mode:"prompt",guide:"Think about what a successor trustee does, and what changed in October.",
     stem:"Grace reaches the line for currently acting trustee. \"Do I put Dad here? It's his trust.\" What do you tell her?",
     options:[
-      {t:"\"You're the trustee now. The trust names you as successor trustee, so you step in since your dad passed.\"",c:true,fb:"Yes. A successor trustee takes over when the trustee dies or can no longer serve. With Hiroshi gone, Grace is the acting trustee. That gives her the authority to sign and act for the trust."},
-      {t:"\"Put you and Alan, since you're both beneficiaries.\"",fb:"Grace and Alan are both beneficiaries, but beneficiaries don't sign. That's the POD idea again. Grace is the trustee because she's the successor trustee, not because she's a beneficiary."},
-      {t:"\"Put Alan, since he's also named as a successor trustee.\"",fb:"Alan is the backup. He serves only if Grace can't. Grace can serve, so Alan has no authority to act today."},
-      {t:"\"Leave it blank. The account has to wait until your dad's estate goes through probate.\"",fb:"This one trips people up. Assets held in a trust usually pass outside probate, and that's a big reason people create living trusts. The trust already names who steps in: Grace, the successor trustee."}
+      {t:"\"Put you and Alan, since the trust leaves everything to both of you equally.\"",fb:"Grace and Alan are both beneficiaries, but beneficiaries don't sign. That's the POD idea again. Grace is the trustee because she's the successor trustee, not because she's a beneficiary."},
+      {t:"\"You. As successor trustee, you took over when your dad passed.\"",c:true,fb:"Yes. A successor trustee takes over when the trustee dies or can no longer serve. With Hiroshi gone, Grace is the acting trustee. That gives her the authority to sign and act for the trust."},
+      {t:"\"Alan, since the trust names him as a successor trustee too.\"",fb:"Alan is the backup. He serves only if Grace can't. Grace can serve, so Alan has no authority to act today."},
+      {t:"\"Leave it blank for now. The account has to wait until your dad's estate goes through probate.\"",fb:"This one trips people up. Assets held in a trust usually pass outside probate, and that's a big reason people create living trusts. The trust already names who steps in: Grace, the successor trustee."}
     ]},
-  n2:{mode:"prompt",guide:"Grace said her dad could change or cancel the trust while he was alive. Can anyone do that now?",
+  n2:{mode:"prompt",guide:"Grace said her dad could change or cancel the trust during his lifetime. Can anyone do that now?",
     stem:"Grace gets to the revocable or irrevocable question. \"It says 'revocable' right in the name, so I'll check revocable, right?\" How do you help?",
     options:[
-      {t:"Explain that a revocable trust becomes irrevocable when its only settlor dies. Her dad was the only one who could change it, so it's irrevocable now.",c:true,fb:"That's it. Only Hiroshi could change or cancel the trust, and only during his lifetime. With him gone, no one holds that power, so the trust is now irrevocable, whatever its name says. You're not deciding for Grace. You're explaining what the question means so she can answer it correctly. If she's unsure, she can confirm with her attorney."},
-      {t:"Agree. The trust's name says revocable, so that's the answer.",fb:"The name is a clue, not the answer. A revocable trust becomes irrevocable when its only settlor dies. Hiroshi has passed, so no one can change or cancel the trust now."},
-      {t:"Tell her she can choose either one, since she's the trustee now.",fb:"A trustee follows the trust's terms but doesn't get to choose them. Only the settlor could revoke this trust, and only during his lifetime. With Hiroshi gone, the trust is irrevocable."},
-      {t:"Tell her it stays revocable until she and Alan receive their shares.",fb:"Paying out to beneficiaries doesn't control whether a trust is revocable. The power to revoke belonged to Hiroshi during his lifetime. With him gone, the trust is irrevocable now."}
+      {t:"Agree. The trust's name says revocable.",fb:"The name is a clue, not the answer. A revocable trust becomes irrevocable when its only settlor dies. Hiroshi has passed, so no one can change or cancel the trust now."},
+      {t:"Tell her she can pick either one, since she's the trustee now and makes the decisions.",fb:"A trustee follows the trust's terms but doesn't get to choose them. Only the settlor could revoke this trust, and only during his lifetime. With Hiroshi gone, the trust is irrevocable."},
+      {t:"Tell her it stays revocable until she and Alan receive their shares of the trust.",fb:"Paying out to beneficiaries doesn't control whether a trust is revocable. The power to revoke belonged to Hiroshi during his lifetime. With him gone, the trust is irrevocable now."},
+      {t:"Explain that it became irrevocable when her dad, its only settlor, died.",c:true,fb:"That's it. Only Hiroshi could change or cancel the trust, and only during his lifetime. With him gone, no one holds that power, so the trust is now irrevocable, whatever its name says. You're not deciding for Grace. You're explaining what the question means so she can answer it correctly. If she's unsure, she can confirm with her attorney."}
     ]},
   n3:{mode:"prompt",guide:"What does it take to act for a trust: being a beneficiary, or serving as trustee?",
     stem:"Grace's brother Alan calls the branch. \"I'm getting half of everything. Add me to the account so I can keep an eye on it.\" What's accurate?",
     options:[
-      {t:"Being a beneficiary doesn't give Alan signing authority. He's the backup successor trustee and steps in only if Grace can't serve.",c:true,fb:"Right. Alan wears two hats here: beneficiary, and backup successor trustee. Neither one lets him sign today. Who can act comes from the trust itself, not from a request at the branch. If Alan has questions about his rights as a beneficiary, he can talk with Grace or his own attorney."},
+      {t:"Beneficiaries don't sign. Alan is only the backup trustee, so he can't act while Grace is serving.",c:true,fb:"Right. Alan wears two hats here: beneficiary, and backup successor trustee. Neither one lets him sign today. Who can act comes from the trust itself, not from a request at the branch. If Alan has questions about his rights as a beneficiary, he can talk with Grace or his own attorney."},
       {t:"He can be added, since beneficiaries share ownership of trust assets.",fb:"Beneficiaries benefit from the trust, but they don't own or control the account. Only the acting trustee, Grace, signs."},
-      {t:"Grace can add him as a co-trustee by signing a form at the branch.",fb:"This sounds reasonable, but who serves as trustee comes from the trust itself, not from an account form. The Nakamura trust names Grace, with Alan only as a backup."},
-      {t:"He automatically becomes a co-trustee once his dad passes.",fb:"Alan becomes trustee only if Grace can't serve. Grace is serving, so Alan isn't a trustee."}
+      {t:"Grace can make him a co-trustee by signing an account form at the branch, as long as Alan comes in with ID.",fb:"This sounds reasonable, but who serves as trustee comes from the trust itself, not from an account form. The Nakamura trust names Grace, with Alan only as a backup."},
+      {t:"He automatically became a co-trustee when his dad passed.",fb:"Alan becomes trustee only if Grace can't serve. Grace is serving, so Alan isn't a trustee."}
     ]},
   n4:{mode:"prompt",guide:"Pick the answer that's accurate, plain-language, and stays out of legal advice.",
     stem:"Grace asks, \"Why do you need this Certification of Trust? Can't I just give you Dad's whole trust?\" Which response works best?",
     options:[
-      {t:"\"The certification is a short summary of the trust. It confirms the trust exists, who the trustee is, and what you're allowed to do, so you don't have to share your dad's whole private document with us.\"",c:true,fb:"That's the one. It's accurate, short, and in plain language. It also shows what's in it for Grace: she keeps the private details private, and the account opens today."},
-      {t:"\"Sure, leave the whole trust with us. Our team reviews it and the account should be ready in two to five business days.\"",fb:"That's the old process. With the CoT, you can open trust accounts the same day, with no multi-day review. The CoT also means Grace doesn't have to hand over the full document."},
-      {t:"\"The certification is what makes the trust legal. Without it, the trust isn't valid.\"",fb:"The trust was valid before Grace walked in. The CoT doesn't create it. It confirms the key facts so HawaiiUSA can rely on them. Saying otherwise could alarm the member and is inaccurate."},
-      {t:"\"It's required by law. I'd recommend you have an attorney tell you what to put on it.\"",fb:"Grace doesn't need an attorney to complete the CoT. The facts come straight from her trust, and you can explain what each part asks. Save attorney referrals for questions about how a trust should be set up."}
+      {t:"\"Sure, leave the whole trust with us. Our team reviews it, and the account should be ready in two to five business days. We'll call you when it's done.\"",fb:"That's the old process. With the CoT, you can open trust accounts the same day, with no multi-day review. The CoT also means Grace doesn't have to hand over the full document."},
+      {t:"\"The certification is what makes your dad's trust legal. Without it, the trust isn't valid, so we have to complete it before anything else.\"",fb:"The trust was valid before Grace walked in. The CoT doesn't create it. It confirms the key facts so HawaiiUSA can rely on them. Saying otherwise could alarm the member and is inaccurate."},
+      {t:"\"It's a short summary of the trust. It confirms who the trustee is and what you can do, so you keep the rest private.\"",c:true,fb:"That's the one. It's accurate, short, and in plain language. It also shows what's in it for Grace: she keeps the private details private, and the account opens today."},
+      {t:"\"It's required by law. I'd have an attorney tell you what to put on it.\"",fb:"Grace doesn't need an attorney to complete the CoT. The facts come straight from her trust, and you can explain what each part asks. Save attorney referrals for questions about how a trust should be set up."}
     ]},
   k1:{mode:"hint",guide:"What does a restatement do to the terms that came before it?",
     stem:"Malia asks, \"I have three documents. Which version do I go by when I fill this out?\" What do you tell her?",
     options:[
-      {t:"\"Go by the 2021 restatement plus the 2024 amendment. The trust still uses its original name and date.\"",c:true,fb:"Yes. The restatement replaced all of the 2012 terms, and the 2024 amendment changes one part of the restatement. Together, they're the current terms. The trust still goes by its original name and date, \"The Kahale Family Trust dated June 10, 2012,\" and that's what goes on the CoT."},
-      {t:"\"Go by the original 2012 trust, since that's the trust's official date.\"",fb:"The 2012 date still identifies the trust, but the restatement replaced all of its terms. If Malia works from the 2012 version, she'd leave out Sam as co-trustee and the rule that they act together."},
-      {t:"\"Go by the 2024 amendment only, since it's the newest.\"",fb:"An amendment changes specific parts. This one changes only the successor trustee. Everything else still comes from the 2021 restatement, so the two go together."},
-      {t:"\"Go by all three, applied in order: 2012, then 2021, then 2024.\"",fb:"Close, and this is a common mix-up. That approach works for amendments, but a restatement starts fresh: it replaces all earlier terms. So the 2012 terms no longer apply. The current terms are the 2021 restatement plus the 2024 amendment."}
+      {t:"\"Only the original 2012 trust, since the trust still goes by that name and date.\"",fb:"The 2012 date still identifies the trust, but the restatement replaced all of its terms. If Malia works from the 2012 version, she'd leave out Sam as co-trustee and the rule that they act together."},
+      {t:"\"Only the 2024 amendment. It's the newest, so it replaces everything before it.\"",fb:"An amendment changes specific parts. This one changes only the successor trustee. Everything else still comes from the 2021 restatement, so the two go together."},
+      {t:"\"All three, in order: start with 2012, then apply the 2021 changes, then the 2024 changes.\"",fb:"Close, and this is a common mix-up. That approach works for amendments, but a restatement starts fresh: it replaces all earlier terms. So the 2012 terms no longer apply. The current terms are the 2021 restatement plus the 2024 amendment."},
+      {t:"\"The 2021 restatement plus the 2024 amendment, under the trust's original name and date.\"",c:true,fb:"Yes. The restatement replaced all of the 2012 terms, and the 2024 amendment changes one part of the restatement. Together, they're the current terms. The trust still goes by its original name and date, \"The Kahale Family Trust dated June 10, 2012,\" and that's what goes on the CoT."}
     ]},
   k2:{mode:"hint",guide:"Which of these people is waiting in the wings?",
     stem:"Malia writes three names on the currently acting trustees line: Malia Kahale, Sam Palakiko, and Hana Palakiko. What do you say?",
     options:[
-      {t:"\"Hana is the successor trustee, so she isn't acting yet. Only you and Sam go on that line.\"",c:true,fb:"Right. The restatement made Malia and Sam co-trustees, and the amendment changed only the successor trustee. Hana steps in only if a co-trustee can no longer serve. You're not reading the trust for Malia. You're helping her match each person to the right role."},
-      {t:"\"That looks right. Everyone named in the trust goes on that line.\"",fb:"The line asks for the trustees acting now. Hana is the successor trustee. She steps in only if a co-trustee can no longer serve, so she doesn't belong there today."},
-      {t:"\"Take Sam off. As the settlor, you're the only trustee.\"",fb:"That was true under the 2012 trust, but the restatement replaced those terms. Malia and Sam are both co-trustees now."},
-      {t:"\"Add Kekoa too, since he was named in the original trust.\"",fb:"Kekoa was the successor trustee, never a current trustee, and the 2024 amendment replaced him with Hana. The acting trustees are Malia and Sam."}
+      {t:"\"That looks right. Everyone named as a trustee in any of your documents goes on that line.\"",fb:"The line asks for the trustees acting now. Hana is the successor trustee. She steps in only if a co-trustee can no longer serve, so she doesn't belong there today."},
+      {t:"\"Take Hana off. She's the successor trustee, so she isn't acting yet. Only you and Sam go on that line.\"",c:true,fb:"Right. The restatement made Malia and Sam co-trustees, and the amendment changed only the successor trustee. Hana steps in only if a co-trustee can no longer serve. You're not reading the trust for Malia. You're helping her match each person to the right role."},
+      {t:"\"Take Sam off. As the person who created the trust, you're the only trustee.\"",fb:"That was true under the 2012 trust, but the restatement replaced those terms. Malia and Sam are both co-trustees now."},
+      {t:"\"Add Kekoa too, since the original trust named him.\"",fb:"Kekoa was the successor trustee, never a current trustee, and the 2024 amendment replaced him with Hana. He's a beneficiary, and beneficiaries don't sign. The acting trustees are Malia and Sam."}
     ]},
   k3:{mode:"hint",guide:"Look again at what Malia said about how she and Sam act.",
     stem:"It's 4:15 p.m. Sam is on Kauaʻi for work all week, and Malia wants to open the account and sign alone today. What's accurate?",
     options:[
-      {t:"The co-trustees must act together, so Malia can't act for the trust alone. Both Malia and Sam need to sign.",c:true,fb:"Exactly. Malia told you the restatement says they \"must act together,\" and the CoT needs to reflect that. It's a frustrating answer for Malia, so explain the reason: you're following her own trust. For next steps on getting Sam's signature, check with RSS."},
-      {t:"She can sign alone. She's the settlor, and a settlor can always act alone on a revocable trust.",fb:"This is the most tempting choice. As settlor, Malia can change the trust by signing a new amendment. But at your desk she's acting as a trustee, and her trust says the co-trustees act together."},
-      {t:"She can sign alone if Sam calls the branch and gives verbal permission.",fb:"A phone call doesn't change the trust's terms. The restatement requires the co-trustees to act together, and that means both of them sign."},
-      {t:"Hana can sign in Sam's place, since she's the successor trustee.",fb:"A successor trustee steps in only when a trustee can no longer serve. A work trip doesn't count. Sam is still a co-trustee, and Hana has no authority yet."}
+      {t:"She can sign alone. She created the trust, and the settlor of a revocable trust can always act on her own.",fb:"This is the most tempting choice. As settlor, Malia can change the trust by signing a new amendment. But at your desk she's acting as a trustee, and her trust says the co-trustees act together."},
+      {t:"She can sign alone if Sam calls the branch and gives his permission.",fb:"A phone call doesn't change the trust's terms. The restatement requires the co-trustees to act together, and that means both of them sign."},
+      {t:"No. Her trust says the co-trustees must act together, so Malia and Sam both need to sign.",c:true,fb:"Exactly. Malia told you the restatement says they \"must act together,\" and the CoT needs to reflect that. It's a frustrating answer for Malia, so explain the reason: you're following her own trust. For next steps on getting Sam's signature, check with RSS."},
+      {t:"Hana can sign in Sam's place while he's away, since she's the successor trustee.",fb:"A successor trustee steps in only when a trustee can no longer serve. A work trip doesn't count. Sam is still a co-trustee, and Hana has no authority yet."}
     ]},
   k4:{mode:"hint",guide:"Who created the trust, and is it revocable?",
     stem:"Malia asks, \"If I want to change who signs, who can actually make that change?\"",
     options:[
-      {t:"Malia, as settlor. The trust is revocable, so she can amend or restate it.",c:true,fb:"Right. In a revocable trust, the settlor can amend or restate it. Malia could sign a new amendment changing the signing rule. What that amendment should say is a question for her attorney, not for you."},
-      {t:"Malia and Sam together, as co-trustees.",fb:"Trustees manage the trust under its current terms. The power to change the terms belongs to the settlor. Here that's Malia alone."},
+      {t:"Malia, as settlor of a revocable trust.",c:true,fb:"Right. In a revocable trust, the settlor can amend or restate it. Malia could sign a new amendment changing the signing rule. What that amendment should say is a question for her attorney, not for you."},
+      {t:"Malia and Sam together. As co-trustees, they have to agree on any change to the trust.",fb:"Trustees manage the trust under its current terms. The power to change the terms belongs to the settlor. Here that's Malia alone."},
       {t:"Hana, as successor trustee.",fb:"A successor trustee has no authority until she takes over as trustee, and even then a trustee doesn't get the settlor's power to rewrite the trust."},
-      {t:"No one. Once a trust is restated, it's locked.",fb:"A restatement replaces earlier terms, but it doesn't lock the trust. Malia already amended it in 2024, and she told you she can still change or cancel it."}
+      {t:"No one. Once a trust has been restated, its terms are locked until the settlor dies.",fb:"A restatement replaces earlier terms, but it doesn't lock the trust. Malia already amended it in 2024, and she told you she can still change or cancel it."}
     ]},
   irr:{mode:"hint",guide:"In an irrevocable trust, what does the settlor give up?",
-    stem:"Robert Kealoha created the Kealoha Education Trust, an irrevocable trust, in 2019. His sister Pua is the trustee. Robert asks you to add him as a signer: \"It's my money, I put it in there.\" What's accurate?",
+    stem:"Robert asks you to add him as a signer on the trust's account. What's accurate?",
     options:[
-      {t:"Robert isn't a trustee. In an irrevocable trust, the settlor generally gives up control, so only Pua signs. If Robert wants changes, he needs to talk with his attorney.",c:true,fb:"Exactly. Robert created the trust, but making it irrevocable means he generally gave up control of it. Pua, the trustee, signs. Explain that kindly, and steer him to his attorney instead of advising him yourself."},
-      {t:"Add him. As the settlor, he can always sign.",fb:"That's closer to how a revocable trust works, and even there, signing comes from serving as trustee. In an irrevocable trust, the settlor generally gives up control. Pua is the trustee, so Pua signs."},
-      {t:"Add him if Pua agrees in writing at the branch.",fb:"This sounds like a fair compromise, but who can act for the trust comes from the trust itself, not from an agreement made at the branch."},
-      {t:"Have Robert sign an amendment making the trust revocable, then add him.",fb:"An irrevocable trust generally can't be undone by the settlor alone. Changes like that involve legal steps outside the branch. Suggesting them also edges into legal advice."}
+      {t:"Add him. He's the settlor, and it's his money in the trust.",fb:"That's closer to how a revocable trust works, and even there, signing comes from serving as trustee. In an irrevocable trust, the settlor generally gives up control. Pua is the trustee, so Pua signs."},
+      {t:"Only Pua signs. In an irrevocable trust, Robert generally gave up control.",c:true,fb:"Exactly. Robert created the trust, but making it irrevocable means he generally gave up control of it. Pua, the trustee, signs. Explain that kindly, and if Robert wants changes, steer him to his attorney instead of advising him yourself."},
+      {t:"Add him if Pua agrees in writing at the branch, since she's the trustee and can approve signers.",fb:"This sounds like a fair compromise, but who can act for the trust comes from the trust itself, not from an agreement made at the branch."},
+      {t:"Have Robert sign an amendment making the trust revocable again, then add him as a signer.",fb:"An irrevocable trust generally can't be undone by the settlor alone. Changes like that involve legal steps outside the branch. Suggesting them also edges into legal advice."}
     ]}
 };
 const APPLY_Q = ["n1","n2","n3","n4","k1","k2","k3","k4","irr"];
@@ -591,11 +637,11 @@ function confidence(set, compare){
   const head = `<thead><tr><th scope="col">Topic</th>${LEVELS.map(l=>`<th scope="col">${l}</th>`).join("")}${compare?'<th scope="col">At the start</th>':""}</tr></thead>`;
   const rows = TOPICS.map(([k,label])=>{
     const cur = (store[set]||{})[k];
-    const cells = LEVELS.map((l,i)=>`<td><label><input type="radio" name="${set}-${k}" value="${i}" data-conf="${set}" data-topic="${k}" ${cur===i?"checked":""}><span class="sr-only" style="position:absolute;left:-9999px">${l}</span></label></td>`).join("");
+    const cells = LEVELS.map((l,i)=>`<td><label><input type="radio" name="${set}-${k}" value="${i}" data-conf="${set}" data-topic="${k}" ${cur===i?"checked":""}><span class="lvl">${l}</span></label></td>`).join("");
     const start = compare ? `<td class="compare">${store.conf[k]!=null?LEVELS[store.conf[k]]:"—"}</td>` : "";
     return `<tr><th scope="row">${label}</th>${cells}${start}</tr>`;
   }).join("");
-  return `<div class="table-scroll"><table class="conf"><caption class="small muted">Choose one rating per row.</caption>${head}<tbody>${rows}</tbody></table></div>`;
+  return `<div class="table-scroll"><table class="conf${compare?" compare":""}"><caption class="small muted">Choose one rating per row.</caption><colgroup><col class="c-topic">${LEVELS.map(()=>"<col>").join("")}${compare?"<col>":""}</colgroup>${head}<tbody>${rows}</tbody></table></div>`;
 }
 
 /* ---------------- Reflection ---------------- */
@@ -690,14 +736,14 @@ ${mcq("pod")}`},
 
 {sec:"activate",title:"The roles in a trust",req:[{t:"roles"},{t:"mcq",id:"names"}],html:()=>`
 <span class="eyebrow">What you already know</span><h2 tabindex="-1">Four roles, one picture</h2>
-<p>A ${t("trust","trust")} is like a car: someone buys it, someone drives it, someone is next in line to drive, and someone rides along. Choose each role to see what it means at your desk.</p>
+<p>A ${t("trust","trust")} is like a car: someone buys it, someone drives it, someone is next in line to drive, and someone rides along. Choose each role to see what it means at your desk. Each box changes color once you've opened it.</p>
 <div class="roles" role="group" aria-label="Trust roles">
 ${[
  ["settlor","Settlor (trustor)","Buys the car: creates the trust and puts assets in"],
  ["trustee","Trustee","Drives the car: manages the trust and signs"],
  ["successor","Successor trustee","Next driver: takes over if the trustee can't serve"],
  ["beneficiary","Beneficiary","Rides along: benefits, but doesn't drive"]
-].map(([k,n,s])=>`<button type="button" class="role-btn" data-role="${k}" aria-expanded="false" aria-controls="role-detail"><span class="rname">${n}</span><span class="rshort">${s}</span></button>`).join("")}
+].map(([k,n,s])=>{const v=(store.roles||{})[k];return `<button type="button" class="role-btn${v?" viewed":""}" data-role="${k}" aria-expanded="false" aria-controls="role-detail"><span class="rname">${n}</span><span class="rshort">${s}</span><span class="vstate" style="position:absolute;left:-9999px">${v?" (viewed)":""}</span></button>`}).join("")}
 </div>
 <div id="role-detail" class="role-detail" hidden tabindex="-1"></div>
 <div class="callout"><strong>One person, many hats</strong>In a living trust, the same person is often the settlor, the trustee, <em>and</em> the beneficiary. So always ask, "What role is this person playing right now?"</div>
@@ -715,7 +761,7 @@ init(el){
     store.roles=store.roles||{}; store.roles[k]=true; save();
     el.querySelectorAll("[data-role]").forEach(x=>x.setAttribute("aria-expanded","false"));
     b.setAttribute("aria-expanded","true");
-    el.querySelectorAll("[data-role]").forEach(x=>{ if((store.roles||{})[x.dataset.role]&&!x.querySelector(".seen")) x.querySelector(".rname").insertAdjacentHTML("beforeend",' <span class="seen" aria-label="(viewed)">✓</span>'); });
+    b.classList.add("viewed"); b.querySelector(".vstate").textContent=" (viewed)";
     box.innerHTML=`<h3>${r.h}</h3>${r.aka?`<p class="muted small">${r.aka}</p>`:""}<p>${r.d}</p><div class="ex"><div class="yes"><b>Example</b>${r.y}</div><div class="no"><b>Non-example</b>${r.n}</div></div>`;
     box.hidden=false; box.focus();
   }));
@@ -789,8 +835,9 @@ ${classify("ri")}`},
 <li>Who gets what, and when. That's private, and it's not needed to open the account.</li>
 <li>Your opinion on whether the trust is set up well</li>
 </ul>
-<h3>Who to go to</h3><ul class="small"><li><b>New Accounts questions:</b> RSS</li><li><b>CoT questions:</b> Deposit Servicing</li></ul></div>
+<h3>Who to go to</h3><ul class="small"><li><b>New Accounts questions:</b> RSS</li><li><b>CoT questions:</b> Deposit Servicing</li><li><b>Loan questions:</b> a qualified NMLS loan officer</li></ul></div>
 </div>
+<div class="callout"><strong>Deposit accounts only</strong>HawaiiUSA's CoT covers trust <b>deposit accounts</b>, like savings and checking. It doesn't apply to <b>loans secured by real property</b>, such as a home equity loan, a home equity line of credit, or a mortgage. If a member asks about using their trust for one of those, refer them to a qualified NMLS loan officer.</div>
 <h3>How to explain it</h3>
 <div class="scene"><p><span class="quote">"This is a short summary of your trust. It confirms the trust exists, who the trustee is, and what you're allowed to do. You fill it in from your trust, I'll explain each part, and you don't have to leave the whole document with us."</span></p></div>
 <div class="callout red"><strong>Explain the form, but don't advise on the trust</strong>You can explain what each part of the CoT asks for and what the roles mean. If a member asks how they <em>should</em> set up or change their trust, refer them to their attorney.</div>
@@ -846,8 +893,8 @@ ${split(`<div class="scene"><p>Late afternoon. Malia Kahale sits down with a fol
 {sec:"apply",wide:true,title:"Malia: acting trustees",req:[{t:"mcq",id:"k2"}],html:()=>`<span class="eyebrow">Your turn · Case 2 · Decision 2 of 4</span><h2 tabindex="-1">Who are the trustees now?</h2>${split(docsPanel(["kahale"],"What Malia tells you",true),mcq("k2"))}`},
 {sec:"apply",wide:true,title:"Malia: signing alone?",req:[{t:"mcq",id:"k3"}],html:()=>`<span class="eyebrow">Your turn · Case 2 · Decision 3 of 4</span><h2 tabindex="-1">Can Malia sign alone?</h2>${split(docsPanel(["kahale"],"What Malia tells you",true),mcq("k3"))}`},
 {sec:"apply",wide:true,title:"Malia: who can change it?",req:[{t:"mcq",id:"k4"}],html:()=>`<span class="eyebrow">Your turn · Case 2 · Decision 4 of 4</span><h2 tabindex="-1">Who can change the trust?</h2>${split(docsPanel(["kahale"],"What Malia tells you",true),mcq("k4"))}`},
-{sec:"apply",title:"Quick case: an irrevocable trust",req:[{t:"mcq",id:"irr"}],html:()=>`<span class="eyebrow">Your turn · Quick case</span><h2 tabindex="-1">One more: an irrevocable trust</h2>
-<div class="scene"><p>Later that week, Robert Kealoha walks in looking frustrated.</p></div>${mcq("irr")}`},
+{sec:"apply",wide:true,title:"Quick case: an irrevocable trust",req:[{t:"mcq",id:"irr"}],html:()=>`<span class="eyebrow">Your turn · Quick case</span><h2 tabindex="-1">One more: an irrevocable trust</h2>
+${split(`<div class="scene"><p>Later that week, Robert Kealoha walks in looking frustrated. His trust already has a savings account at HawaiiUSA.</p></div>${DOCS.kealoha}`,mcq("irr"),"What Robert tells you")}`},
 
 /* ---------- INTEGRATE ---------- */
 {sec:"integrate",title:"Teach it back",req:[{t:"refl",id:"teach"}],html:()=>`
@@ -858,7 +905,7 @@ ${reflect("teach","Write your answer in two or three sentences, as if you're tal
 
 {sec:"integrate",title:"How far you've come",req:[{t:"conf",id:"conf2"},{t:"refl",id:"plan"},{t:"refl",id:"ask"}],html:()=>`
 <span class="eyebrow">Make it yours</span><h2 tabindex="-1">How far have you come?</h2>
-<p>Rate yourself again. The last column shows your rating from the start.</p>
+<p>Rate yourself again. Your rating from the start appears next to each topic.</p>
 ${confidence("conf2",true)}
 ${results()}
 <div class="callout sage"><strong>Check your calibration</strong>Compare your confidence with your first-try results. If you felt sure about a topic but needed a second try, go back to it, or bring it up at the live session.</div>
@@ -878,7 +925,7 @@ ${reflect("ask","What question do you want to bring to the live session?","")}`}
 <li><b>Any changes?</b> Ask about amendments and restatements. The current terms are the latest restatement plus any later amendments.</li>
 <li><b>Stay in your lane.</b> Explain the form, but don't advise on the trust. For trust setup questions, refer the member to their attorney.</li>
 </ol>
-<p class="small"><b>Who to go to:</b> RSS for New Accounts questions · Deposit Servicing for CoT questions · HawaiiUSA's CoT covers deposit accounts only, not loans secured by real property.</p></div>
+<p class="small"><b>Who to go to:</b> RSS for New Accounts questions · Deposit Servicing for CoT questions · A qualified NMLS loan officer for loans. HawaiiUSA's CoT covers deposit accounts only, not loans secured by real property, such as home equity loans.</p></div>
 <div class="btn-row no-print"><button type="button" class="btn" id="copy">Copy the checklist</button><span id="copy-status" role="status" class="small muted"></span></div>
 <h3>Learn more</h3>
 <p>Want to go deeper? These optional resources reinforce what you practiced. Each one opens in a new tab.</p>
