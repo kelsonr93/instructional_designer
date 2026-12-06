@@ -227,8 +227,15 @@ nav.pager{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px 
 .gate:empty{display:none}
 .gate.warn{color:var(--no)}
 .gate.ok{color:var(--ok)}
-#btn-next.locked{background:#BDB6AB;border-color:#BDB6AB;color:#1B1B1B;cursor:not-allowed}
-#btn-next.locked::after{content:" 🔒";font-size:.85em}
+/* Flat brand icons (single colour, inherit via mask) */
+:root{--i-lock:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 10V7a4 4 0 0 1 8 0v3' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath fill-rule='evenodd' d='M6 10h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zm6 4a1.6 1.6 0 0 0-1 2.85V19h2v-2.15A1.6 1.6 0 0 0 12 14z'/%3E%3C/svg%3E");--i-check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.ico{display:inline-block;width:1em;height:1em;vertical-align:-.14em;background:currentColor;-webkit-mask:var(--i-lock) center/contain no-repeat;mask:var(--i-lock) center/contain no-repeat}
+.ico.check{-webkit-mask-image:var(--i-check);mask-image:var(--i-check)}
+.ico.lock{color:var(--gold)}
+.ico.check{color:var(--ok)}
+#btn-next.locked{background:#EDE7DC;border-color:#CFC6B5;color:#4A4A4A;cursor:not-allowed}
+#btn-next.locked:hover{background:#E6DFD2;border-color:#CFC6B5}
+#btn-next.locked::after{content:"";display:inline-block;width:1em;height:1em;margin-left:.5em;vertical-align:-.14em;background:var(--gold);-webkit-mask:var(--i-lock) center/contain no-repeat;mask:var(--i-lock) center/contain no-repeat}
 .outline button.locked{color:var(--muted);cursor:not-allowed}
 .seen{color:var(--ok)}
 /* Dialogs */
@@ -249,6 +256,7 @@ dialog::backdrop{background:rgba(27,27,27,.55)}
 .gloss dt.hl, .gloss dt.hl + dd{background:#FFF6D6}
 .settings fieldset{border:1px solid var(--border);border-radius:var(--radius);margin:0 0 1rem;padding:.75rem 1rem}
 .settings legend{font-weight:700;padding:0 .25rem}
+.settings input{accent-color:var(--red);width:1.15rem;height:1.15rem}
 .settings label{display:inline-flex;gap:.4rem;align-items:center;margin-right:1rem;min-height:40px;cursor:pointer}
 
 /* Side-by-side layout for document + task on laptop and desktop screens */
@@ -331,7 +339,7 @@ body.reduce-motion *{transition:none!important}
         <label><input type="checkbox" id="opt-motion"> Reduce motion</label>
       </fieldset>
     </div>
-    <p class="small muted">Go back to any screen you've reached. A ✓ marks visited screens, and 🔒 marks screens that unlock as you finish each activity. Your progress saves automatically in this browser.</p>
+    <p class="small muted">Go back to any screen you've reached. A <span class="ico check" aria-hidden="true"></span> marks visited screens, and <span class="ico lock" aria-hidden="true"></span> marks screens that unlock as you finish each activity. Your progress saves automatically in this browser.</p>
     <ul class="outline" id="outline"></ul>
     <div class="btn-row"><button class="btn ghost" type="button" id="btn-reset">Start over (clears saved progress)</button></div>
   </div>
@@ -1022,7 +1030,7 @@ function buildOutline(){
   S.forEach((s,i)=>{
     if(s.sec!==last){ html+=`<li class="sec" aria-hidden="true">${SECTIONS[s.sec]}</li>`; last=s.sec; }
     const lock=i>reach;
-    html+=`<li><button type="button" data-go="${i}" ${i===store.i?'aria-current="step"':""} ${lock?'aria-disabled="true" class="locked"':""}><span class="dot" aria-hidden="true">${lock?"🔒":(store.visited[i]?"✓":"")}</span><span>${s.title}<span class="sr" style="position:absolute;left:-9999px">${lock?" (locked: finish earlier pages first)":store.visited[i]?" (visited)":""}, ${SECTIONS[s.sec]}</span></span></button></li>`;
+    html+=`<li><button type="button" data-go="${i}" ${i===store.i?'aria-current="step"':""} ${lock?'aria-disabled="true" class="locked"':""}><span class="dot" aria-hidden="true">${lock?'<span class="ico lock"></span>':(store.visited[i]?'<span class="ico check"></span>':"")}</span><span>${s.title}<span class="sr" style="position:absolute;left:-9999px">${lock?" (locked: finish earlier pages first)":store.visited[i]?" (visited)":""}, ${SECTIONS[s.sec]}</span></span></button></li>`;
   });
   const ol=document.getElementById("outline"); ol.innerHTML=html;
   ol.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{ if(b.getAttribute("aria-disabled")==="true") return; returnFocus=null; dMenu.close(); go(+b.dataset.go); }));
