@@ -41,7 +41,7 @@ tools/
   - Then it calls `releasePartaBlock()`, which moves the fixed block wrapper back into normal flow. Parta counts a block as viewed only when its end marker is visible, and that never happens inside `position: fixed`. Without this step the LMS stays at 0%.
   - External links open through the player window (`openExternal`), because Parta's sandbox blocks pop-ups.
   - Export SCORM with the client's LMS settings. For HawaiiUSA Cornerstone: SCORM 2004 3rd Edition (`scorm2004edition3`), `trackBy: courseCompletion`, 100% threshold, `passedIncomplete`. Rebuild later exports with `update_project_export`.
-  - Verify the downloaded package with `node tools/scorm-mock-lms/run.js <export.zip>`. It must report incomplete until Finish, then completed / passed.
+  - Verify the downloaded package with `node tools/scorm-mock-lms/run.js <export.zip>`. It must report incomplete until Finish, then completed / passed. The script plays the course with the reference build's activity selectors; extend it if a course adds a new activity type.
 - Published pages can't use `window.print`, `alert`, `confirm` or remote images. Use in-page alternatives and embed images as data URIs.
 
 ## Design defaults
@@ -67,7 +67,8 @@ Reference build: `projects/hawaiiusa-certification-of-trust/courses/cot-ecourse/
 - **Rating tables:** keep the rating labels on one line with equal-width columns (`table-layout: fixed`). On phones, stack each row as its own box with equal-width choices and visible labels.
 - **"Viewed" states:** show opened cards, tabs and similar items with a color and border change, not check marks, plus hidden "(viewed)" text for screen readers.
 - **Referrals:** use the client's exact referral wording (for HawaiiUSA loans: "a qualified NMLS loan officer").
-- **Learn more:** end with a resources list (title, source, time estimate) when the client supplies links.
+- **Learn more:** end with a resources list (title, source, time estimate) when the client supplies links. External links open in a new tab through `openExternal` (works inside Parta's sandbox), with the address shown as a fallback.
+- **Finish:** the last page has a "One last step" callout telling learners to select **Finish course** to record completion. Finish checks that every gated activity is done (if not, it sends the learner to the first open one), then confirms in the footer status. The LMS calls in `finishCourse()` are harmless outside a SCORM player, so keep them in every build.
 - **Layout:** use a fluid root font size, put the document beside the question at 1200px and wider, and progress is saved in localStorage.
 - **Verify:** script a full playthrough with Playwright (every gated page blocks until its activity is done) and measure the header and footer at all four widths before publishing. At final production, also run the mock-LMS test on the exported package.
 
