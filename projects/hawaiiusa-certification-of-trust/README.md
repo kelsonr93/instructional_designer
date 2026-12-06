@@ -10,7 +10,7 @@
 
 | Course | Folder | Status | Test link (private) | Parta project |
 |---|---|---|---|---|
-| CoT eCourse (~30 min) | [`courses/cot-ecourse/`](courses/cot-ecourse/index.html) | SCORM pass/incomplete verified in the client's SCORM test; SME review pending. Menu and glossary drawers are on the test link only (not yet in the Parta package) | https://claude.ai/artifact/GGGfmjGJwgF8bmwrejHjG4 | [Opening Trust Accounts: Certification of Trust (HTML version)](https://app.parta.io/#/app/6fef4376-0464-4dfb-9e9d-37ff68aead2f/project/68c3d5d2-1893-4bd7-8f87-b58655818e2e) (In-Progress folder) |
+| CoT eCourse (~30 min) | [`courses/cot-ecourse/`](courses/cot-ecourse/index.html) | SCORM package rebuilt with the menu and glossary drawers (Dec 6); pass/incomplete verified in the client's SCORM test; SME review pending | https://claude.ai/artifact/GGGfmjGJwgF8bmwrejHjG4 | [Opening Trust Accounts: Certification of Trust (HTML version)](https://app.parta.io/#/app/6fef4376-0464-4dfb-9e9d-37ff68aead2f/project/68c3d5d2-1893-4bd7-8f87-b58655818e2e) (In-Progress folder) |
 | Live session (form + member conversation) | — | Not started | — | — |
 
 ### Parta setup (CoT eCourse)
@@ -18,7 +18,7 @@
 - **Project:** `68c3d5d2-1893-4bd7-8f87-b58655818e2e`, in the In-Progress folder, with the "Blank for HTML Creations" branding (`412554cf-2a1c-4162-b48a-20cc6d6e92a4`). This branding has no section padding, Parta nav buttons, sidebar or header menu; the course has its own header and Back/Next.
 - **Structure:** one landing section (`1cb37c5c-47e5-4a62-9bc1-23bf004ac273`) with one view block (`4a7154e3-8ab9-447b-bed4-9e3db8f6d89a`).
 - **Embed:** the block's `embedded/0` is a **zip archive** of the course (`sourceType: zip`, entry `index.html`, completion "On completion" / `scormPassed`). The SCORM package carries the course itself, so learners never reach Amazon S3, which HawaiiUSA's firewall blocks. Zip embeds render only inside the SCORM export, not in Parta's web preview.
-- **Library file:** `cot-ecourse-v8.zip` (fileMetaId `7783ae39-0e83-4309-b276-d56859d22487`). Superseded versions were deleted from the library; the source is `courses/cot-ecourse/index.html` in git.
+- **Library file:** `cot-ecourse-v9.zip` (fileMetaId `46dc60d1-0991-44c6-8dc8-872ce87a31b8`). Superseded versions were deleted from the library; the source is `courses/cot-ecourse/index.html` in git.
 - **Block layout:** the root node is `position: fixed` on all four edges, with one `1fr` row and `rowsGap` 0, so the course fills the browser window at every size. With the default grid, the iframe was a fixed ~792px tall.
 
 ### LMS completion (Cornerstone: SCORM 2004 3rd Edition, Passed/Incomplete)
@@ -29,7 +29,7 @@
   2. Calls `releasePartaBlock()`. It moves the fixed block wrapper back into normal flow at the same full-screen size. Parta counts a block toward progress only when an end marker at the bottom of the block comes into view, and its IntersectionObserver can't see anything inside a `position: fixed` element. Without this step the LMS stays at incomplete / 0%. Block Builder has no way to fill the window without `position: fixed`, and a `perspective` on block nodes traps fixed children too, so the fix lives in the course. **If Parta updates its player, re-test.**
 - **Learn more links:** they open through the player window, because Parta's sandbox blocks pop-ups from the course frame. If the learner's system blocks that too, the course shows the address to copy.
 - **Progress saving:** stored in the learner's browser (localStorage). A learner who switches computers mid-course starts over, but a recorded Passed status stays in Cornerstone.
-- **Export:** `ef799cf1-be57-41ca-a5d2-ff09ba4afbed`, with SCORM 2004 3rd Edition, course-completion tracking, a 100% threshold and Passed/Incomplete. Latest build: `e61be0bf-e096-4aee-b1af-cf9abde2569d`. A local copy is in `exports/` (gitignored); the download is also on the project's Export page.
+- **Export:** `ef799cf1-be57-41ca-a5d2-ff09ba4afbed`, with SCORM 2004 3rd Edition, course-completion tracking, a 100% threshold and Passed/Incomplete. Latest build: `92cf7ccc-0031-4df0-8521-d392e3045005` (v9, with the menu and glossary drawers). A local copy is in `exports/` (gitignored); the download is also on the project's Export page.
 - **Verified:** `node tools/scorm-mock-lms/run.js projects/hawaiiusa-certification-of-trust/exports/cot-ecourse-scorm2004-3rd-cornerstone.zip` reports incomplete on launch, midway and on the last page, then completed / passed / 1 after Finish. The layout is identical before and after the release step at 1366, 1920, 2560 and 390 widths.
 - **During revisions (for example, stakeholder feedback):** iterate on the artifact page. If Parta needs a review copy, switch `embedded/0` back to a link to the uploaded HTML (`{sourceType:"link", url:<file URL>, completion:"none"}`). Re-zip and re-export only when the revision is final.
 - **To re-package for production:**
@@ -66,7 +66,6 @@
 ## Open items
 
 - **Cornerstone test:** done. The client confirmed pass/incomplete reporting works in their SCORM testing (Dec 6).
-- **Re-package for production:** the Parta zip (v8) and SCORM export predate the menu and glossary drawers. When the course is final, upload a new zip, point the embed at it, rebuild the export with `update_project_export` and rerun the mock-LMS test.
 
 **For SME review:**
 
