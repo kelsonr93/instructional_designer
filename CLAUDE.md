@@ -38,3 +38,19 @@ projects/
 - Voice: present tense, active voice, conversational.
 - Scenarios align to the objectives. Distractors are plausible mistakes. Each option gets its own explanatory feedback.
 - When a client has brand settings in the Parta workspace (Instructional_Designer MCP), pull the branding from there.
+
+## Course patterns (single-file HTML eCourses)
+
+Reference build: `projects/hawaiiusa-certification-of-trust/courses/cot-ecourse/index.html`. Start new courses from its structure.
+
+- **Structure:** Merrill sections (Start here, What you already know, See how it works, Your turn, Make it yours). Use a worked example with fading guidance: prompts shown first, then hints on request. Add confidence ratings before and after, plus reflections.
+- **Gated navigation:** Next stays locked (`aria-disabled`, with a status message saying what's left) until the page's activity is done: questions answered correctly, sorts complete, every rating given, reflections written. Learners can go back to any page they've reached. The menu shows locked and completed pages with flat, brand-colored icons (SVG masks, not emoji).
+- **Header and footer:** size them to their content, with no extra white space. The footer centers Back/Next (at least 48px tall) with the page count and lock status directly above them.
+- **Feedback:** give a short title ("Correct." / "Try again."), then an explanation of why. Don't repeat the title in the text.
+- **Learn more:** end with a resources list (title, source, time estimate) when the client supplies links.
+- **Layout:** use a fluid root font size, put the document beside the question at 1200px and wider, and progress is saved in localStorage.
+- **Verify:** script a full playthrough with Playwright (every gated page blocks until its activity is done) and measure the header and footer at all four widths before publishing.
+
+## Environment
+
+- The "instructional_designer" cloud environment allows `mcp.parta.io`, `app.parta.io`, the Parta S3 host and Google Fonts, so Block Builder preview links can be opened with Playwright.
