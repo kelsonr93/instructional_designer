@@ -13,10 +13,10 @@
   --sage:#D0DC9D; --sage-light:#EEF2D9; --sand:#F3EEE6; --ink:#1B1B1B;
   --muted:#595959; --border:#DDD6CA; --white:#fff;
   --ok-bg:#E8F5DF; --ok:#2E5A1C; --no-bg:#FBEAE8; --no:#7E2219;
-  --radius:8px; --fs:100%; --lh:1.6;
+  --radius:8px; --fsm:1; --lh:1.6;
 }
 *{box-sizing:border-box}
-html{font-size:var(--fs)}
+html{font-size:calc(clamp(16px, calc(9px + .5vw), 21px) * var(--fsm))}
 body{margin:0;font-family:Montserrat,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--sand);line-height:var(--lh);font-size:1.0625rem}
 body.spacious{--lh:1.9;letter-spacing:.02em;word-spacing:.08em}
 a{color:var(--red)}
@@ -26,8 +26,8 @@ a{color:var(--red)}
 
 /* Header */
 header.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--border)}
-.top-row{display:flex;align-items:center;gap:1rem;max-width:1100px;margin:0 auto;padding:.6rem 1rem}
-.top-row img{height:34px;width:auto;display:block}
+.top-row{display:flex;align-items:center;gap:1rem;max-width:86rem;margin:0 auto;padding:.6rem 1rem}
+.top-row img{height:2.1rem;width:auto;display:block}
 .course-name{font-weight:600;font-size:.95rem;color:var(--muted);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:1px solid var(--border);padding-left:1rem}
 .icon-btn{font:inherit;font-weight:600;font-size:.9rem;background:#fff;color:var(--ink);border:2px solid var(--border);border-radius:999px;padding:.45rem 1rem;min-height:44px;cursor:pointer}
 .icon-btn:hover{border-color:var(--red);color:var(--red)}
@@ -35,7 +35,8 @@ header.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px so
 .progress-bar{height:100%;background:var(--red);width:0;transition:width .3s}
 
 /* Main */
-main{max-width:860px;margin:1.5rem auto 7rem;padding:0 1rem}
+main{max-width:54rem;margin:1.5rem auto 7rem;padding:0 1rem}
+body.wide main,body.wide .pager-row{max-width:86rem}
 .screen{background:#fff;border-radius:12px;padding:2rem 2.25rem;box-shadow:0 1px 3px rgba(0,0,0,.06)}
 .eyebrow{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--olive);background:var(--sage-light);padding:.25rem .7rem;border-radius:999px;margin-bottom:.75rem}
 h1,h2,h3{line-height:1.25;margin:.25rem 0 1rem}
@@ -219,7 +220,7 @@ textarea:focus{border-color:var(--red)}
 
 /* Footer nav */
 nav.pager{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);z-index:20}
-.pager-row{max-width:860px;margin:0 auto;padding:.75rem 1rem;display:flex;align-items:center;gap:1rem}
+.pager-row{max-width:54rem;margin:0 auto;padding:.75rem 1rem;display:flex;align-items:center;gap:1rem}
 .pager-row .count{flex:1;text-align:center;font-size:.9rem;color:var(--muted);font-weight:600}
 
 /* Dialogs */
@@ -242,6 +243,25 @@ dialog::backdrop{background:rgba(27,27,27,.55)}
 .settings legend{font-weight:700;padding:0 .25rem}
 .settings label{display:inline-flex;gap:.4rem;align-items:center;margin-right:1rem;min-height:40px;cursor:pointer}
 
+/* Side-by-side layout for document + task on laptop and desktop screens */
+.docs-grid{display:grid;gap:1rem}
+@media (min-width:1200px){
+  .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:start}
+  .split-l{position:sticky;top:calc(var(--hh,70px) + 1rem);max-height:calc(100vh - var(--hh,70px) - var(--fh,80px) - 2rem);overflow:auto;padding-right:.35rem}
+  .split .doc:first-child,.split details.docs,.split .scene{margin-top:0}
+  .split fieldset.q{margin-top:0}
+  .docs-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+  .docs-grid .doc{margin:0}
+}
+/* Short laptop screens (e.g. 1366x768): tighter chrome */
+@media (max-height:820px){
+  .top-row{padding:.35rem 1rem}
+  .pager-row{padding:.45rem 1rem}
+  .icon-btn{min-height:40px;padding:.35rem .9rem}
+  nav.pager .btn{min-height:44px;padding:.5rem 1.2rem}
+  main{margin-top:1rem}
+  .screen{padding:1.5rem 2rem}
+}
 @media (max-width:640px){
   .screen{padding:1.25rem}
   h2{font-size:1.45rem}
@@ -368,6 +388,7 @@ const DOCS = {
     <p>The Settlor, Malia Kahale, amends Article 3 of the restated trust to read: "If a Co-Trustee can no longer serve, Hana Palakiko serves as Successor Trustee."</p>
     <p>All other terms of the restated trust remain in effect.</p></article>`
 };
+function split(l,r){ return `<div class="split"><div class="split-l" role="region" aria-label="Trust document" tabindex="0">${l}</div><div class="split-r">${r}</div></div>`; }
 function docsPanel(keys, label, open){
   return `<details class="docs"${open?" open":""}><summary>${label||"View the trust document"}</summary><div class="inner">${keys.map(k=>DOCS[k]).join("")}</div></details>`;
 }
@@ -704,17 +725,15 @@ ${classify("ri")}`},
 <div class="callout red"><strong>Explain the form, but don't advise on the trust</strong>You can explain what each part of the CoT asks for and translate the roles in the member's trust onto HawaiiUSA's CoT. If a member asks how they <em>should</em> set up or change their trust, refer them to their attorney.</div>
 ${mcq("scope")}`},
 
-{sec:"show",title:"Watch Kainoa: meet the Akanas",html:()=>`
+{sec:"show",wide:true,title:"Watch Kainoa: meet the Akanas",html:()=>`
 <span class="eyebrow">See how it works · Worked example</span><h2 tabindex="-1">Watch Kainoa handle a trust opening</h2>
-<div class="scene"><p>Kainoa has been an MSR at Main for three years. Daniel and Leilani Akana sit down at his desk with their trust. <span class="quote">"We set this up a few years ago. Can we open a savings account for it?"</span></p><p>Kainoa asks to see the trust and turns to the key articles. Read the excerpt yourself first. What do you notice?</p></div>
-${DOCS.akana}
-<p class="muted small">Next, you'll follow Kainoa's thinking one step at a time.</p>`},
+<div class="split"><div class="split-l"><div class="scene"><p>Kainoa has been an MSR at Main for three years. Daniel and Leilani Akana sit down at his desk with their trust. <span class="quote">"We set this up a few years ago. Can we open a savings account for it?"</span></p><p>Kainoa asks to see the trust and turns to the key articles. Read the excerpt yourself first. What do you notice?</p></div>
+<p class="muted small">Next, you'll follow Kainoa's thinking one step at a time.</p></div><div class="split-r">${DOCS.akana}</div></div>`},
 
-{sec:"show",title:"Kainoa's thinking, step by step",html:()=>`
+{sec:"show",wide:true,title:"Kainoa's thinking, step by step",html:()=>`
 <span class="eyebrow">See how it works · Worked example</span><h2 tabindex="-1">Kainoa's thinking, step by step</h2>
 <p>Reveal one step at a time. Before each reveal, guess what Kainoa will do.</p>
-${docsPanel(["akana"],"View the Akana trust excerpt")}
-${steps()}`,
+${split(docsPanel(["akana"],"View the Akana trust excerpt",true),steps())}`,
 init(el){
   const next=el.querySelector("#step-next"), all=el.querySelector("#step-all");
   function show(n){ store.steps=n; save();
@@ -725,22 +744,20 @@ init(el){
   all&&all.addEventListener("click",()=>{ show(STEPS.length); el.querySelector("#step-1").focus(); });
 }},
 
-{sec:"show",title:"Spot the errors",html:()=>`
+{sec:"show",wide:true,title:"Spot the errors",html:()=>`
 <span class="eyebrow">See how it works · Compare</span><h2 tabindex="-1">Good vs. bad: spot the errors</h2>
 <p>A newer coworker drafted the key facts for the Akana trust before Kainoa reviewed them. Compare the draft with the trust document and <b>check every line that's wrong</b>.</p>
-${docsPanel(["akana"],"View the Akana trust excerpt",true)}
-${spot()}`},
+${split(docsPanel(["akana"],"View the Akana trust excerpt",true),spot())}`},
 
 /* ---------- APPLY ---------- */
-{sec:"apply",title:"Case 1: Meet Grace",html:()=>`
+{sec:"apply",wide:true,title:"Case 1: Meet Grace",html:()=>`
 <span class="eyebrow">Your turn · Case 1 of 2</span><h2 tabindex="-1">Now it's your turn: Grace Nakamura</h2>
-<p>From here on, <b>you're the MSR</b>. This case includes thinking prompts to guide you. The next one won't.</p>
+<div class="split"><div class="split-l"><p>From here on, <b>you're the MSR</b>. This case includes thinking prompts to guide you. The next one won't.</p>
 <div class="scene"><p>Grace Nakamura sits down across from you. <span class="quote">"My dad passed away in October. He had a trust, and I'm supposed to handle it. I need a savings account for the trust so I can deposit the money from selling his car."</span></p><p>She hands you the trust.</p></div>
-${DOCS.nakamura}
-<p class="small muted">Take a moment to map the roles yourself before you move on: who's the settlor, the trustee, the successor trustee, and the beneficiaries?</p>`},
-{sec:"apply",title:"Grace: who signs?",html:()=>`<span class="eyebrow">Your turn · Case 1 · Decision 1 of 4</span><h2 tabindex="-1">Who can sign?</h2>${docsPanel(["nakamura"],"View the Nakamura trust",true)}${mcq("n1")}`},
-{sec:"apply",title:"Grace: revocable?",html:()=>`<span class="eyebrow">Your turn · Case 1 · Decision 2 of 4</span><h2 tabindex="-1">Revocable or irrevocable?</h2>${docsPanel(["nakamura"],"View the Nakamura trust")}${mcq("n2")}`},
-{sec:"apply",title:"Grace: Alan calls",html:()=>`<span class="eyebrow">Your turn · Case 1 · Decision 3 of 4</span><h2 tabindex="-1">Alan calls the branch</h2>${docsPanel(["nakamura"],"View the Nakamura trust")}${mcq("n3")}`},
+<p class="small muted">Take a moment to map the roles yourself before you move on: who's the settlor, the trustee, the successor trustee, and the beneficiaries?</p></div><div class="split-r">${DOCS.nakamura}</div></div>`},
+{sec:"apply",wide:true,title:"Grace: who signs?",html:()=>`<span class="eyebrow">Your turn · Case 1 · Decision 1 of 4</span><h2 tabindex="-1">Who can sign?</h2>${split(docsPanel(["nakamura"],"View the Nakamura trust",true),mcq("n1"))}`},
+{sec:"apply",wide:true,title:"Grace: revocable?",html:()=>`<span class="eyebrow">Your turn · Case 1 · Decision 2 of 4</span><h2 tabindex="-1">Revocable or irrevocable?</h2>${split(docsPanel(["nakamura"],"View the Nakamura trust",true),mcq("n2"))}`},
+{sec:"apply",wide:true,title:"Grace: Alan calls",html:()=>`<span class="eyebrow">Your turn · Case 1 · Decision 3 of 4</span><h2 tabindex="-1">Alan calls the branch</h2>${split(docsPanel(["nakamura"],"View the Nakamura trust",true),mcq("n3"))}`},
 {sec:"apply",title:"Grace: explain the CoT",html:()=>`<span class="eyebrow">Your turn · Case 1 · Decision 4 of 4</span><h2 tabindex="-1">Explain the CoT</h2>${mcq("n4")}`},
 {sec:"apply",title:"Pause and check",html:()=>{
   const ids=["n1","n2","n3","n4"], labels={n1:"Who signs",n2:"Revocable vs. irrevocable",n3:"Beneficiary vs. trustee",n4:"Explaining the CoT"};
@@ -750,15 +767,15 @@ ${DOCS.nakamura}
 <div class="callout sage"><strong>Before Case 2</strong>Where did you hesitate? Case 2 is harder: three documents and no thinking prompts. A hint is still there if you need it. Try reasoning it out first, and use the hint only if you get stuck.</div>
 ${reflect("pause","Optional: In a sentence, what will you watch for in the next case?","")}`}},
 
-{sec:"apply",title:"Case 2: Meet Malia",html:()=>`
+{sec:"apply",wide:true,title:"Case 2: Meet Malia",html:()=>`
 <span class="eyebrow">Your turn · Case 2 of 2</span><h2 tabindex="-1">Malia Kahale brings three documents</h2>
 <div class="scene"><p>Late afternoon. Malia Kahale hands you a folder. <span class="quote">"Here's our family trust. There's the original, plus some updates our attorney did. I'd like to open a savings account for it today."</span></p></div>
 <p>Read all three documents. The highlights are yours to notice.</p>
-${DOCS.kahale1}${DOCS.kahale2}${DOCS.kahale3}`},
-{sec:"apply",title:"Malia: which documents?",html:()=>`<span class="eyebrow">Your turn · Case 2 · Decision 1 of 4</span><h2 tabindex="-1">Which documents rule?</h2>${docsPanel(["kahale1","kahale2","kahale3"],"View all three Kahale documents")}${mcq("k1")}`},
-{sec:"apply",title:"Malia: acting trustees",html:()=>`<span class="eyebrow">Your turn · Case 2 · Decision 2 of 4</span><h2 tabindex="-1">Who are the trustees now?</h2>${docsPanel(["kahale2","kahale3"],"View the restatement and amendment")}${mcq("k2")}`},
-{sec:"apply",title:"Malia: signing alone?",html:()=>`<span class="eyebrow">Your turn · Case 2 · Decision 3 of 4</span><h2 tabindex="-1">Can Malia sign alone?</h2>${docsPanel(["kahale2","kahale3"],"View the restatement and amendment")}${mcq("k3")}`},
-{sec:"apply",title:"Malia: who can change it?",html:()=>`<span class="eyebrow">Your turn · Case 2 · Decision 4 of 4</span><h2 tabindex="-1">Who can change the trust?</h2>${docsPanel(["kahale2","kahale3"],"View the restatement and amendment")}${mcq("k4")}`},
+<div class="docs-grid">${DOCS.kahale1}${DOCS.kahale2}${DOCS.kahale3}</div>`},
+{sec:"apply",wide:true,title:"Malia: which documents?",html:()=>`<span class="eyebrow">Your turn · Case 2 · Decision 1 of 4</span><h2 tabindex="-1">Which documents rule?</h2>${split(docsPanel(["kahale1","kahale2","kahale3"],"View all three Kahale documents",true),mcq("k1"))}`},
+{sec:"apply",wide:true,title:"Malia: acting trustees",html:()=>`<span class="eyebrow">Your turn · Case 2 · Decision 2 of 4</span><h2 tabindex="-1">Who are the trustees now?</h2>${split(docsPanel(["kahale2","kahale3"],"View the restatement and amendment",true),mcq("k2"))}`},
+{sec:"apply",wide:true,title:"Malia: signing alone?",html:()=>`<span class="eyebrow">Your turn · Case 2 · Decision 3 of 4</span><h2 tabindex="-1">Can Malia sign alone?</h2>${split(docsPanel(["kahale2","kahale3"],"View the restatement and amendment",true),mcq("k3"))}`},
+{sec:"apply",wide:true,title:"Malia: who can change it?",html:()=>`<span class="eyebrow">Your turn · Case 2 · Decision 4 of 4</span><h2 tabindex="-1">Who can change the trust?</h2>${split(docsPanel(["kahale2","kahale3"],"View the restatement and amendment",true),mcq("k4"))}`},
 {sec:"apply",title:"Quick case: an irrevocable trust",html:()=>`<span class="eyebrow">Your turn · Quick case</span><h2 tabindex="-1">One more: an irrevocable trust</h2>
 <div class="scene"><p>Later that week, Robert Kealoha walks in looking frustrated.</p></div>${mcq("irr")}`},
 
@@ -780,7 +797,7 @@ ${reflect("ask","What question do you want to bring to the live session?","")}`}
 
 {sec:"integrate",title:"Your trust opening checklist",html:()=>`
 <span class="eyebrow">Make it yours</span><h2 tabindex="-1">You're ready for the live session</h2>
-<p>Here's everything you practiced, on one page. Print it or save it as a PDF for your desk.</p>
+<p>Here's everything you practiced, on one page. Copy it into a note or document to keep at your desk.</p>
 <div class="jobaid"><h3>Trust opening checklist</h3>
 <ol>
 <li><b>Name and date.</b> Copy them exactly from the title page. For a restated trust, keep the original date.</li>
@@ -792,11 +809,17 @@ ${reflect("ask","What question do you want to bring to the live session?","")}`}
 <li><b>Stay in your lane.</b> Explain the form, but don't advise on the trust. For trust setup questions, refer the member to their attorney.</li>
 </ol>
 <p class="small"><b>Who to go to:</b> RSS for New Accounts questions · Deposit Servicing for CoT questions · HawaiiUSA's CoT covers deposit accounts only, not loans secured by real property.</p></div>
-<div class="btn-row no-print"><button type="button" class="btn" id="print">Print or save the checklist</button></div>
+<div class="btn-row no-print"><button type="button" class="btn" id="copy">Copy the checklist</button><span id="copy-status" role="status" class="small muted"></span></div>
 <h3>What's next</h3>
 <p>In the live session, you'll walk through HawaiiUSA's CoT form and practice the member conversation out loud. Bring the question you wrote down.</p>
 <p class="lead"><b>Mahalo for completing the course!</b></p>`,
-init(el){ el.querySelector("#print").addEventListener("click",()=>window.print()); }}
+init(el){
+  const st=el.querySelector("#copy-status"), box=el.querySelector(".jobaid");
+  el.querySelector("#copy").addEventListener("click",async()=>{
+    try{ await navigator.clipboard.writeText(box.innerText); st.textContent="Copied. Paste it wherever you keep notes."; }
+    catch(e){ const r=document.createRange(); r.selectNodeContents(box); const sel=getSelection(); sel.removeAllRanges(); sel.addRange(r); st.textContent="Checklist selected. Press Ctrl+C (or Cmd+C) to copy."; }
+  });
+}}
 ];
 
 /* ---------------- State ---------------- */
@@ -814,7 +837,9 @@ const $back=document.getElementById("btn-back"), $next=document.getElementById("
 function go(i, focus){
   i=Math.max(0,Math.min(S.length-1,i)); store.i=i; store.visited[i]=true; save();
   const s=S[i];
+  document.body.classList.toggle("wide",!!s.wide);
   $screen.innerHTML=s.html();
+  setChrome();
   bind($screen); if(s.init) s.init($screen);
   const pct=Math.round(((i+1)/S.length)*100);
   document.getElementById("progress-bar").style.width=pct+"%";
@@ -828,6 +853,13 @@ function go(i, focus){
 }
 $back.addEventListener("click",()=>go(store.i-1));
 $next.addEventListener("click",()=>{ if(store.i<S.length-1) go(store.i+1); else { store.done=true; save(); $count.textContent="Course complete. Nice work!"; } });
+
+function setChrome(){
+  const r=document.documentElement.style;
+  r.setProperty("--hh",document.querySelector("header.top").offsetHeight+"px");
+  r.setProperty("--fh",document.querySelector("nav.pager").offsetHeight+"px");
+}
+window.addEventListener("resize",setChrome);
 
 /* ---------------- Bindings ---------------- */
 function bind(el){
@@ -947,7 +979,7 @@ function openGloss(key,from){
 /* ---------------- Settings ---------------- */
 function applySettings(){
   const st=store.settings;
-  document.documentElement.style.setProperty("--fs",st.fs+"%");
+  document.documentElement.style.setProperty("--fsm",(+st.fs/100)||1); setChrome();
   document.body.classList.toggle("spacious",!!st.spacing);
   document.body.classList.toggle("reduce-motion",!!st.motion);
   document.querySelectorAll('input[name="fs"]').forEach(r=>r.checked=(r.value===st.fs));
@@ -957,9 +989,12 @@ function applySettings(){
 document.querySelectorAll('input[name="fs"]').forEach(r=>r.addEventListener("change",()=>{ store.settings.fs=r.value; save(); applySettings(); }));
 document.getElementById("opt-spacing").addEventListener("change",e=>{ store.settings.spacing=e.target.checked; save(); applySettings(); });
 document.getElementById("opt-motion").addEventListener("change",e=>{ store.settings.motion=e.target.checked; save(); applySettings(); });
-document.getElementById("btn-reset").addEventListener("click",()=>{
-  if(confirm("Start over? This clears your answers, ratings, and notes saved in this browser.")){ const s=store.settings; store=fresh(); store.settings=s; save(); dMenu.close(); go(0); }
+const $reset=document.getElementById("btn-reset");
+$reset.addEventListener("click",()=>{
+  if($reset.dataset.armed!=="1"){ $reset.dataset.armed="1"; $reset.textContent="Click again to confirm: clear all answers, ratings, and notes"; return; }
+  const st=store.settings; store=fresh(); store.settings=st; save(); dMenu.close(); go(0);
 });
+dMenu.addEventListener("close",()=>{ $reset.dataset.armed=""; $reset.textContent="Start over (clears saved progress)"; });
 
 applySettings();
 go(store.i||0,false);
