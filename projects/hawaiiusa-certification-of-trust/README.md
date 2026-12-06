@@ -8,10 +8,18 @@
 
 ## Courses
 
-| Course | Folder | Status | Test link (private) |
-|---|---|---|---|
-| CoT eCourse (~30 min) | [`courses/cot-ecourse/`](courses/cot-ecourse/index.html) | Draft, needs SME review | https://claude.ai/artifact/GGGfmjGJwgF8bmwrejHjG4 |
-| Live session (form + member conversation) | — | Not started | — |
+| Course | Folder | Status | Test link (private) | Parta project |
+|---|---|---|---|---|
+| CoT eCourse (~30 min) | [`courses/cot-ecourse/`](courses/cot-ecourse/index.html) | In Parta for development; needs SME review | https://claude.ai/artifact/GGGfmjGJwgF8bmwrejHjG4 | [Opening Trust Accounts: Certification of Trust (HTML version)](https://app.parta.io/#/app/6fef4376-0464-4dfb-9e9d-37ff68aead2f/project/68c3d5d2-1893-4bd7-8f87-b58655818e2e) (In-Progress folder) |
+| Live session (form + member conversation) | — | Not started | — | — |
+
+### Parta setup (CoT eCourse)
+
+- **Project:** `68c3d5d2-1893-4bd7-8f87-b58655818e2e`, in the In-Progress folder, with the "HawaiiUSA brand with Course Buttons" branding.
+- **Structure:** one landing section with one block. The block embeds the course HTML by link, the same setup as "Trust Accounts: Foundations (full HTML version)."
+- **File in the project library:** `cot-ecourse.html` (fileMetaId `4f98806a-a463-4a02-88eb-2b4ee28a2727`).
+- **Completion:** set to `none`.
+- **To update:** upload the new HTML, then point the block's embed URL at it, or use `replace_asset`.
 
 ## Intake decisions (eCourse)
 
