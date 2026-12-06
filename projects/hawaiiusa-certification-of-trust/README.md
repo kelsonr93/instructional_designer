@@ -31,7 +31,8 @@
 - **Progress saving:** stored in the learner's browser (localStorage). A learner who switches computers mid-course starts over, but a recorded Passed status stays in Cornerstone.
 - **Export:** `ef799cf1-be57-41ca-a5d2-ff09ba4afbed`, with SCORM 2004 3rd Edition, course-completion tracking, a 100% threshold and Passed/Incomplete. Latest build: `e61be0bf-e096-4aee-b1af-cf9abde2569d`. A local copy is in `exports/` (gitignored); the download is also on the project's Export page.
 - **Verified:** `node tools/scorm-mock-lms/run.js projects/hawaiiusa-certification-of-trust/exports/cot-ecourse-scorm2004-3rd-cornerstone.zip` reports incomplete on launch, midway and on the last page, then completed / passed / 1 after Finish. The layout is identical before and after the release step at 1366, 1920, 2560 and 390 widths.
-- **To update the course:**
+- **During revisions (for example, stakeholder feedback):** iterate on the artifact page. If Parta needs a review copy, switch `embedded/0` back to a link to the uploaded HTML (`{sourceType:"link", url:<file URL>, completion:"none"}`). Re-zip and re-export only when the revision is final.
+- **To re-package for production:**
   1. Zip `index.html` on its own.
   2. Upload the zip to the project library.
   3. Point `embedded/0` at it: `{sourceType:"zip", zipFile:{id:<fileMetaId>, source:"file", url:null}, zipPath:"index.html", completion:"scormPassed"}`.

@@ -25,17 +25,18 @@ tools/
 - Before you design anything, propose intake options (audience, objectives, scope, tone) and wait for confirmation.
 - After each build, publish the course as a **private artifact page** so the user can test it quickly. Keep the same artifact across revisions, and record its link in the project README.
 - Check the layout at 1366×768, 1920×1080 and 2560×1440, plus a phone width.
+- **Two phases in Parta.** Use whatever is easiest and cheapest while the course is still changing. Package for the LMS only when the client is ready for final production and export.
+  - **Development and iteration (default):** upload the plain HTML and embed it by link with `completion:"none"`. Don't zip, don't export SCORM, and don't run the mock-LMS test. Most review happens on the private artifact page anyway.
+  - **Final production (only when the user says it's ready for the LMS):** switch to the zip embed, export SCORM and run the mock-LMS test, as described under "LMS completion" below.
 - **Sending to Parta for development (HTML kept as is):**
   1. Create a COURSE project (named "<Course> (HTML version)") in the client's company.
   2. Assign a branding with no Parta navigation or padding (for HawaiiUSA: "Blank for HTML Creations"), because the HTML has its own header and navigation. Move the project to the In-Progress folder.
-  3. Upload the course to the project library (S3 multipart: `create_s3_upload` with the exact byte size, PUT the part, then `complete_s3_upload` with its ETag). For an LMS course, upload a **zip** that holds only `index.html`.
-  4. Add one landing section with one view block. Set its `embedded/0` slot:
-     - LMS course: `{sourceType:"zip", zipFile:{id:<fileMetaId>, source:"file", url:null}, zipPath:"index.html", completion:"scormPassed"}`. The package then carries the HTML, so nothing loads from S3, which client firewalls may block. Zip embeds render only in the SCORM export.
-     - Web-only review: `{sourceType:"link", url:<file URL>, completion:"none"}`.
-
+  3. Upload the HTML to the project library (S3 multipart: `create_s3_upload` with the exact byte size, PUT the part, then `complete_s3_upload` with its ETag).
+  4. Add one landing section with one view block whose `embedded/0` slot is `{sourceType:"link", url:<file URL>, completion:"none"}`.
      Then make the embed fill the screen. Edit the block with a Block Builder draft so the root node is `position: fixed` with top/left/right/bottom 0, one `1fr` row and `rowsGap` 0 (all devices), and the embed spans row 1–2, columns 1–15. Otherwise the iframe gets a fixed grid height (~790px). Check it with a block preview link at 1366/1920/2560 and phone widths.
   5. Record the project link and IDs in the project README, and delete superseded files from the library.
-- **LMS completion (SCORM via Parta):** the CoT project README is the working reference. Start from the reference course's code.
+- **LMS completion (SCORM via Parta), for final production only:** the CoT project README is the working reference. Start from the reference course's code. The completion code stays in the course during development; it does nothing outside the SCORM player.
+  - Upload a zip that holds only `index.html`, and set `embedded/0` to `{sourceType:"zip", zipFile:{id:<fileMetaId>, source:"file", url:null}, zipPath:"index.html", completion:"scormPassed"}`. The package then carries the HTML, so nothing loads from S3, which client firewalls may block. Zip embeds render only in the SCORM export.
   - The course reports completion only on **Finish course**, once every gated activity is done. It posts `{type:"complete"}` to `window.parent` and sets `cmi.completion_status` to `completed` on the parent's `API_1484_11`.
   - Then it calls `releasePartaBlock()`, which moves the fixed block wrapper back into normal flow. Parta counts a block as viewed only when its end marker is visible, and that never happens inside `position: fixed`. Without this step the LMS stays at 0%.
   - External links open through the player window (`openExternal`), because Parta's sandbox blocks pop-ups.
@@ -68,7 +69,7 @@ Reference build: `projects/hawaiiusa-certification-of-trust/courses/cot-ecourse/
 - **Referrals:** use the client's exact referral wording (for HawaiiUSA loans: "a qualified NMLS loan officer").
 - **Learn more:** end with a resources list (title, source, time estimate) when the client supplies links.
 - **Layout:** use a fluid root font size, put the document beside the question at 1200px and wider, and progress is saved in localStorage.
-- **Verify:** script a full playthrough with Playwright (every gated page blocks until its activity is done) and measure the header and footer at all four widths before publishing. For LMS courses, also run the mock-LMS test on the exported package.
+- **Verify:** script a full playthrough with Playwright (every gated page blocks until its activity is done) and measure the header and footer at all four widths before publishing. At final production, also run the mock-LMS test on the exported package.
 
 ## Environment
 
