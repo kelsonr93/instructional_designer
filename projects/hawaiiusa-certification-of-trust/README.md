@@ -28,6 +28,12 @@
 - **Voice:** present tense, active voice, conversational. You watch Kainoa in the worked example, then you're the MSR in the practice cases.
 - **Branding:** HawaiiUSA brand from the Parta workspace (logo, `#A22D22` red, `#83762E` gold, `#D0DC9D` sage, `#F3EEE6` sand, Montserrat).
 
+## Learn more resources (end of eCourse)
+
+- [Trusts](https://hawaiiusafcu.banzai.org/wellness/resources/trusts) (Banzai), ~5 min
+- [What Is a Legal Trust? Common Purposes, Types, and Structures](https://www.investopedia.com/terms/t/trust.asp) (Investopedia), ~10 min
+- [Living Trusts Explained In Under 3 Minutes](https://youtu.be/UsQzAzysehI?si=qmU6svCCaZOVaZxE) (YouTube), ~3 min
+
 ## Open items for SME review
 
 - The list of what a CoT confirms (based on the common Uniform Trust Code list).

@@ -217,6 +217,16 @@ textarea:focus{border-color:var(--red)}
 .jobaid{border:3px solid var(--red);border-radius:12px;padding:1.5rem;margin:1rem 0}
 .jobaid h3{margin-top:0;color:var(--red)}
 .jobaid ol li{margin-bottom:.6rem}
+.resources{list-style:none;padding:0;display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));margin:1rem 0 1.5rem}
+.resources li{margin:0}
+.resources a{display:flex;flex-direction:column;gap:.35rem;height:100%;padding:1rem 1.15rem;border:2px solid var(--border);border-radius:var(--radius);background:#fff;color:var(--ink);text-decoration:none;min-height:44px}
+.resources a:hover{border-color:var(--red)}
+.resources .r-title{font-weight:700;color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.resources .r-meta{font-size:.88rem;color:var(--muted);font-weight:600;display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.resources .r-meta .pill{background:var(--sage-light);color:var(--olive);border-radius:999px;padding:.1rem .6rem}
+.resources .r-desc{font-size:.95rem}
+.ico.ext{-webkit-mask-image:var(--i-ext);mask-image:var(--i-ext);color:var(--red);margin-left:.3rem}
+:root{--i-ext:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 
 /* Footer nav */
 nav.pager{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);z-index:20}
@@ -829,6 +839,13 @@ ${reflect("ask","What question do you want to bring to the live session?","")}`}
 </ol>
 <p class="small"><b>Who to go to:</b> RSS for New Accounts questions · Deposit Servicing for CoT questions · HawaiiUSA's CoT covers deposit accounts only, not loans secured by real property.</p></div>
 <div class="btn-row no-print"><button type="button" class="btn" id="copy">Copy the checklist</button><span id="copy-status" role="status" class="small muted"></span></div>
+<h3>Learn more</h3>
+<p>Want to go deeper? These optional resources reinforce what you practiced. Each one opens in a new tab.</p>
+<ul class="resources">
+<li><a href="https://hawaiiusafcu.banzai.org/wellness/resources/trusts" target="_blank" rel="noopener noreferrer"><span class="r-title">Trusts<span class="ico ext" aria-hidden="true"></span></span><span class="r-meta"><span>Banzai</span><span class="pill">Article · ~5 min</span></span><span class="r-desc">A quick refresher on what a trust is and why members set one up.</span><span style="position:absolute;left:-9999px"> (opens in a new tab)</span></a></li>
+<li><a href="https://www.investopedia.com/terms/t/trust.asp" target="_blank" rel="noopener noreferrer"><span class="r-title">What Is a Legal Trust? Common Purposes, Types, and Structures<span class="ico ext" aria-hidden="true"></span></span><span class="r-meta"><span>Investopedia</span><span class="pill">Article · ~10 min</span></span><span class="r-desc">A deeper look at trust types and structures, including revocable and irrevocable trusts.</span><span style="position:absolute;left:-9999px"> (opens in a new tab)</span></a></li>
+<li><a href="https://youtu.be/UsQzAzysehI?si=qmU6svCCaZOVaZxE" target="_blank" rel="noopener noreferrer"><span class="r-title">Living Trusts Explained In Under 3 Minutes<span class="ico ext" aria-hidden="true"></span></span><span class="r-meta"><span>YouTube</span><span class="pill">Video · ~3 min</span></span><span class="r-desc">A short video overview of how a living trust works.</span><span style="position:absolute;left:-9999px"> (opens in a new tab)</span></a></li>
+</ul>
 <h3>What's next</h3>
 <p>In the live session, you'll walk through HawaiiUSA's CoT form and practice the member conversation out loud. Bring the question you wrote down.</p>
 <p class="lead"><b>Mahalo for completing the course!</b></p>`,
