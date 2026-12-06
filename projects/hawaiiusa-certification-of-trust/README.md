@@ -24,6 +24,7 @@
   5. Describe what a CoT is and how to explain it to a member, without giving legal advice.
 - **Out of scope:** the HawaiiUSA CoT form itself, notary, and member-conversation practice. These belong to the live session.
 - **Design:** Merrill's First Principles; scenario-centered with guidance that fades; worked example (Kainoa).
+- **Navigation:** Next stays locked until the page's activity is complete (questions answered correctly, sorts and error review all correct, every rating given, reflections written). Learners can go back to any page they've reached.
 - **Voice:** present tense, active voice, conversational. You watch Kainoa in the worked example, then you're the MSR in the practice cases.
 - **Branding:** HawaiiUSA brand from the Parta workspace (logo, `#A22D22` red, `#83762E` gold, `#D0DC9D` sage, `#F3EEE6` sand, Montserrat).
 
