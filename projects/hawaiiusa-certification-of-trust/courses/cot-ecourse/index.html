@@ -68,6 +68,8 @@ li{margin-bottom:.4rem}
 
 .grid{display:grid;gap:1rem}
 .grid.two{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.grid.four{grid-template-columns:1fr}
+@media (min-width:600px){.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .card{border:2px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem;background:#fff}
 .card h3{margin-top:0;font-size:1.05rem}
 
@@ -124,6 +126,10 @@ tbody th{background:var(--sand);font-weight:600}
 .doc .sub{text-align:center;font-style:italic;margin-bottom:1rem}
 .doc p{font-size:1rem;margin-bottom:.6rem}
 .doc mark{background:#F6EFC5;padding:0 .15rem}
+.doc.notes{font-family:inherit;padding-top:2rem}
+.doc.notes h4{text-align:left;letter-spacing:0;font-size:1rem;margin:0 0 .6rem}
+.doc.notes ul{margin:0;padding-left:1.1rem}
+.doc.notes li{font-size:1rem;margin-bottom:.55rem}
 details.docs{border:2px solid var(--border);border-radius:var(--radius);margin:1rem 0;background:#fff}
 details.docs>summary{cursor:pointer;padding:.85rem 1rem;font-weight:700;min-height:44px;list-style-position:inside}
 details.docs[open]>summary{border-bottom:1px solid var(--border)}
@@ -381,6 +387,7 @@ body.reduce-motion *{transition:none!important}
 const GLOSSARY = {
   trust:{term:"Trust",def:"A legal arrangement where one person (the settlor) puts assets into the trust, a trustee manages them, and beneficiaries benefit from them, all according to the rules written in the trust document."},
   settlor:{term:"Settlor",aka:"Also called the trustor or grantor. Same role, different names.",def:"The person who creates the trust and puts assets into it. In a revocable trust, the settlor keeps the power to change or cancel it."},
+  trustor:{term:"Trustor",def:"Another name for the settlor: the person who creates the trust and puts assets into it. Some trusts say trustor, some say settlor or grantor. It's the same role."},
   trustee:{term:"Trustee",def:"The person (or people) who manage the trust's assets and act for the trust. The currently acting trustee signs on trust accounts."},
   cotrustee:{term:"Co-trustees",def:"Two or more trustees serving at the same time. The trust document says whether any one of them may act alone or whether they must act together."},
   successor:{term:"Successor trustee",def:"The person named to take over as trustee if the current trustee dies, resigns, or can no longer serve. Until then, the successor trustee has no authority to act."},
@@ -395,41 +402,33 @@ const GLOSSARY = {
 };
 function t(key, label){ return `<button type="button" class="term" data-term="${key}" aria-haspopup="dialog">${label}</button>`; }
 
-/* ---------------- Trust documents (fictional) ---------------- */
+/* ---------------- What members tell you (fictional) ---------------- */
 const FLAG = `<span class="doc-flag">Training example · fictional</span>`;
+function notes(label, title, items){
+  return `<article class="doc notes" aria-label="${label}">${FLAG}<h4>${title}</h4><ul>${items.map(i=>`<li>${i}</li>`).join("")}</ul></article>`;
+}
 const DOCS = {
-  akana:`<article class="doc" aria-label="Excerpt: The Akana Family Trust">${FLAG}
-    <h4>THE AKANA FAMILY TRUST</h4><p class="sub">Dated March 3, 2018 (excerpt)</p>
-    <p><b>Article 1.</b> Daniel K. Akana and Leilani M. Akana ("Settlors") establish this trust.</p>
-    <p><b>Article 2.</b> The Settlors name themselves as the initial Trustees. Either Trustee may act alone on behalf of the trust.</p>
-    <p><b>Article 3.</b> If both Trustees die, resign, or can no longer serve, Noelani Akana-Ruiz serves as Successor Trustee.</p>
-    <p><b>Article 4.</b> During their lifetimes, the trust holds assets for the benefit of the Settlors. After both Settlors die, the remaining assets pass to their children, Noelani Akana-Ruiz and Makoa Akana, in equal shares.</p>
-    <p><b>Article 5.</b> The Settlors reserve the right to amend, restate, or revoke this trust, in whole or in part, at any time.</p></article>`,
-  nakamura:`<article class="doc" aria-label="Excerpt: The Hiroshi Nakamura Revocable Living Trust">${FLAG}
-    <h4>THE HIROSHI NAKAMURA REVOCABLE LIVING TRUST</h4><p class="sub">Dated August 22, 2016 (excerpt)</p>
-    <p><b>Article 1.</b> Hiroshi T. Nakamura ("Settlor") establishes this trust and serves as Trustee.</p>
-    <p><b>Article 2.</b> If the Settlor dies or can no longer serve as Trustee, Grace Nakamura serves as Successor Trustee. If Grace Nakamura cannot serve, Alan Nakamura serves as Successor Trustee.</p>
-    <p><b>Article 3.</b> After the Settlor's death, the trust assets pass to Grace Nakamura and Alan Nakamura in equal shares.</p>
-    <p><b>Article 4.</b> The Settlor reserves the right to amend or revoke this trust during the Settlor's lifetime.</p></article>`,
-  kahale1:`<article class="doc" aria-label="Document 1: The Kahale Family Trust, 2012">${FLAG}
-    <h4>THE KAHALE FAMILY TRUST</h4><p class="sub">Dated June 10, 2012 (excerpt)</p>
-    <p><b>Article 1.</b> Malia Kahale ("Settlor") establishes this trust and serves as Trustee.</p>
-    <p><b>Article 3.</b> If the Trustee can no longer serve, Kekoa Kahale serves as Successor Trustee.</p>
-    <p><b>Article 6.</b> The Settlor reserves the right to amend, restate, or revoke this trust.</p></article>`,
-  kahale2:`<article class="doc" aria-label="Document 2: First Restatement, 2021">${FLAG}
-    <h4>FIRST RESTATEMENT OF THE KAHALE FAMILY TRUST</h4><p class="sub">Trust dated June 10, 2012 · Restated May 3, 2021 (excerpt)</p>
-    <p>The Settlor, Malia Kahale, restates the trust in its entirety. <mark>These terms replace all prior terms of the trust.</mark></p>
-    <p><b>Article 2.</b> Malia Kahale and Sam Palakiko serve as Co-Trustees. <mark>The Co-Trustees must act jointly.</mark></p>
-    <p><b>Article 3.</b> If a Co-Trustee can no longer serve, Kekoa Kahale serves as Successor Trustee.</p>
-    <p><b>Article 6.</b> The Settlor reserves the right to amend, restate, or revoke this trust.</p></article>`,
-  kahale3:`<article class="doc" aria-label="Document 3: First Amendment, 2024">${FLAG}
-    <h4>FIRST AMENDMENT TO THE RESTATED KAHALE FAMILY TRUST</h4><p class="sub">Dated February 14, 2024 (excerpt)</p>
-    <p>The Settlor, Malia Kahale, amends Article 3 of the restated trust to read: "If a Co-Trustee can no longer serve, Hana Palakiko serves as Successor Trustee."</p>
-    <p>All other terms of the restated trust remain in effect.</p></article>`
+  akana:notes("What the Akanas tell Kainoa","What the Akanas tell Kainoa",[
+    "\"It's The Akana Family Trust, dated March 3, 2018.\"",
+    "\"We set it up together, and we're both trustees. Either of us can handle things alone.\"",
+    "\"If something happens to both of us, our daughter Noelani takes over.\"",
+    "\"After we're both gone, everything goes to Noelani and our son Makoa.\"",
+    "\"We can change it or cancel it whenever we want.\""]),
+  nakamura:notes("What Grace tells you","What Grace tells you",[
+    "\"It's The Hiroshi Nakamura Revocable Living Trust, dated August 22, 2016.\"",
+    "\"Dad set it up and was the trustee. He passed away in October.\"",
+    "\"The trust names me to take over as trustee. My brother Alan is the backup if I can't.\"",
+    "\"Alan and I split everything equally.\"",
+    "\"Dad could change or cancel it while he was alive.\""]),
+  kahale:notes("What Malia tells you","What Malia tells you",[
+    "\"The original is The Kahale Family Trust, dated June 10, 2012. Back then, I was the only trustee.\"",
+    "\"In 2021, my attorney did a <b>restatement</b>. It rewrote the whole trust. Now Sam Palakiko and I are co-trustees, and <mark>it says we must act together</mark>.\"",
+    "\"In 2024, I signed an <b>amendment</b> that changed one thing: Hana Palakiko is now the successor trustee instead of my son Kekoa.\"",
+    "\"I can still change or cancel the trust.\""])
 };
-function split(l,r){ return `<div class="split"><div class="split-l" role="region" aria-label="Trust document" tabindex="0">${l}</div><div class="split-r">${r}</div></div>`; }
+function split(l,r,label){ return `<div class="split"><div class="split-l" role="region" aria-label="${label||"What the member tells you"}" tabindex="0">${l}</div><div class="split-r">${r}</div></div>`; }
 function docsPanel(keys, label, open){
-  return `<details class="docs"${open?" open":""}><summary>${label||"View the trust document"}</summary><div class="inner">${keys.map(k=>DOCS[k]).join("")}</div></details>`;
+  return `<details class="docs"${open?" open":""}><summary>${label||"View what the member told you"}</summary><div class="inner">${keys.map(k=>DOCS[k]).join("")}</div></details>`;
 }
 
 /* ---------------- Questions ---------------- */
@@ -438,86 +437,100 @@ const Q = {
   pod:{stem:"Auntie Rose opens a savings account and names her nephew Kai as POD beneficiary. While Rose is alive, can Kai withdraw money from the account?",
     options:[
       {t:"No. Kai receives the funds only after Rose dies.",c:true,fb:"Exactly. Being named to receive something later doesn't give Kai any control today. Keep this idea handy: trust beneficiaries work the same way. Being named to benefit doesn't give anyone the right to sign."},
-      {t:"Yes. A POD beneficiary shares ownership of the account.",fb:"Not quite. A POD beneficiary isn't an owner. Rose owns the account alone while she's alive, and Kai has no access until after her death. You'll see the same pattern with trust beneficiaries."},
-      {t:"Yes, as long as Kai brings ID showing he's the named beneficiary.",fb:"Not quite. ID proves who Kai is, but it doesn't give him authority. As a POD beneficiary, Kai has no access while Rose is alive. Being named isn't the same as being authorized, and that's true for trusts too."}
+      {t:"Yes. A POD beneficiary shares ownership of the account.",fb:"A POD beneficiary isn't an owner. Rose owns the account alone while she's alive, and Kai has no access until after her death. You'll see the same pattern with trust beneficiaries."},
+      {t:"Yes, as long as Kai brings ID showing he's the named beneficiary.",fb:"ID proves who Kai is, but it doesn't give him authority. As a POD beneficiary, Kai has no access while Rose is alive. Being named isn't the same as being authorized, and that's true for trusts too."}
+    ]},
+  names:{stem:"Leilani Akana says, \"Our trust calls us the trustors, but your form says settlor. Are those different?\" What do you tell her?",
+    options:[
+      {t:"\"They're the same role: the person who created the trust. Trusts use different words for it, like trustor, settlor, or grantor.\"",c:true,fb:"Right. Trustor, settlor, and grantor all name the person who creates the trust and puts assets into it. Leilani can fill in the settlor line with confidence."},
+      {t:"\"They're different. The trustor manages the trust, and the settlor puts the assets in.\"",fb:"This mixes up trustor with trustee. The person who manages the trust is the trustee. Trustor and settlor are two names for the same role: the person who created the trust."},
+      {t:"\"The trustor is whoever inherits from the trust.\"",fb:"The people who inherit or benefit are the beneficiaries. The trustor is another name for the settlor, the person who created the trust."},
+      {t:"\"You'll need to ask your attorney which one you are.\"",fb:"This is a definition question, and you can answer it. Sending Leilani away slows the opening down for no reason. Save attorney referrals for questions about how a trust should be set up."}
+    ]},
+  what:{stem:"A member asks, \"If I put my savings into a trust account, whose money is it?\" Which answer is accurate?",
+    options:[
+      {t:"\"The trust holds it, and the trustee manages it by the trust's rules. In a living trust, that trustee is often you.\"",c:true,fb:"Yes. The trust holds the assets, and the trustee manages them. In a living trust, the member is often the settlor, the trustee, and a beneficiary all at once, so they still manage the money. They do it as trustee."},
+      {t:"\"It's still yours personally. The trust is just a name on the account.\"",fb:"A trust is more than a name. Once assets go into the trust, the trust holds them, and the trustee manages them under the trust's rules."},
+      {t:"\"It belongs to your beneficiaries now.\"",fb:"Beneficiaries benefit from the trust, but they don't own or control the assets. The trustee manages them. In a living trust, the beneficiaries usually receive their share only later."},
+      {t:"\"HawaiiUSA holds it until we review your trust.\"",fb:"HawaiiUSA doesn't take control of trust assets, and with the CoT there's no multi-day review. The trust holds the money, and the trustee manages it."}
     ]},
   scope:{stem:"A member who just opened a trust savings account asks, \"Great, can I use this same Certification of Trust for the home equity loan I'm applying for?\" What do you know?",
     options:[
       {t:"HawaiiUSA's CoT covers deposit accounts only. It doesn't apply to loans secured by real property.",c:true,fb:"Right. HawaiiUSA's CoT is built for deposit accounts. A home equity loan is secured by real property, so the CoT doesn't carry over. Point the member to the lending team for what that process needs."},
-      {t:"Yes. Once the CoT is on file, it covers everything the trust does at HawaiiUSA.",fb:"Not quite. HawaiiUSA's CoT is meant only for deposit accounts. It doesn't apply to loans secured by real property, like a home equity loan."},
+      {t:"Yes. Once the CoT is on file, it covers everything the trust does at HawaiiUSA.",fb:"HawaiiUSA's CoT is meant only for deposit accounts. It doesn't apply to loans secured by real property, like a home equity loan."},
       {t:"Yes, as long as the trustee signs a new copy for the loan file.",fb:"Close, but a new signature doesn't change what the form covers. HawaiiUSA's CoT applies only to deposit accounts, not loans secured by real property."}
     ]},
-  n1:{mode:"prompt",guide:"Look at Article 1 and Article 2. Who serves as trustee now that Hiroshi has passed?",
-    stem:"Who is authorized to sign and act for the Nakamura trust today?",
+  n1:{mode:"prompt",guide:"Think about what a successor trustee does, and what changed in October.",
+    stem:"Grace reaches the line for currently acting trustee. \"Do I put Dad here? It's his trust.\" What do you tell her?",
     options:[
-      {t:"Grace, as the acting successor trustee",c:true,fb:"Yes. Article 2 names Grace as successor trustee if Hiroshi dies. With Hiroshi gone, Grace steps in as the trustee. That gives her the authority to sign and act for the trust."},
-      {t:"Grace and Alan together, because they're both beneficiaries",fb:"Not quite. Grace and Alan are both beneficiaries (Article 3), but beneficiaries don't sign. That's the POD idea again. Grace signs because she's the successor trustee, not because she's a beneficiary."},
-      {t:"Alan, because he's also named as a successor trustee",fb:"Not quite. Alan is the backup. Article 2 says he serves only if Grace cannot serve. Grace can serve, so Alan has no authority to act today."},
-      {t:"No one. The account has to wait until Hiroshi's estate goes through probate.",fb:"This one trips people up. Assets held in a trust usually pass outside probate, and that's a big reason people create living trusts. The trust already names who steps in: Grace, the successor trustee."}
+      {t:"\"You're the trustee now. The trust names you as successor trustee, so you step in since your dad passed.\"",c:true,fb:"Yes. A successor trustee takes over when the trustee dies or can no longer serve. With Hiroshi gone, Grace is the acting trustee. That gives her the authority to sign and act for the trust."},
+      {t:"\"Put you and Alan, since you're both beneficiaries.\"",fb:"Grace and Alan are both beneficiaries, but beneficiaries don't sign. That's the POD idea again. Grace is the trustee because she's the successor trustee, not because she's a beneficiary."},
+      {t:"\"Put Alan, since he's also named as a successor trustee.\"",fb:"Alan is the backup. He serves only if Grace can't. Grace can serve, so Alan has no authority to act today."},
+      {t:"\"Leave it blank. The account has to wait until your dad's estate goes through probate.\"",fb:"This one trips people up. Assets held in a trust usually pass outside probate, and that's a big reason people create living trusts. The trust already names who steps in: Grace, the successor trustee."}
     ]},
-  n2:{mode:"prompt",guide:"Article 4 says when the settlor can revoke the trust. Does that still apply?",
-    stem:"Grace says, \"The trust says 'revocable' right in the name, so mark it revocable.\" How do you classify the trust today?",
+  n2:{mode:"prompt",guide:"Grace said her dad could change or cancel the trust while he was alive. Can anyone do that now?",
+    stem:"Grace gets to the revocable or irrevocable question. \"It says 'revocable' right in the name, so I'll check revocable, right?\" How do you help?",
     options:[
-      {t:"Irrevocable. Hiroshi was the only one who could revoke it, and he has passed away.",c:true,fb:"That's it. Article 4 lets the settlor revoke the trust only during the settlor's lifetime. With Hiroshi gone, no one holds that power, so the trust is now irrevocable, whatever its name says. This also means the trust usually needs its own tax ID (EIN) instead of Hiroshi's SSN. If Grace has tax ID questions, she should ask her tax advisor. Your CoT questions go to Deposit Servicing."},
-      {t:"Revocable. The document's title and Article 4 both say so.",fb:"Not quite. The title is a clue, not the answer. Article 4 limits the power to revoke to the settlor's lifetime. Hiroshi has passed, so no one can revoke the trust now. That makes it irrevocable."},
-      {t:"Grace decides, since she's the trustee now.",fb:"Not quite. A trustee follows the trust's terms but doesn't get to choose them. Only the settlor could revoke this trust, and only during his lifetime. With Hiroshi gone, the trust is irrevocable."},
-      {t:"Revocable until Grace and Alan receive their shares.",fb:"Not quite. Paying out to beneficiaries doesn't control whether a trust is revocable. The power to revoke belonged to Hiroshi during his lifetime. With him gone, the trust is irrevocable now."}
+      {t:"Explain that a revocable trust becomes irrevocable when its only settlor dies. Her dad was the only one who could change it, so it's irrevocable now.",c:true,fb:"That's it. Only Hiroshi could change or cancel the trust, and only during his lifetime. With him gone, no one holds that power, so the trust is now irrevocable, whatever its name says. You're not deciding for Grace. You're explaining what the question means so she can answer it correctly. If she's unsure, she can confirm with her attorney."},
+      {t:"Agree. The trust's name says revocable, so that's the answer.",fb:"The name is a clue, not the answer. A revocable trust becomes irrevocable when its only settlor dies. Hiroshi has passed, so no one can change or cancel the trust now."},
+      {t:"Tell her she can choose either one, since she's the trustee now.",fb:"A trustee follows the trust's terms but doesn't get to choose them. Only the settlor could revoke this trust, and only during his lifetime. With Hiroshi gone, the trust is irrevocable."},
+      {t:"Tell her it stays revocable until she and Alan receive their shares.",fb:"Paying out to beneficiaries doesn't control whether a trust is revocable. The power to revoke belonged to Hiroshi during his lifetime. With him gone, the trust is irrevocable now."}
     ]},
-  n3:{mode:"prompt",guide:"What does it take to act for a trust: being named as a beneficiary, or serving as trustee?",
+  n3:{mode:"prompt",guide:"What does it take to act for a trust: being a beneficiary, or serving as trustee?",
     stem:"Grace's brother Alan calls the branch. \"I'm getting half of everything. Add me to the account so I can keep an eye on it.\" What's accurate?",
     options:[
-      {t:"Being a beneficiary doesn't give Alan signing authority. He's the backup successor trustee and steps in only if Grace can't serve.",c:true,fb:"Right. Alan wears two hats here: beneficiary, and backup successor trustee. Neither one lets him sign today. Who can act comes from the trust document, not from a request at the branch. If Alan has questions about his rights as a beneficiary, he can talk with Grace or his own attorney."},
-      {t:"He can be added, since beneficiaries share ownership of trust assets.",fb:"Not quite. Beneficiaries benefit from the trust, but they don't own or control the account. Only the acting trustee, Grace, signs."},
-      {t:"Grace can add him as a co-trustee by signing a form at the branch.",fb:"This sounds reasonable, but who serves as trustee comes from the trust document itself, not from an account form. The Nakamura trust names Grace, with Alan only as a backup."},
-      {t:"He automatically becomes a co-trustee once Hiroshi passes.",fb:"Not quite. Article 2 makes Alan a successor only if Grace cannot serve. Grace is serving, so Alan isn't a trustee."}
+      {t:"Being a beneficiary doesn't give Alan signing authority. He's the backup successor trustee and steps in only if Grace can't serve.",c:true,fb:"Right. Alan wears two hats here: beneficiary, and backup successor trustee. Neither one lets him sign today. Who can act comes from the trust itself, not from a request at the branch. If Alan has questions about his rights as a beneficiary, he can talk with Grace or his own attorney."},
+      {t:"He can be added, since beneficiaries share ownership of trust assets.",fb:"Beneficiaries benefit from the trust, but they don't own or control the account. Only the acting trustee, Grace, signs."},
+      {t:"Grace can add him as a co-trustee by signing a form at the branch.",fb:"This sounds reasonable, but who serves as trustee comes from the trust itself, not from an account form. The Nakamura trust names Grace, with Alan only as a backup."},
+      {t:"He automatically becomes a co-trustee once his dad passes.",fb:"Alan becomes trustee only if Grace can't serve. Grace is serving, so Alan isn't a trustee."}
     ]},
   n4:{mode:"prompt",guide:"Pick the answer that's accurate, plain-language, and stays out of legal advice.",
     stem:"Grace asks, \"Why do you need this Certification of Trust? Can't I just give you Dad's whole trust?\" Which response works best?",
     options:[
       {t:"\"The certification is a short summary of the trust. It confirms the trust exists, who the trustee is, and what you're allowed to do, so you don't have to share your dad's whole private document with us.\"",c:true,fb:"That's the one. It's accurate, short, and in plain language. It also shows what's in it for Grace: she keeps the private details private, and the account opens today."},
       {t:"\"Sure, leave the whole trust with us. Our team reviews it and the account should be ready in two to five business days.\"",fb:"That's the old process. With the CoT, you can open trust accounts the same day, with no multi-day review. The CoT also means Grace doesn't have to hand over the full document."},
-      {t:"\"The certification is what makes the trust legal. Without it, the trust isn't valid.\"",fb:"Not quite. The trust was valid before Grace walked in. The CoT doesn't create it. It confirms the key facts so HawaiiUSA can rely on them. Saying otherwise could alarm the member and is inaccurate."},
-      {t:"\"It's required by law. I'd recommend you have an attorney tell you what to put on it.\"",fb:"Not quite. Grace doesn't need an attorney to complete the CoT; the facts come straight from her trust. Sending her away for something you can walk her through slows things down. Save attorney referrals for questions about how a trust should be set up."}
+      {t:"\"The certification is what makes the trust legal. Without it, the trust isn't valid.\"",fb:"The trust was valid before Grace walked in. The CoT doesn't create it. It confirms the key facts so HawaiiUSA can rely on them. Saying otherwise could alarm the member and is inaccurate."},
+      {t:"\"It's required by law. I'd recommend you have an attorney tell you what to put on it.\"",fb:"Grace doesn't need an attorney to complete the CoT. The facts come straight from her trust, and you can explain what each part asks. Save attorney referrals for questions about how a trust should be set up."}
     ]},
-  k1:{mode:"hint",guide:"Read the first highlighted line in Document 2. What happens to the 2012 terms?",
-    stem:"Malia hands you all three documents. Which ones set out the trust's current terms?",
+  k1:{mode:"hint",guide:"What does a restatement do to the terms that came before it?",
+    stem:"Malia asks, \"I have three documents. Which version do I go by when I fill this out?\" What do you tell her?",
     options:[
-      {t:"The 2021 restatement plus the 2024 amendment",c:true,fb:"Yes. The restatement replaced all of the 2012 terms, and the 2024 amendment changes one article of the restatement. Read those two together. One more detail: the trust still goes by its original name and date, \"The Kahale Family Trust dated June 10, 2012.\" That's the date you'll see on the CoT."},
-      {t:"Only the original 2012 trust, since that's the trust's official date",fb:"Not quite. The 2012 date still identifies the trust, but the restatement replaced all of its terms. If you work from the 2012 version, you'd miss Sam as co-trustee and the joint-signing rule."},
-      {t:"Only the 2024 amendment, since it's the newest",fb:"Not quite. An amendment changes specific parts. Here it changes only the successor trustee. Everything else still comes from the 2021 restatement, so you read them together."},
-      {t:"All three, applied in order: the 2012 trust, then the restatement, then the amendment",fb:"Close, and this is a common mix-up. That approach works for amendments, but a restatement starts fresh: it replaces all earlier terms. So the 2012 terms no longer apply. Read the 2021 restatement plus the 2024 amendment."}
+      {t:"\"Go by the 2021 restatement plus the 2024 amendment. The trust still uses its original name and date.\"",c:true,fb:"Yes. The restatement replaced all of the 2012 terms, and the 2024 amendment changes one part of the restatement. Together, they're the current terms. The trust still goes by its original name and date, \"The Kahale Family Trust dated June 10, 2012,\" and that's what goes on the CoT."},
+      {t:"\"Go by the original 2012 trust, since that's the trust's official date.\"",fb:"The 2012 date still identifies the trust, but the restatement replaced all of its terms. If Malia works from the 2012 version, she'd leave out Sam as co-trustee and the rule that they act together."},
+      {t:"\"Go by the 2024 amendment only, since it's the newest.\"",fb:"An amendment changes specific parts. This one changes only the successor trustee. Everything else still comes from the 2021 restatement, so the two go together."},
+      {t:"\"Go by all three, applied in order: 2012, then 2021, then 2024.\"",fb:"Close, and this is a common mix-up. That approach works for amendments, but a restatement starts fresh: it replaces all earlier terms. So the 2012 terms no longer apply. The current terms are the 2021 restatement plus the 2024 amendment."}
     ]},
-  k2:{mode:"hint",guide:"Find who serves as trustee in the restatement. Did the amendment change that article?",
-    stem:"Who are the currently acting trustees?",
+  k2:{mode:"hint",guide:"Which of these people is waiting in the wings?",
+    stem:"Malia writes three names on the currently acting trustees line: Malia Kahale, Sam Palakiko, and Hana Palakiko. What do you say?",
     options:[
-      {t:"Malia Kahale and Sam Palakiko",c:true,fb:"Right. Article 2 of the restatement names Malia and Sam as co-trustees. The amendment changes only Article 3, the successor trustee, so Article 2 still stands."},
-      {t:"Malia Kahale only",fb:"That was true under the 2012 trust, but the restatement replaced those terms. Article 2 now names Malia and Sam as co-trustees."},
-      {t:"Malia Kahale, Sam Palakiko, and Hana Palakiko",fb:"Not quite. The amendment makes Hana the successor trustee. She steps in only if a co-trustee can no longer serve. Today the trustees are Malia and Sam."},
-      {t:"Malia Kahale and Kekoa Kahale",fb:"Not quite. Kekoa was the successor trustee, never a current trustee, and the 2024 amendment replaced him with Hana. The co-trustees are Malia and Sam."}
+      {t:"\"Hana is the successor trustee, so she isn't acting yet. Only you and Sam go on that line.\"",c:true,fb:"Right. The restatement made Malia and Sam co-trustees, and the amendment changed only the successor trustee. Hana steps in only if a co-trustee can no longer serve. You're not reading the trust for Malia. You're helping her match each person to the right role."},
+      {t:"\"That looks right. Everyone named in the trust goes on that line.\"",fb:"The line asks for the trustees acting now. Hana is the successor trustee. She steps in only if a co-trustee can no longer serve, so she doesn't belong there today."},
+      {t:"\"Take Sam off. As the settlor, you're the only trustee.\"",fb:"That was true under the 2012 trust, but the restatement replaced those terms. Malia and Sam are both co-trustees now."},
+      {t:"\"Add Kekoa too, since he was named in the original trust.\"",fb:"Kekoa was the successor trustee, never a current trustee, and the 2024 amendment replaced him with Hana. The acting trustees are Malia and Sam."}
     ]},
-  k3:{mode:"hint",guide:"Look at the second highlighted line in Document 2.",
-    stem:"It's 4:15 p.m. Sam is on Kauaʻi for work all week, and Malia wants to open the account and sign alone today. What does the trust say?",
+  k3:{mode:"hint",guide:"Look again at what Malia said about how she and Sam act.",
+    stem:"It's 4:15 p.m. Sam is on Kauaʻi for work all week, and Malia wants to open the account and sign alone today. What's accurate?",
     options:[
-      {t:"The co-trustees must act jointly, so Malia can't act for the trust alone. Both Malia and Sam need to sign.",c:true,fb:"Exactly. The restatement says the co-trustees \"must act jointly,\" and the CoT needs to reflect that. It's a frustrating answer for Malia, so explain the reason: you're following her own trust. For next steps on getting Sam's signature, check with RSS."},
-      {t:"Yes, she can sign alone. She's the settlor, and a settlor can always act alone on a revocable trust.",fb:"This is the most tempting choice. As settlor, Malia can change the trust by signing a new amendment. But at your desk she's acting as a trustee, and the trust she wrote says the co-trustees act jointly."},
-      {t:"Yes, as long as Sam calls the branch and gives verbal permission",fb:"Not quite. A phone call doesn't change the trust's terms. The restatement requires the co-trustees to act jointly, and that means both of them sign."},
-      {t:"Yes. Hana can sign in Sam's place, since she's the successor trustee.",fb:"Not quite. A successor trustee steps in only when a trustee can no longer serve. A work trip doesn't count. Sam is still a co-trustee, and Hana has no authority yet."}
+      {t:"The co-trustees must act together, so Malia can't act for the trust alone. Both Malia and Sam need to sign.",c:true,fb:"Exactly. Malia told you the restatement says they \"must act together,\" and the CoT needs to reflect that. It's a frustrating answer for Malia, so explain the reason: you're following her own trust. For next steps on getting Sam's signature, check with RSS."},
+      {t:"She can sign alone. She's the settlor, and a settlor can always act alone on a revocable trust.",fb:"This is the most tempting choice. As settlor, Malia can change the trust by signing a new amendment. But at your desk she's acting as a trustee, and her trust says the co-trustees act together."},
+      {t:"She can sign alone if Sam calls the branch and gives verbal permission.",fb:"A phone call doesn't change the trust's terms. The restatement requires the co-trustees to act together, and that means both of them sign."},
+      {t:"Hana can sign in Sam's place, since she's the successor trustee.",fb:"A successor trustee steps in only when a trustee can no longer serve. A work trip doesn't count. Sam is still a co-trustee, and Hana has no authority yet."}
     ]},
-  k4:{mode:"hint",guide:"Who reserved the right to amend in Article 6?",
+  k4:{mode:"hint",guide:"Who created the trust, and is it revocable?",
     stem:"Malia asks, \"If I want to change who signs, who can actually make that change?\"",
     options:[
-      {t:"Malia, as settlor. The trust is revocable and Article 6 reserves that right to her.",c:true,fb:"Right. In a revocable trust, the settlor can amend or restate it. Malia could sign a new amendment changing the signing rule. What that amendment should say is a question for her attorney, not for you."},
-      {t:"Malia and Sam together, as co-trustees",fb:"Not quite. Trustees manage the trust under its current terms. The power to change the terms belongs to the settlor. Here that's Malia alone (Article 6)."},
-      {t:"Hana, as successor trustee",fb:"Not quite. A successor trustee has no authority until she takes over as trustee, and even then a trustee doesn't get the settlor's power to rewrite the trust."},
-      {t:"No one. Once a trust is restated, it's locked.",fb:"Not quite. A restatement replaces earlier terms, but it doesn't lock the trust. Malia already amended it in 2024, and Article 6 still lets her amend, restate, or revoke it."}
+      {t:"Malia, as settlor. The trust is revocable, so she can amend or restate it.",c:true,fb:"Right. In a revocable trust, the settlor can amend or restate it. Malia could sign a new amendment changing the signing rule. What that amendment should say is a question for her attorney, not for you."},
+      {t:"Malia and Sam together, as co-trustees.",fb:"Trustees manage the trust under its current terms. The power to change the terms belongs to the settlor. Here that's Malia alone."},
+      {t:"Hana, as successor trustee.",fb:"A successor trustee has no authority until she takes over as trustee, and even then a trustee doesn't get the settlor's power to rewrite the trust."},
+      {t:"No one. Once a trust is restated, it's locked.",fb:"A restatement replaces earlier terms, but it doesn't lock the trust. Malia already amended it in 2024, and she told you she can still change or cancel it."}
     ]},
   irr:{mode:"hint",guide:"In an irrevocable trust, what does the settlor give up?",
     stem:"Robert Kealoha created the Kealoha Education Trust, an irrevocable trust, in 2019. His sister Pua is the trustee. Robert asks you to add him as a signer: \"It's my money, I put it in there.\" What's accurate?",
     options:[
       {t:"Robert isn't a trustee. In an irrevocable trust, the settlor generally gives up control, so only Pua signs. If Robert wants changes, he needs to talk with his attorney.",c:true,fb:"Exactly. Robert created the trust, but making it irrevocable means he generally gave up control of it. Pua, the trustee, signs. Explain that kindly, and steer him to his attorney instead of advising him yourself."},
-      {t:"Add him. As the settlor, he can always sign.",fb:"Not quite. That's closer to how a revocable trust works, and even there, signing comes from serving as trustee. In an irrevocable trust, the settlor generally gives up control. Pua is the trustee, so Pua signs."},
-      {t:"Add him if Pua agrees in writing at the branch.",fb:"This sounds like a fair compromise, but who can act for the trust comes from the trust document, not from an agreement made at the branch."},
-      {t:"Have Robert sign an amendment making the trust revocable, then add him.",fb:"Not quite. An irrevocable trust generally can't be undone by the settlor alone. Changes like that involve legal steps outside the branch. Suggesting them also edges into legal advice."}
+      {t:"Add him. As the settlor, he can always sign.",fb:"That's closer to how a revocable trust works, and even there, signing comes from serving as trustee. In an irrevocable trust, the settlor generally gives up control. Pua is the trustee, so Pua signs."},
+      {t:"Add him if Pua agrees in writing at the branch.",fb:"This sounds like a fair compromise, but who can act for the trust comes from the trust itself, not from an agreement made at the branch."},
+      {t:"Have Robert sign an amendment making the trust revocable, then add him.",fb:"An irrevocable trust generally can't be undone by the settlor alone. Changes like that involve legal steps outside the branch. Suggesting them also edges into legal advice."}
     ]}
 };
 const APPLY_Q = ["n1","n2","n3","n4","k1","k2","k3","k4","irr"];
@@ -536,9 +549,9 @@ function mcq(id){
 /* ---------------- Classify ---------------- */
 const CLS = {
   ri:{cats:["Revocable","Irrevocable"],items:[
-    {s:"\"The Settlor reserves the right to amend or revoke this trust at any time.\"",a:0,fb:"Revocable. The settlor kept the power to change or cancel it."},
-    {s:"\"This trust is irrevocable. The Settlor may not amend, alter, or revoke it.\"",a:1,fb:"Irrevocable. The trust says so directly."},
-    {s:"A revocable living trust whose only settlor passed away last year.",a:1,fb:"Irrevocable now. The power to revoke ended when the settlor died. This one catches a lot of people, so watch for it."}
+    {s:"\"My parents set up our trust so they can change it or cancel it anytime.\"",a:0,fb:"Revocable. The settlors kept the power to change or cancel it."},
+    {s:"\"Our trust says it can't be changed or cancelled, not even by me.\"",a:1,fb:"Irrevocable. The settlor gave up the power to change it."},
+    {s:"\"It's Mom's revocable living trust. She was the only settlor, and she passed away last year.\"",a:1,fb:"Irrevocable now. The power to change it ended when the only settlor died. This one catches a lot of people, so watch for it."}
   ]}
 };
 function classify(id){
@@ -550,12 +563,12 @@ function classify(id){
 
 /* ---------------- Spot the errors ---------------- */
 const SPOT = [
-  {l:"Trust name and date",v:"The Akana Family Trust, dated March 3, 2018",err:false,fb:"It matches the document's title and date exactly."},
-  {l:"Revocable or irrevocable",v:"Irrevocable",err:true,fb:"Article 5 reserves the right to amend, restate, or revoke, so the trust is revocable."},
-  {l:"Settlor(s)",v:"Daniel K. Akana; Leilani M. Akana",err:false,fb:"Article 1 names both of them as settlors."},
-  {l:"Currently acting trustee(s)",v:"Daniel K. Akana; Leilani M. Akana; Noelani Akana-Ruiz",err:true,fb:"Noelani is the successor trustee (Article 3). She isn't acting today, so only Daniel and Leilani belong here."},
-  {l:"Co-trustee signing authority",v:"All trustees must sign together",err:true,fb:"Article 2 says either trustee may act alone. Getting this wrong would block Daniel or Leilani from using the account alone."},
-  {l:"Who can revoke the trust",v:"Daniel K. Akana and Leilani M. Akana (Settlors)",err:false,fb:"Article 5 reserves that power to the settlors."},
+  {l:"Trust name and date",v:"The Akana Family Trust, dated March 3, 2018",err:false,fb:"It matches the name and date the Akanas gave."},
+  {l:"Revocable or irrevocable",v:"Irrevocable",err:true,fb:"The Akanas can change or cancel their trust anytime, so it's revocable."},
+  {l:"Settlor(s)",v:"Daniel K. Akana; Leilani M. Akana",err:false,fb:"They set the trust up together, so they're both settlors (or trustors)."},
+  {l:"Currently acting trustee(s)",v:"Daniel K. Akana; Leilani M. Akana; Noelani Akana-Ruiz",err:true,fb:"Noelani is the successor trustee. She isn't acting today, so only Daniel and Leilani belong here."},
+  {l:"Co-trustee signing authority",v:"All trustees must sign together",err:true,fb:"The Akanas said either of them can handle things alone. Getting this wrong would block Daniel or Leilani from using the account alone."},
+  {l:"Who can revoke the trust",v:"Daniel K. Akana and Leilani M. Akana (Settlors)",err:false,fb:"As the settlors of a revocable trust, they hold that power."},
   {l:"Additional authorized signer",v:"Makoa Akana (beneficiary)",err:true,fb:"Makoa is a beneficiary. Being a beneficiary never makes someone a signer."}
 ];
 function spot(){
@@ -567,10 +580,10 @@ function spot(){
 
 /* ---------------- Confidence ---------------- */
 const TOPICS = [
-  ["types","Telling revocable from irrevocable trusts"],
-  ["roles","Identifying the settlor, trustee, successor trustee, and beneficiary"],
+  ["types","Explaining what a trust is, and revocable vs. irrevocable"],
+  ["roles","Describing the settlor (trustor), trustee, successor trustee, and beneficiary"],
   ["changes","Knowing who can make changes, including amendments and restatements"],
-  ["signers","Knowing who's authorized to sign for a trust"],
+  ["signers","Knowing who's authorized to sign and act for a trust"],
   ["cot","Explaining what a Certification of Trust is and what it contains"]
 ];
 const LEVELS = ["Not yet","A little","Mostly","Could teach it"];
@@ -591,17 +604,18 @@ function reflect(id, label, model){
   return `<label for="r-${id}" style="font-weight:700;display:block;margin-bottom:.5rem">${label}</label>
   <textarea id="r-${id}" data-refl="${id}">${v}</textarea>
   ${model?`<div class="btn-row"><button type="button" class="btn secondary" data-model="${id}" aria-expanded="false" aria-controls="m-${id}">Compare with a sample answer</button></div>
-  <div class="model callout sage" id="m-${id}"><strong>Sample answer</strong>${model}<p class="small muted" style="margin-top:.75rem">Check yourself: Did you separate who <em>manages and signs</em> from who <em>benefits</em>? Did you mention that the trust document decides how co-trustees sign?</p></div>`:""}`;
+  <div class="model callout sage" id="m-${id}"><strong>Sample answer</strong>${model}<p class="small muted" style="margin-top:.75rem">Check yourself: Did you separate who <em>manages and signs</em> from who <em>benefits</em>? Did you mention that the trust decides how co-trustees sign?</p></div>`:""}`;
 }
 
 /* ---------------- Steps (worked example) ---------------- */
 const STEPS = [
-  {h:"Step 1: Get the trust's name and date",b:"Kainoa writes the trust's name and date exactly as the title page shows them: <b>The Akana Family Trust, dated March 3, 2018.</b>",th:"That's how the trust identifies itself, so I copy it word for word."},
-  {h:"Step 2: Is it revocable or irrevocable?",b:"Kainoa skips the cover page and goes straight to the clause about changes. Article 5 says the settlors \"reserve the right to amend, restate, or revoke.\" <b>Revocable.</b> And the people who can revoke it are the settlors, Daniel and Leilani.",th:"I don't go by the title or what the member tells me. I look for the clause."},
-  {h:"Step 3: Map each person to a role",b:`<ul><li><b>Daniel and Leilani</b> are the settlors, the trustees, <em>and</em> the beneficiaries for now. That's three hats on the same two people, which is common in living trusts.</li><li><b>Noelani</b> is the successor trustee. She's waiting in the wings, and she's also a future beneficiary.</li><li><b>Makoa</b> is a future beneficiary only.</li></ul>`,th:"One person can hold more than one role. I sort by role, not by person."},
-  {h:"Step 4: Who can sign today?",b:"Only the <b>currently acting trustees</b> sign: Daniel and Leilani. Article 2 says <b>either may act alone</b>, so either one can sign. Noelani doesn't sign today, and Makoa never signs as a beneficiary.",th:"Who's acting <em>now</em>? And do co-trustees sign alone or together? I check both."},
-  {h:"Step 5: Check for changes",b:"Kainoa asks, <span class=\"quote\">\"Have you signed any amendments or restatements since 2018?\"</span> Leilani says no.",th:"If they had, I'd need the most recent restatement plus every amendment after it. I always ask, because members don't always think to mention them."},
-  {h:"Step 6: Explain the CoT in plain words",b:`Kainoa says: <span class="quote">"This certification is a short summary of your trust. It confirms the trust exists, who the trustees are, and what you're allowed to do, so you don't have to share your whole trust with us."</span><br><br>Leilani asks, <span class="quote">"Should we add Noelani now, just in case?"</span> Kainoa answers: <span class="quote">"That's a good question for your attorney, since it's about how your trust is set up. Today, the form follows what your trust already says."</span>`,th:"I can explain the form all day. How they should set up their trust is legal advice, so I don't go there."}
+  {h:"Step 1: Explain the CoT first",b:`Kainoa starts with the why: <span class="quote">"This Certification of Trust is a short summary of your trust. You fill it in from your trust, I'll explain each part as we go, and you won't need to leave the whole document with us. We can open the account today."</span>`,th:"I don't read their trust. They know it. My job is to explain what each part of the form asks."},
+  {h:"Step 2: Name and date",b:`<span class="quote">"First, the trust's name and date, written exactly as they appear on its first page."</span> Daniel writes <b>The Akana Family Trust, dated March 3, 2018.</b>`,th:"That's how the trust identifies itself, so it goes on the form word for word."},
+  {h:"Step 3: Revocable or irrevocable?",b:`Leilani asks, <span class="quote">"How do we know which one we are?"</span> Kainoa explains: <span class="quote">"A revocable trust is one you can still change or cancel. Most trusts say so in a section about amending or revoking."</span> Leilani says they can change it anytime, so they check <b>revocable</b>.`,th:"I explain what the terms mean, and the member answers from their trust. I don't decide for them."},
+  {h:"Step 4: Who plays which role?",b:`Daniel says, <span class="quote">"Our trust calls us the trustors."</span> Kainoa answers, <span class="quote">"That's the same role as settlor, just a different word."</span><ul><li><b>Daniel and Leilani</b> are the settlors, the trustees, <em>and</em> the beneficiaries for now. That's three hats on the same two people, which is common in living trusts.</li><li><b>Noelani</b> is the successor trustee, and she's also a future beneficiary.</li><li><b>Makoa</b> is a future beneficiary only.</li></ul>`,th:"One person can hold more than one role. I sort by role, not by person."},
+  {h:"Step 5: Who signs today?",b:`Only the <b>currently acting trustees</b> sign: Daniel and Leilani. They said <b>either can act alone</b>, so the form says either one may sign. Leilani asks, <span class="quote">"Should Noelani sign too?"</span> Kainoa says, <span class="quote">"Not today. She steps in only if you both can't serve."</span>`,th:"Who's acting <em>now</em>? And do co-trustees sign alone or together? I check both."},
+  {h:"Step 6: Check for changes",b:`Kainoa asks, <span class="quote">"Have you signed any amendments or restatements since 2018?"</span> Leilani says no.`,th:"The CoT has to match the trust's current terms. If they'd made changes, they'd go by the latest restatement plus any later amendments. I always ask, because members don't always think to mention them."},
+  {h:"Step 7: Stay in your lane",b:`Leilani asks, <span class="quote">"Should we make Noelani a trustee now, just in case?"</span> Kainoa answers: <span class="quote">"That's a good question for your attorney, since it's about how your trust is set up. Today, the form follows what your trust already says."</span>`,th:"I can explain the form all day. How they should set up their trust is legal advice, so I don't go there."}
 ];
 function steps(){
   const n = store.steps||1;
@@ -631,31 +645,31 @@ const S = [
 <h2 tabindex="-1">Opening Trust Accounts with a Certification of Trust</h2>
 <p>Today, a member who wants a trust account waits 2–5 business days while their trust gets reviewed. With the Certification of Trust (CoT), you open that account the same day, right at your desk.</p>
 <div class="meta"><span class="chip">About 30 minutes</span><span class="chip">5 short sections</span><span class="chip">Progress saves automatically</span></div></div>
-<p class="lead">This course gets you ready to read a member's trust, figure out who's who, and know who can sign, so the CoT you complete is right the first time.</p>
+<p class="lead">This course helps you understand how a trust is put together and who does what, so you can guide a member through the CoT with confidence.</p>
 <h3>How this course works</h3>
 <ul>
-<li><b>It follows real members.</b> You watch a coworker handle a trust opening, then you handle two of your own.</li>
+<li><b>It follows real members.</b> You watch a coworker guide a member through the CoT, then you help two members of your own.</li>
 <li><b>Mistakes are part of practice.</b> Every answer gets feedback that explains <em>why</em>, and you can try again.</li>
 <li><b>Each activity unlocks the next page.</b> When you finish a page's activity, the <b>Next</b> button turns on. You can go back to any page you've already reached.</li>
 <li><b>You set the pace.</b> Use <b>Menu</b> to revisit pages, change text size, or add spacing. Use <b>Glossary</b> (or any underlined term like ${t("settlor","settlor")}) for a quick definition.</li>
 </ul>
-<div class="callout red"><strong>We don't give legal advice.</strong>You don't need to be a trust expert. You need to read the member's trust, translate what it says onto HawaiiUSA's CoT, and know when to refer a question elsewhere.</div>`},
+<div class="callout red"><strong>You don't read the trust, and you don't give legal advice.</strong>The member knows their trust and certifies the facts on the CoT. Your job is to understand trusts well enough to explain each part of the form, notice when an answer doesn't fit, and know when to refer a question elsewhere.</div>`},
 
 {sec:"start",title:"Your goal for this course",html:()=>`
 <span class="eyebrow">Start here</span><h2 tabindex="-1">Here's the job you're preparing for</h2>
-<div class="scene"><p>It's 10:15 a.m. at Main. A member sets a thick binder on your desk. <span class="quote">"My husband and I have a living trust. We'd like to open a savings account for it today."</span></p><p>You flip through 30 pages of legal language. Who are the trustees? Can either of them sign? Has anything changed since they signed it? And how do you explain the CoT in a way that makes sense?</p></div>
+<div class="scene"><p>It's 10:15 a.m. at Main. A member sets a thick binder on your desk. <span class="quote">"My husband and I have a living trust. We'd like to open a savings account for it today. Do you need to read all of this?"</span></p><p>Not anymore. With the CoT, the member pulls the key facts from their own trust, and you guide them through the form. But they'll have questions: <em>Am I the trustor or the trustee? Can our son sign too? Why do you need this?</em></p></div>
 <p>By the end of this course, you can:</p>
 <ol class="objectives">
-<li><b>Classify</b> a trust as revocable or irrevocable, and explain what that means for changes.</li>
-<li><b>Identify</b> the settlor (trustor), trustee, successor trustee, and beneficiaries in a member's trust.</li>
-<li><b>Determine</b> who can change a trust, and how amendments and restatements affect its current terms.</li>
-<li><b>Determine</b> who is authorized to sign and act for the trust.</li>
-<li><b>Describe</b> what a Certification of Trust is, what it contains, and how to explain it to a member without giving legal advice.</li>
+<li><b>Explain</b> what a trust is, and the difference between revocable and irrevocable trusts.</li>
+<li><b>Describe</b> the roles in a trust: the trustor or settlor, trustee, successor trustee, and beneficiary.</li>
+<li><b>Explain</b> who can change a trust, and how amendments and restatements differ.</li>
+<li><b>Recognize</b> who is authorized to sign and act for the trust.</li>
+<li><b>Explain</b> what a Certification of Trust is, what it contains, and how to walk a member through it, without giving legal advice.</li>
 </ol>
 <h3>Where you fit in the new process</h3>
 <ol class="flow">
 <li>A member asks to open a trust account.</li>
-<li class="you">You complete HawaiiUSA's Certification of Trust with the member. <span class="tag">You</span></li>
+<li class="you">You guide the member through HawaiiUSA's Certification of Trust. The trustee completes and signs it. <span class="tag">You</span></li>
 <li>The trust account opens the same day.</li>
 <li>Deposit Servicing images and keeps all the trust documents.</li>
 <li>New Share Audit reviews the opening the next day as a quality check.</li>
@@ -674,22 +688,24 @@ ${confidence("conf",false)}
 <p>You open accounts with beneficiaries all the time. That experience is your head start on trusts. Try this quick one.</p>
 ${mcq("pod")}`},
 
-{sec:"activate",title:"The four roles in a trust",req:[{t:"roles"}],html:()=>`
+{sec:"activate",title:"The roles in a trust",req:[{t:"roles"},{t:"mcq",id:"names"}],html:()=>`
 <span class="eyebrow">What you already know</span><h2 tabindex="-1">Four roles, one picture</h2>
 <p>A ${t("trust","trust")} is like a car: someone buys it, someone drives it, someone is next in line to drive, and someone rides along. Choose each role to see what it means at your desk.</p>
 <div class="roles" role="group" aria-label="Trust roles">
 ${[
- ["settlor","Settlor","Buys the car: creates the trust and puts assets in"],
+ ["settlor","Settlor (trustor)","Buys the car: creates the trust and puts assets in"],
  ["trustee","Trustee","Drives the car: manages the trust and signs"],
  ["successor","Successor trustee","Next driver: takes over if the trustee can't serve"],
  ["beneficiary","Beneficiary","Rides along: benefits, but doesn't drive"]
 ].map(([k,n,s])=>`<button type="button" class="role-btn" data-role="${k}" aria-expanded="false" aria-controls="role-detail"><span class="rname">${n}</span><span class="rshort">${s}</span></button>`).join("")}
 </div>
 <div id="role-detail" class="role-detail" hidden tabindex="-1"></div>
-<div class="callout"><strong>One person, many hats</strong>In a living trust, the same person is often the settlor, the trustee, <em>and</em> the beneficiary. So always ask, "What role is this person playing right now?"</div>`,
+<div class="callout"><strong>One person, many hats</strong>In a living trust, the same person is often the settlor, the trustee, <em>and</em> the beneficiary. So always ask, "What role is this person playing right now?"</div>
+<h3>Quick check</h3>
+${mcq("names")}`,
 init(el){
   const R = {
-    settlor:{h:"Settlor",aka:"Also called the trustor or grantor. Same role, three names.",d:"Creates the trust and puts assets into it. In a revocable trust, the settlor can change or cancel it.",y:"Hiroshi creates a trust and moves his savings into it.",n:"Hiroshi's daughter, who is named to inherit, isn't a settlor just because she's in the document."},
+    settlor:{h:"Settlor (trustor)",aka:"Trustor, settlor, and grantor are three names for the same role. Trusts use different words, so you'll hear all three.",d:"Creates the trust and puts assets into it. In a revocable trust, the settlor can change or cancel it.",y:"Hiroshi creates a trust and moves his savings into it. Whether his trust calls him the trustor or the settlor, it's the same role.",n:"Hiroshi's daughter, who is named to inherit, isn't a settlor just because she's in the trust."},
     trustee:{h:"Trustee",d:"Manages the trust's assets by its rules and acts for the trust. <b>The currently acting trustee signs on the account.</b> If there are co-trustees, the trust says whether one can act alone or all must act together.",y:"Daniel and Leilani are co-trustees, and either may act alone. Either one can sign.",n:"A person named as \"successor trustee\" isn't a trustee yet."},
     successor:{h:"Successor trustee",d:"Named to take over if the trustee dies, resigns, or can no longer serve. <b>Until then, no authority.</b>",y:"Hiroshi passed away, so Grace, the named successor, is now the trustee and signs.",n:"Hiroshi is alive and serving, so Grace can't sign yet, even though she's named."},
     beneficiary:{h:"Beneficiary",d:"Who the trust is for. <b>Being a beneficiary doesn't make someone a signer</b>, just like a POD beneficiary.",y:"Makoa will receive half the trust assets someday.",n:"Makoa asks to be added as a signer because he's a beneficiary. That's not how it works."}
@@ -706,11 +722,22 @@ init(el){
 }},
 
 /* ---------- SHOW ---------- */
+{sec:"show",title:"What is a trust?",req:[{t:"mcq",id:"what"}],html:()=>`
+<span class="eyebrow">See how it works</span><h2 tabindex="-1">What is a trust?</h2>
+<p>A ${t("trust","trust")} is a legal arrangement for holding assets. Picture a container with a rulebook. Every trust has three parts, and a reason it exists:</p>
+<div class="grid four">
+<div class="card"><h3>The rulebook</h3><p class="small">The trust document. It says who's in charge, who benefits, how decisions get made, and whether the trust can be changed.</p></div>
+<div class="card"><h3>What's inside</h3><p class="small">The assets: savings, a home, investments. The account you open holds trust funds, so the trust owns it, not the member personally.</p></div>
+<div class="card"><h3>The people</h3><p class="small">The settlor (trustor) creates it, the trustee runs it, the successor trustee is next in line, and the beneficiaries benefit from it.</p></div>
+<div class="card"><h3>Why members have one</h3><p class="small">Often to manage their assets during their lifetime and pass them on smoothly. Trust assets usually pass outside probate, which is why you'll see a lot of "living trusts."</p></div>
+</div>
+${mcq("what")}`},
+
 {sec:"show",title:"Revocable vs. irrevocable",req:[{t:"cls",id:"ri"}],html:()=>`
 <span class="eyebrow">See how it works</span><h2 tabindex="-1">Revocable or irrevocable?</h2>
-<p>Every trust you see is one or the other, and the answer changes who can make changes. You find it in the trust's clause about amending or revoking, not in the title.</p>
+<p>Every trust is one or the other, and the CoT asks which. The answer decides who can make changes. The member finds it in their trust's section about amending or revoking. Your job is to explain what the question means.</p>
 <div class="table-scroll"><table><caption>Side by side</caption>
-<thead><tr><th scope="col"></th><th scope="col">${"Revocable"} <span style="font-weight:400">(often a "living trust")</span></th><th scope="col">Irrevocable</th></tr></thead>
+<thead><tr><th scope="col"></th><th scope="col">Revocable <span style="font-weight:400">(often a "living trust")</span></th><th scope="col">Irrevocable</th></tr></thead>
 <tbody>
 <tr><th scope="row">Can the settlor change or cancel it?</th><td>Yes, during their lifetime, as the trust allows</td><td>Generally no, not on their own</td></tr>
 <tr><th scope="row">Who's usually the trustee?</th><td>Often the settlor</td><td>Usually someone other than the settlor</td></tr>
@@ -718,15 +745,15 @@ init(el){
 <tr><th scope="row">When the settlor dies…</th><td><b>It becomes irrevocable</b>, and the successor trustee takes over</td><td>Stays irrevocable</td></tr>
 </tbody></table></div>
 <h3>Quick sort</h3>
-<p>Classify each one. You'll get feedback right away.</p>
+<p>Here's what three members tell you. Classify each trust. You'll get feedback right away.</p>
 ${classify("ri")}`},
 
 {sec:"show",title:"Amendments and restatements",html:()=>`
 <span class="eyebrow">See how it works</span><h2 tabindex="-1">Who can change a trust, and how?</h2>
-<p>Trusts change over time. People marry, kids grow up, and a trustee moves away. When a member brings you more than one document, you need to know which one rules.</p>
+<p>Trusts change over time. People marry, kids grow up, and a trustee moves away. The CoT has to match the trust's <b>current</b> terms, so when a member mentions updates, you need to know what they mean.</p>
 <div class="grid two">
-<div class="card"><h3>${t("amendment","Amendment")}</h3><p>Changes <b>specific parts</b>. Everything it doesn't mention stays the same.</p><p class="small"><b>How to read it:</b> read it <em>together with</em> the trust, or with the latest restatement.</p></div>
-<div class="card"><h3>${t("restatement","Restatement")}</h3><p>Rewrites the <b>whole trust</b> and replaces all earlier terms. It usually keeps the original name and date.</p><p class="small"><b>How to read it:</b> start from the restatement, then apply any amendments made after it.</p></div>
+<div class="card"><h3>${t("amendment","Amendment")}</h3><p>Changes <b>specific parts</b>. Everything it doesn't mention stays the same.</p><p class="small"><b>What it means for the CoT:</b> the trust (or its latest restatement) plus the amendment are the current terms.</p></div>
+<div class="card"><h3>${t("restatement","Restatement")}</h3><p>Rewrites the <b>whole trust</b> and replaces all earlier terms. It usually keeps the original name and date.</p><p class="small"><b>What it means for the CoT:</b> start from the restatement, then apply any amendments made after it.</p></div>
 </div>
 <h3>What it looks like in real life</h3>
 <ol class="timeline">
@@ -745,7 +772,7 @@ ${classify("ri")}`},
 
 {sec:"show",title:"What a CoT is and what it contains",req:[{t:"mcq",id:"scope"}],html:()=>`
 <span class="eyebrow">See how it works</span><h2 tabindex="-1">What's a Certification of Trust?</h2>
-<p>A ${t("cot","Certification of Trust")} is a short document the trustee signs. It confirms the key facts about the trust, so HawaiiUSA can rely on them <b>without</b> reviewing the whole trust document. That's how you open the account the same day.</p>
+<p>A ${t("cot","Certification of Trust")} is a short document the trustee completes and signs. It confirms the key facts about the trust, so HawaiiUSA can rely on them <b>without</b> reviewing the whole trust document. That's how you open the account the same day.</p>
 <div class="grid two">
 <div class="card"><h3>What it confirms</h3><ul class="small">
 <li>The trust exists, plus its name and date</li>
@@ -764,18 +791,20 @@ ${classify("ri")}`},
 </ul>
 <h3>Who to go to</h3><ul class="small"><li><b>New Accounts questions:</b> RSS</li><li><b>CoT questions:</b> Deposit Servicing</li></ul></div>
 </div>
-<div class="callout red"><strong>Explain the form, but don't advise on the trust</strong>You can explain what each part of the CoT asks for and translate the roles in the member's trust onto HawaiiUSA's CoT. If a member asks how they <em>should</em> set up or change their trust, refer them to their attorney.</div>
+<h3>How to explain it</h3>
+<div class="scene"><p><span class="quote">"This is a short summary of your trust. It confirms the trust exists, who the trustee is, and what you're allowed to do. You fill it in from your trust, I'll explain each part, and you don't have to leave the whole document with us."</span></p></div>
+<div class="callout red"><strong>Explain the form, but don't advise on the trust</strong>You can explain what each part of the CoT asks for and what the roles mean. If a member asks how they <em>should</em> set up or change their trust, refer them to their attorney.</div>
 ${mcq("scope")}`},
 
 {sec:"show",wide:true,title:"Watch Kainoa: meet the Akanas",html:()=>`
-<span class="eyebrow">See how it works · Worked example</span><h2 tabindex="-1">Watch Kainoa handle a trust opening</h2>
-<div class="split"><div class="split-l"><div class="scene"><p>Kainoa has been an MSR at Main for three years. Daniel and Leilani Akana sit down at his desk with their trust. <span class="quote">"We set this up a few years ago. Can we open a savings account for it?"</span></p><p>Kainoa asks to see the trust and turns to the key articles. Read the excerpt yourself first. What do you notice?</p></div>
-<p class="muted small">Next, you'll follow Kainoa's thinking one step at a time.</p></div><div class="split-r">${DOCS.akana}</div></div>`},
+<span class="eyebrow">See how it works · Worked example</span><h2 tabindex="-1">Watch Kainoa guide a member through the CoT</h2>
+${split(`<div class="scene"><p>Kainoa has been an MSR at Main for three years. Daniel and Leilani Akana sit down at his desk with their trust. <span class="quote">"We set this up a few years ago. Can we open a savings account for it?"</span></p><p>Kainoa doesn't flip through their binder. He asks them about their trust and listens. Read what they tell him. Who's who?</p></div>
+<p class="muted small">Next, you'll follow Kainoa's thinking one step at a time.</p>`,DOCS.akana,"The scenario")}`},
 
 {sec:"show",wide:true,title:"Kainoa's thinking, step by step",req:[{t:"steps"}],html:()=>`
 <span class="eyebrow">See how it works · Worked example</span><h2 tabindex="-1">Kainoa's thinking, step by step</h2>
 <p>Reveal one step at a time. Before each reveal, guess what Kainoa will do.</p>
-${split(docsPanel(["akana"],"View the Akana trust excerpt",true),steps())}`,
+${split(docsPanel(["akana"],"What the Akanas tell Kainoa",true),steps())}`,
 init(el){
   const next=el.querySelector("#step-next"), all=el.querySelector("#step-all");
   function show(n){ store.steps=n; save();
@@ -788,36 +817,35 @@ init(el){
 
 {sec:"show",wide:true,title:"Spot the errors",req:[{t:"spot"}],html:()=>`
 <span class="eyebrow">See how it works · Compare</span><h2 tabindex="-1">Good vs. bad: spot the errors</h2>
-<p>A newer coworker drafted the key facts for the Akana trust before Kainoa reviewed them. Compare the draft with the trust document and <b>check every line that's wrong</b>.</p>
-${split(docsPanel(["akana"],"View the Akana trust excerpt",true),spot())}`},
+<p>Before Kainoa sat down with the Akanas, a newer coworker helped them start a CoT draft. Compare the draft with what the Akanas told Kainoa, and <b>check every line that's wrong</b>.</p>
+${split(docsPanel(["akana"],"What the Akanas tell Kainoa",true),spot())}`},
 
 /* ---------- APPLY ---------- */
 {sec:"apply",wide:true,title:"Case 1: Meet Grace",html:()=>`
 <span class="eyebrow">Your turn · Case 1 of 2</span><h2 tabindex="-1">Now it's your turn: Grace Nakamura</h2>
-<div class="split"><div class="split-l"><p>From here on, <b>you're the MSR</b>. This case includes thinking prompts to guide you. The next one won't.</p>
-<div class="scene"><p>Grace Nakamura sits down across from you. <span class="quote">"My dad passed away in October. He had a trust, and I'm supposed to handle it. I need a savings account for the trust so I can deposit the money from selling his car."</span></p><p>She hands you the trust.</p></div>
-<p class="small muted">Take a moment to map the roles yourself before you move on: who's the settlor, the trustee, the successor trustee, and the beneficiaries?</p></div><div class="split-r">${DOCS.nakamura}</div></div>`},
-{sec:"apply",wide:true,title:"Grace: who signs?",req:[{t:"mcq",id:"n1"}],html:()=>`<span class="eyebrow">Your turn · Case 1 · Decision 1 of 4</span><h2 tabindex="-1">Who can sign?</h2>${split(docsPanel(["nakamura"],"View the Nakamura trust",true),mcq("n1"))}`},
-{sec:"apply",wide:true,title:"Grace: revocable?",req:[{t:"mcq",id:"n2"}],html:()=>`<span class="eyebrow">Your turn · Case 1 · Decision 2 of 4</span><h2 tabindex="-1">Revocable or irrevocable?</h2>${split(docsPanel(["nakamura"],"View the Nakamura trust",true),mcq("n2"))}`},
-{sec:"apply",wide:true,title:"Grace: Alan calls",req:[{t:"mcq",id:"n3"}],html:()=>`<span class="eyebrow">Your turn · Case 1 · Decision 3 of 4</span><h2 tabindex="-1">Alan calls the branch</h2>${split(docsPanel(["nakamura"],"View the Nakamura trust",true),mcq("n3"))}`},
+${split(`<p>From here on, <b>you're the MSR</b>. This case includes thinking prompts to guide you. The next one won't.</p>
+<div class="scene"><p>Grace Nakamura sits down across from you. <span class="quote">"My dad passed away in October. He had a trust, and I'm supposed to handle it. I need a savings account for the trust so I can deposit the money from selling his car."</span></p><p>You hand her the CoT, and she tells you about the trust.</p></div>
+<p class="small muted">Take a moment to map the roles yourself before you move on: who's the settlor, the trustee, the successor trustee, and the beneficiaries?</p>`,DOCS.nakamura,"The scenario")}`},
+{sec:"apply",wide:true,title:"Grace: who's the trustee?",req:[{t:"mcq",id:"n1"}],html:()=>`<span class="eyebrow">Your turn · Case 1 · Decision 1 of 4</span><h2 tabindex="-1">Who's the trustee now?</h2>${split(docsPanel(["nakamura"],"What Grace tells you",true),mcq("n1"))}`},
+{sec:"apply",wide:true,title:"Grace: revocable?",req:[{t:"mcq",id:"n2"}],html:()=>`<span class="eyebrow">Your turn · Case 1 · Decision 2 of 4</span><h2 tabindex="-1">Revocable or irrevocable?</h2>${split(docsPanel(["nakamura"],"What Grace tells you",true),mcq("n2"))}`},
+{sec:"apply",wide:true,title:"Grace: Alan calls",req:[{t:"mcq",id:"n3"}],html:()=>`<span class="eyebrow">Your turn · Case 1 · Decision 3 of 4</span><h2 tabindex="-1">Alan calls the branch</h2>${split(docsPanel(["nakamura"],"What Grace tells you",true),mcq("n3"))}`},
 {sec:"apply",title:"Grace: explain the CoT",req:[{t:"mcq",id:"n4"}],html:()=>`<span class="eyebrow">Your turn · Case 1 · Decision 4 of 4</span><h2 tabindex="-1">Explain the CoT</h2>${mcq("n4")}`},
 {sec:"apply",title:"Pause and check",req:[{t:"refl",id:"pause"}],html:()=>{
-  const ids=["n1","n2","n3","n4"], labels={n1:"Who signs",n2:"Revocable vs. irrevocable",n3:"Beneficiary vs. trustee",n4:"Explaining the CoT"};
+  const ids=["n1","n2","n3","n4"], labels={n1:"Who's the trustee",n2:"Revocable vs. irrevocable",n3:"Beneficiary vs. trustee",n4:"Explaining the CoT"};
   return `<span class="eyebrow">Your turn · Check-in</span><h2 tabindex="-1">Pause and check in</h2>
 <p>Here's how Case 1 went on your first try:</p>
 <ul>${ids.map(id=>{const s=store.q[id]; const r=!s?"Not answered yet":s.first?"✓ Right the first time":"↻ Took another try"; return `<li><b>${labels[id]}:</b> ${r}</li>`;}).join("")}</ul>
-<div class="callout sage"><strong>Before Case 2</strong>Where did you hesitate? Case 2 is harder: three documents and no thinking prompts. A hint is still there if you need it. Try reasoning it out first, and use the hint only if you get stuck.</div>
+<div class="callout sage"><strong>Before Case 2</strong>Where did you hesitate? Case 2 is harder: a trust that's been changed twice, and no thinking prompts. A hint is still there if you need it. Try reasoning it out first, and use the hint only if you get stuck.</div>
 ${reflect("pause","In a sentence, what will you watch for in the next case?","")}`}},
 
 {sec:"apply",wide:true,title:"Case 2: Meet Malia",html:()=>`
-<span class="eyebrow">Your turn · Case 2 of 2</span><h2 tabindex="-1">Malia Kahale brings three documents</h2>
-<div class="scene"><p>Late afternoon. Malia Kahale hands you a folder. <span class="quote">"Here's our family trust. There's the original, plus some updates our attorney did. I'd like to open a savings account for it today."</span></p></div>
-<p>Read all three documents. The highlights are yours to notice.</p>
-<div class="docs-grid">${DOCS.kahale1}${DOCS.kahale2}${DOCS.kahale3}</div>`},
-{sec:"apply",wide:true,title:"Malia: which documents?",req:[{t:"mcq",id:"k1"}],html:()=>`<span class="eyebrow">Your turn · Case 2 · Decision 1 of 4</span><h2 tabindex="-1">Which documents rule?</h2>${split(docsPanel(["kahale1","kahale2","kahale3"],"View all three Kahale documents",true),mcq("k1"))}`},
-{sec:"apply",wide:true,title:"Malia: acting trustees",req:[{t:"mcq",id:"k2"}],html:()=>`<span class="eyebrow">Your turn · Case 2 · Decision 2 of 4</span><h2 tabindex="-1">Who are the trustees now?</h2>${split(docsPanel(["kahale2","kahale3"],"View the restatement and amendment",true),mcq("k2"))}`},
-{sec:"apply",wide:true,title:"Malia: signing alone?",req:[{t:"mcq",id:"k3"}],html:()=>`<span class="eyebrow">Your turn · Case 2 · Decision 3 of 4</span><h2 tabindex="-1">Can Malia sign alone?</h2>${split(docsPanel(["kahale2","kahale3"],"View the restatement and amendment",true),mcq("k3"))}`},
-{sec:"apply",wide:true,title:"Malia: who can change it?",req:[{t:"mcq",id:"k4"}],html:()=>`<span class="eyebrow">Your turn · Case 2 · Decision 4 of 4</span><h2 tabindex="-1">Who can change the trust?</h2>${split(docsPanel(["kahale2","kahale3"],"View the restatement and amendment",true),mcq("k4"))}`},
+<span class="eyebrow">Your turn · Case 2 of 2</span><h2 tabindex="-1">Malia Kahale's trust has changed over time</h2>
+${split(`<div class="scene"><p>Late afternoon. Malia Kahale sits down with a folder. <span class="quote">"Here's our family trust. There's the original, plus some updates our attorney did. I'd like to open a savings account for it today."</span></p><p>You hand her the CoT. Before she starts, she walks you through the updates.</p></div>
+<p class="small muted">Listen for two things: which documents set the current terms, and what they say about the trustees.</p>`,DOCS.kahale,"The scenario")}`},
+{sec:"apply",wide:true,title:"Malia: which version?",req:[{t:"mcq",id:"k1"}],html:()=>`<span class="eyebrow">Your turn · Case 2 · Decision 1 of 4</span><h2 tabindex="-1">Which version does she go by?</h2>${split(docsPanel(["kahale"],"What Malia tells you",true),mcq("k1"))}`},
+{sec:"apply",wide:true,title:"Malia: acting trustees",req:[{t:"mcq",id:"k2"}],html:()=>`<span class="eyebrow">Your turn · Case 2 · Decision 2 of 4</span><h2 tabindex="-1">Who are the trustees now?</h2>${split(docsPanel(["kahale"],"What Malia tells you",true),mcq("k2"))}`},
+{sec:"apply",wide:true,title:"Malia: signing alone?",req:[{t:"mcq",id:"k3"}],html:()=>`<span class="eyebrow">Your turn · Case 2 · Decision 3 of 4</span><h2 tabindex="-1">Can Malia sign alone?</h2>${split(docsPanel(["kahale"],"What Malia tells you",true),mcq("k3"))}`},
+{sec:"apply",wide:true,title:"Malia: who can change it?",req:[{t:"mcq",id:"k4"}],html:()=>`<span class="eyebrow">Your turn · Case 2 · Decision 4 of 4</span><h2 tabindex="-1">Who can change the trust?</h2>${split(docsPanel(["kahale"],"What Malia tells you",true),mcq("k4"))}`},
 {sec:"apply",title:"Quick case: an irrevocable trust",req:[{t:"mcq",id:"irr"}],html:()=>`<span class="eyebrow">Your turn · Quick case</span><h2 tabindex="-1">One more: an irrevocable trust</h2>
 <div class="scene"><p>Later that week, Robert Kealoha walks in looking frustrated.</p></div>${mcq("irr")}`},
 
@@ -826,7 +854,7 @@ ${reflect("pause","In a sentence, what will you watch for in the next case?","")
 <span class="eyebrow">Make it yours</span><h2 tabindex="-1">Teach it back</h2>
 <p>Explaining something in your own words is one of the best ways to find out what you really understand.</p>
 <div class="scene"><p>A new MSR at your branch asks: <span class="quote">"What's the difference between a trustee and a beneficiary? And who actually signs?"</span></p></div>
-${reflect("teach","Write your answer in two or three sentences, as if you're talking to them.","<p>\"The trustee runs the trust. Think of them as the driver, and they're the one who signs. The beneficiary is who the trust is for. They benefit, but being a beneficiary doesn't let them sign. We only list the trustees who are acting right now, and the trust tells us whether co-trustees can sign alone or have to sign together.\"</p>")}`},
+${reflect("teach","Write your answer in two or three sentences, as if you're talking to them.","<p>\"The trustee runs the trust. Think of them as the driver, and they're the one who signs. The beneficiary is who the trust is for. They benefit, but being a beneficiary doesn't let them sign. Only the trustees acting right now sign, and the trust says whether co-trustees can sign alone or have to sign together.\"</p>")}`},
 
 {sec:"integrate",title:"How far you've come",req:[{t:"conf",id:"conf2"},{t:"refl",id:"plan"},{t:"refl",id:"ask"}],html:()=>`
 <span class="eyebrow">Make it yours</span><h2 tabindex="-1">How far have you come?</h2>
@@ -837,17 +865,17 @@ ${results()}
 ${reflect("plan","At your next trust opening, what's one thing you'll double-check?","")}
 ${reflect("ask","What question do you want to bring to the live session?","")}`},
 
-{sec:"integrate",title:"Your trust opening checklist",html:()=>`
+{sec:"integrate",title:"Your CoT conversation checklist",html:()=>`
 <span class="eyebrow">Make it yours</span><h2 tabindex="-1">You're ready for the live session</h2>
 <p>Here's everything you practiced, on one page. Copy it into a note or document to keep at your desk.</p>
-<div class="jobaid"><h3>Trust opening checklist</h3>
+<div class="jobaid"><h3>CoT conversation checklist</h3>
 <ol>
-<li><b>Name and date.</b> Copy them exactly from the title page. For a restated trust, keep the original date.</li>
-<li><b>Revocable or irrevocable?</b> Read the clause about changes. Is the settlor still alive? If not, the trust is now irrevocable.</li>
-<li><b>Map the roles.</b> Identify the settlor, the trustee(s), the successor trustee, and the beneficiaries. One person can hold several roles.</li>
-<li><b>Who signs?</b> Only the <em>currently acting</em> trustee(s). Check whether co-trustees may act alone or must act jointly.</li>
+<li><b>Explain the CoT first.</b> It's a short summary of the trust that confirms who can act. The member keeps the rest private, and the account opens today.</li>
+<li><b>Name and date.</b> Exactly as they appear on the trust's first page. A restated trust keeps its original name and date.</li>
+<li><b>Revocable or irrevocable?</b> Explain the difference, and point the member to their trust's section about changing or revoking it. If the only settlor has died, the trust is now irrevocable.</li>
+<li><b>Roles.</b> Settlor (also called trustor or grantor), trustee(s), successor trustee, and beneficiaries. One person can hold several roles.</li>
+<li><b>Who signs?</b> Only the <em>currently acting</em> trustee(s). The trust says whether co-trustees may act alone or must act together.</li>
 <li><b>Any changes?</b> Ask about amendments and restatements. The current terms are the latest restatement plus any later amendments.</li>
-<li><b>Explain the CoT plainly.</b> It's a short summary that confirms who can act, so the member keeps the rest private.</li>
 <li><b>Stay in your lane.</b> Explain the form, but don't advise on the trust. For trust setup questions, refer the member to their attorney.</li>
 </ol>
 <p class="small"><b>Who to go to:</b> RSS for New Accounts questions · Deposit Servicing for CoT questions · HawaiiUSA's CoT covers deposit accounts only, not loans secured by real property.</p></div>
@@ -872,7 +900,7 @@ init(el){
 ];
 
 /* ---------------- State ---------------- */
-const KEY="hiusa-cot-course-v1";
+const KEY="hiusa-cot-course-v2";
 let store;
 function fresh(){ return {i:0,visited:{},q:{},conf:{},conf2:{},refl:{},cls:{},spot:null,steps:1,settings:{fs:"100",spacing:false,motion:false}}; }
 try{ store = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY)||"{}")); }catch(e){ store=fresh(); }
