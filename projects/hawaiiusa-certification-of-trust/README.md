@@ -10,7 +10,7 @@
 
 | Course | Folder | Status | Test link (private) | Parta project |
 |---|---|---|---|---|
-| CoT eCourse (~30 min) | [`courses/cot-ecourse/`](courses/cot-ecourse/index.html) | SCORM package ready for Cornerstone; Cornerstone test and SME review pending | https://claude.ai/artifact/GGGfmjGJwgF8bmwrejHjG4 | [Opening Trust Accounts: Certification of Trust (HTML version)](https://app.parta.io/#/app/6fef4376-0464-4dfb-9e9d-37ff68aead2f/project/68c3d5d2-1893-4bd7-8f87-b58655818e2e) (In-Progress folder) |
+| CoT eCourse (~30 min) | [`courses/cot-ecourse/`](courses/cot-ecourse/index.html) | SCORM pass/incomplete verified in the client's SCORM test; SME review pending. Menu and glossary drawers are on the test link only (not yet in the Parta package) | https://claude.ai/artifact/GGGfmjGJwgF8bmwrejHjG4 | [Opening Trust Accounts: Certification of Trust (HTML version)](https://app.parta.io/#/app/6fef4376-0464-4dfb-9e9d-37ff68aead2f/project/68c3d5d2-1893-4bd7-8f87-b58655818e2e) (In-Progress folder) |
 | Live session (form + member conversation) | — | Not started | — | — |
 
 ### Parta setup (CoT eCourse)
@@ -65,7 +65,8 @@
 
 ## Open items
 
-- **Cornerstone test** (reminder set for 12:00 pm HST, Dec 6): upload the package to a test course. Confirm it shows Incomplete partway through and resumes on relaunch, then shows Passed after Finish course.
+- **Cornerstone test:** done. The client confirmed pass/incomplete reporting works in their SCORM testing (Dec 6).
+- **Re-package for production:** the Parta zip (v8) and SCORM export predate the menu and glossary drawers. When the course is final, upload a new zip, point the embed at it, rebuild the export with `update_project_export` and rerun the mock-LMS test.
 
 **For SME review:**
 

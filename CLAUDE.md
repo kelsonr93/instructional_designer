@@ -65,6 +65,7 @@ Reference build: `projects/hawaiiusa-certification-of-trust/courses/cot-ecourse/
 - **Frontline scope:** match the job. If employees guide a member through a form rather than interpret source documents, show what the member tells them, not document excerpts.
 - **Cover every tested point:** if a question tests a fact (for example, which products a form covers), teach it on a content page first.
 - **Rating tables:** keep the rating labels on one line with equal-width columns (`table-layout: fixed`). On phones, stack each row as its own box with equal-width choices and visible labels.
+- **Menu and glossary:** open as drawers from the right (`<dialog>` with `showModal()`, full height, about 440px wide) over a dimmed `::backdrop`. A backdrop click or Esc closes them and returns focus to the button that opened them. Keep the drawer heading out of the scroll area and scroll only the body, so icons in the list never paint over the heading. The menu scrolls to the current page when it opens.
 - **"Viewed" states:** show opened cards, tabs and similar items with a color and border change, not check marks, plus hidden "(viewed)" text for screen readers.
 - **Referrals:** use the client's exact referral wording (for HawaiiUSA loans: "a qualified NMLS loan officer").
 - **Learn more:** end with a resources list (title, source, time estimate) when the client supplies links. External links open in a new tab through `openExternal` (works inside Parta's sandbox), with the address shown as a fallback.

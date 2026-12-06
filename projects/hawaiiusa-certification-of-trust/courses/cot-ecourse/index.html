@@ -288,11 +288,17 @@ nav.pager .btn:active{transform:translateY(1px)}
 .outline button.locked{color:var(--muted);cursor:not-allowed}
 .seen{color:var(--ok)}
 /* Dialogs */
-dialog{border:none;border-radius:12px;padding:0;max-width:640px;width:calc(100% - 2rem);max-height:85vh;box-shadow:0 10px 40px rgba(0,0,0,.25)}
-dialog::backdrop{background:rgba(27,27,27,.55)}
-.dlg-head{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.25rem;border-bottom:1px solid var(--border);position:sticky;top:0;background:#fff}
+/* Menu and glossary open as drawers from the right; the rest of the screen dims. */
+dialog{border:none;padding:0;margin:0;position:fixed;inset:0 0 0 auto;width:min(440px,92vw);max-width:100%;height:100%;max-height:100%;border-radius:14px 0 0 14px;box-shadow:-8px 0 32px rgba(0,0,0,.25);overflow:hidden;flex-direction:column;background:#fff;color:inherit}
+dialog[open]{display:flex;animation:drawer-in .28s cubic-bezier(.2,.7,.3,1)}
+dialog::backdrop{background:rgba(27,27,27,.55);animation:dim-in .28s ease-out}
+@keyframes drawer-in{from{transform:translateX(100%)}to{transform:none}}
+@keyframes dim-in{from{opacity:0}to{opacity:1}}
+body.reduce-motion dialog[open],body.reduce-motion dialog::backdrop{animation:none}
+@media (prefers-reduced-motion:reduce){dialog[open],dialog::backdrop{animation:none}}
+.dlg-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.25rem;border-bottom:1px solid var(--border);background:#fff;position:relative;z-index:2}
 .dlg-head h2{margin:0;font-size:1.3rem}
-.dlg-body{padding:1rem 1.25rem 1.5rem;overflow:auto}
+.dlg-body{flex:1 1 auto;min-height:0;padding:1rem 1.25rem 1.5rem;overflow:auto;overscroll-behavior:contain}
 .outline{list-style:none;padding:0;margin:0}
 .outline .sec{font-weight:700;color:var(--olive);margin:1rem 0 .35rem;font-size:.9rem;text-transform:uppercase;letter-spacing:.05em}
 .outline button{font:inherit;width:100%;text-align:left;background:none;border:none;padding:.55rem .75rem;border-radius:6px;cursor:pointer;display:flex;gap:.6rem;min-height:44px;align-items:center}
@@ -1215,7 +1221,7 @@ function openDlg(d,from){ returnFocus=from||document.activeElement; d.showModal(
   d.addEventListener("close",()=>{ if(returnFocus&&document.contains(returnFocus)) returnFocus.focus(); });
   d.addEventListener("click",e=>{ if(e.target===d) d.close(); });
 });
-document.getElementById("btn-menu").addEventListener("click",e=>{ buildOutline(); openDlg(dMenu,e.currentTarget); });
+document.getElementById("btn-menu").addEventListener("click",e=>{ buildOutline(); openDlg(dMenu,e.currentTarget); const cur=dMenu.querySelector('[aria-current="step"]'); if(cur) cur.scrollIntoView({block:"center"}); });
 document.getElementById("btn-gloss").addEventListener("click",e=>openGloss(null,e.currentTarget));
 
 function buildOutline(){
