@@ -17,7 +17,7 @@
 
 - **Project:** `68c3d5d2-1893-4bd7-8f87-b58655818e2e`, in the In-Progress folder, with the "HawaiiUSA brand with Course Buttons" branding.
 - **Structure:** one landing section with one block. The block embeds the course HTML by link, the same setup as "Trust Accounts: Foundations (full HTML version)."
-- **Current file in the project library:** `cot-ecourse-v2.html` (fileMetaId `b5b15938-c47e-4c4b-bc7e-600a49280a2c`). The superseded `cot-ecourse.html` is `4f98806a-a463-4a02-88eb-2b4ee28a2727`.
+- **Current file in the project library:** `cot-ecourse-v3.html` (fileMetaId `770cb849-4de7-46b9-a0e7-d1b612920218`). Superseded files: `cot-ecourse-v2.html` (`b5b15938-c47e-4c4b-bc7e-600a49280a2c`) and `cot-ecourse.html` (`4f98806a-a463-4a02-88eb-2b4ee28a2727`).
 - **Completion:** set to `none`.
 - **To update:** upload the new HTML, then point the block's embed URL at it, or use `replace_asset`.
 
