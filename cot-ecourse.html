@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opening Trust Accounts: Certification of Trust | HawaiiUSA FCU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#A22D22; --red-dark:#7E2219; --gold:#83762E; --olive:#535E3C;
+  --sage:#D0DC9D; --sage-light:#EEF2D9; --sand:#F3EEE6; --ink:#1B1B1B;
+  --muted:#595959; --border:#DDD6CA; --white:#fff;
+  --ok-bg:#E8F5DF; --ok:#2E5A1C; --no-bg:#FBEAE8; --no:#7E2219;
+  --radius:8px; --fs:100%; --lh:1.6;
+}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+body{margin:0;font-family:Montserrat,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--sand);line-height:var(--lh);font-size:1.0625rem}
+body.spacious{--lh:1.9;letter-spacing:.02em;word-spacing:.08em}
+a{color:var(--red)}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:.75rem 1rem;z-index:100}
+.skip:focus{left:.5rem;top:.5rem}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+
+/* Header */
+header.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--border)}
+.top-row{display:flex;align-items:center;gap:1rem;max-width:1100px;margin:0 auto;padding:.6rem 1rem}
+.top-row img{height:34px;width:auto;display:block}
+.course-name{font-weight:600;font-size:.95rem;color:var(--muted);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:1px solid var(--border);padding-left:1rem}
+.icon-btn{font:inherit;font-weight:600;font-size:.9rem;background:#fff;color:var(--ink);border:2px solid var(--border);border-radius:999px;padding:.45rem 1rem;min-height:44px;cursor:pointer}
+.icon-btn:hover{border-color:var(--red);color:var(--red)}
+.progress-wrap{height:6px;background:var(--sand)}
+.progress-bar{height:100%;background:var(--red);width:0;transition:width .3s}
+
+/* Main */
+main{max-width:860px;margin:1.5rem auto 7rem;padding:0 1rem}
+.screen{background:#fff;border-radius:12px;padding:2rem 2.25rem;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.eyebrow{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--olive);background:var(--sage-light);padding:.25rem .7rem;border-radius:999px;margin-bottom:.75rem}
+h1,h2,h3{line-height:1.25;margin:.25rem 0 1rem}
+h2{font-size:1.75rem;color:var(--red)}
+h2:focus{outline:none}
+h3{font-size:1.2rem;margin-top:1.75rem}
+p{margin:0 0 1rem}
+.lead{font-size:1.15rem}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+ul,ol{padding-left:1.4rem;margin:0 0 1rem}
+li{margin-bottom:.4rem}
+
+.hero{background:linear-gradient(135deg,var(--red) 0%,var(--red-dark) 100%);color:#fff;border-radius:12px;padding:2rem;margin:-.5rem 0 1.5rem}
+.hero h2{color:#fff;font-size:2rem;margin-bottom:.5rem}
+.hero p{margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.chip{background:rgba(255,255,255,.18);border-radius:999px;padding:.25rem .8rem;font-size:.85rem;font-weight:600}
+
+.callout{border-left:5px solid var(--gold);background:var(--sand);padding:1rem 1.25rem;border-radius:0 var(--radius) var(--radius) 0;margin:1.25rem 0}
+.callout.sage{border-color:var(--olive);background:var(--sage-light)}
+.callout.red{border-color:var(--red);background:#FBF1EF}
+.callout strong:first-child{display:block;margin-bottom:.25rem}
+
+.scene{background:var(--sage-light);border-radius:var(--radius);padding:1.25rem 1.5rem;margin:1rem 0 1.5rem;position:relative}
+.scene::before{content:"Scene";display:block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--olive);margin-bottom:.35rem}
+.scene p:last-child{margin-bottom:0}
+.quote{font-style:italic}
+
+.grid{display:grid;gap:1rem}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{border:2px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem;background:#fff}
+.card h3{margin-top:0;font-size:1.05rem}
+
+/* Objectives */
+.objectives{counter-reset:obj;list-style:none;padding:0}
+.objectives li{counter-increment:obj;position:relative;padding:.6rem 0 .6rem 3rem;border-bottom:1px solid var(--border);margin:0}
+.objectives li::before{content:counter(obj);position:absolute;left:0;top:.55rem;width:2rem;height:2rem;border-radius:50%;background:var(--sage);color:var(--ink);font-weight:700;display:grid;place-items:center}
+
+/* Workflow */
+.flow{list-style:none;padding:0;display:grid;gap:.5rem;counter-reset:fl}
+.flow li{counter-increment:fl;display:flex;gap:.75rem;align-items:flex-start;padding:.75rem 1rem;border-radius:var(--radius);background:var(--sand);margin:0}
+.flow li::before{content:counter(fl);flex:0 0 1.8rem;height:1.8rem;border-radius:50%;background:#fff;border:2px solid var(--gold);display:grid;place-items:center;font-weight:700;font-size:.9rem}
+.flow li.you{background:var(--sage-light);outline:2px solid var(--olive)}
+.flow .tag{margin-left:auto;font-size:.75rem;font-weight:700;background:var(--olive);color:#fff;padding:.15rem .6rem;border-radius:999px;white-space:nowrap}
+
+/* Tables */
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:.97rem}
+caption{text-align:left;font-weight:700;margin-bottom:.5rem}
+th,td{border:1px solid var(--border);padding:.7rem .8rem;text-align:left;vertical-align:top}
+thead th{background:var(--red);color:#fff}
+tbody th{background:var(--sand);font-weight:600}
+.table-scroll{overflow-x:auto}
+
+/* Glossary term buttons */
+.term{font:inherit;color:inherit;background:none;border:none;padding:0;cursor:help;border-bottom:2px dotted var(--gold);font-weight:600}
+.term:hover{color:var(--red);border-bottom-color:var(--red)}
+
+/* Role cards */
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.75rem;margin:1rem 0}
+.role-btn{font:inherit;text-align:left;background:#fff;border:2px solid var(--border);border-radius:var(--radius);padding:1rem;cursor:pointer;min-height:110px;display:flex;flex-direction:column;gap:.25rem}
+.role-btn:hover{border-color:var(--red)}
+.role-btn[aria-expanded="true"]{border-color:var(--red);background:#FBF1EF}
+.role-btn .rname{font-weight:700;font-size:1.05rem;color:var(--red)}
+.role-btn .rshort{font-size:.92rem}
+.role-detail{border:2px solid var(--red);border-radius:var(--radius);padding:1.25rem;margin-top:.25rem;background:#fff}
+.role-detail h3{margin-top:0;color:var(--red)}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.75rem}
+.ex div{padding:.75rem 1rem;border-radius:var(--radius)}
+.ex .yes{background:var(--ok-bg)}
+.ex .no{background:var(--no-bg)}
+.ex b{display:block;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.25rem}
+
+/* Timeline */
+.timeline{list-style:none;padding:0;border-left:4px solid var(--sage);margin:1rem 0 1.5rem .5rem}
+.timeline li{position:relative;padding:0 0 1rem 1.5rem;margin:0}
+.timeline li::before{content:"";position:absolute;left:-12px;top:.35rem;width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--gold)}
+.timeline li.current::before{background:var(--red);border-color:var(--red)}
+.timeline .date{font-weight:700;font-size:.9rem;color:var(--olive)}
+
+/* Trust documents */
+.doc{background:#FFFDF8;border:1px solid #CFC6B5;border-radius:4px;padding:1.5rem 1.75rem;margin:1rem 0;font-family:Georgia,"Times New Roman",serif;box-shadow:3px 3px 0 #E9E2D4;position:relative}
+.doc .doc-flag{position:absolute;top:.6rem;right:.75rem;font-family:Montserrat,Arial,sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.doc h4{text-align:center;font-size:1.05rem;letter-spacing:.04em;margin:.5rem 0 .25rem}
+.doc .sub{text-align:center;font-style:italic;margin-bottom:1rem}
+.doc p{font-size:1rem;margin-bottom:.6rem}
+.doc mark{background:#F6EFC5;padding:0 .15rem}
+details.docs{border:2px solid var(--border);border-radius:var(--radius);margin:1rem 0;background:#fff}
+details.docs>summary{cursor:pointer;padding:.85rem 1rem;font-weight:700;min-height:44px;list-style-position:inside}
+details.docs[open]>summary{border-bottom:1px solid var(--border)}
+details.docs .inner{padding:0 1rem}
+
+/* Steps */
+.steps{list-style:none;padding:0;margin:1rem 0}
+.step{border:2px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem;margin-bottom:.75rem;background:#fff}
+.step h3{margin:0 0 .5rem;font-size:1.05rem}
+.step .think{background:var(--sage-light);border-radius:6px;padding:.75rem 1rem;margin-top:.5rem}
+.step .think::before{content:"Kainoa thinks: ";font-weight:700;color:var(--olive)}
+
+/* Buttons */
+.btn{font:inherit;font-weight:700;border-radius:999px;padding:.7rem 1.4rem;min-height:48px;cursor:pointer;border:2px solid var(--red);background:var(--red);color:#fff}
+.btn:hover{background:var(--red-dark);border-color:var(--red-dark)}
+.btn.secondary{background:#fff;color:var(--red)}
+.btn.secondary:hover{background:#FBF1EF}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--red);text-decoration:underline;padding-left:.25rem;padding-right:.25rem}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-top:1rem}
+
+/* Questions */
+fieldset.q{border:none;padding:0;margin:1.25rem 0 0}
+fieldset.q legend{font-weight:700;font-size:1.15rem;margin-bottom:.75rem;padding:0}
+.opt{display:flex;gap:.85rem;align-items:flex-start;border:2px solid var(--border);border-radius:var(--radius);padding:.9rem 1rem;margin-bottom:.6rem;cursor:pointer;background:#fff}
+.opt:hover{border-color:var(--gold)}
+.opt input{margin-top:.3rem;width:1.2rem;height:1.2rem;accent-color:var(--red);flex:0 0 auto}
+.opt.sel{border-color:var(--red);background:#FFF8F6}
+.opt.is-right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.is-wrong{border-color:var(--no);background:var(--no-bg)}
+.opt .letter{font-weight:700;color:var(--muted)}
+.hint{background:var(--sand);border-radius:var(--radius);padding:.85rem 1rem;margin:.5rem 0 1rem}
+.hint::before{content:"Hint: ";font-weight:700;color:var(--gold)}
+.prompt{background:var(--sand);border-radius:var(--radius);padding:.85rem 1rem;margin:.25rem 0 1rem}
+.prompt::before{content:"Think about it: ";font-weight:700;color:var(--olive)}
+.fb{margin-top:1rem;border-radius:var(--radius);padding:1rem 1.25rem;display:none}
+.fb.show{display:block}
+.fb.right{background:var(--ok-bg);border:2px solid var(--ok)}
+.fb.wrong{background:var(--no-bg);border:2px solid var(--no)}
+.fb.neutral{background:var(--sand);border:2px solid var(--gold)}
+.fb .fb-title{font-weight:700;font-size:1.05rem;margin-bottom:.35rem;display:flex;gap:.5rem;align-items:center}
+.fb.right .fb-title{color:var(--ok)}
+.fb.wrong .fb-title{color:var(--no)}
+.fb p:last-child{margin-bottom:0}
+.fb details{margin-top:.75rem}
+.fb details summary{cursor:pointer;font-weight:600;min-height:32px}
+.fb details li{margin-bottom:.6rem}
+
+/* Classify */
+.cls-item{border:2px solid var(--border);border-radius:var(--radius);padding:1rem;margin-bottom:.75rem}
+.cls-item p.stmt{font-weight:600;margin-bottom:.6rem}
+.cls-item .btn-row{margin-top:0}
+.cls-item .btn{padding:.5rem 1rem;min-height:44px}
+.cls-item .btn[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:2px}
+.mini-fb{margin-top:.6rem;padding:.6rem .85rem;border-radius:6px;display:none}
+.mini-fb.show{display:block}
+.mini-fb.right{background:var(--ok-bg)}
+.mini-fb.wrong{background:var(--no-bg)}
+
+/* Spot errors */
+.cot{border:2px solid var(--ink);border-radius:4px;overflow:hidden;margin:1rem 0}
+.cot-head{background:var(--ink);color:#fff;padding:.6rem 1rem;font-weight:700;font-size:.95rem}
+.cot-row{display:grid;grid-template-columns:auto 1fr;gap:.75rem;padding:.8rem 1rem;border-top:1px solid var(--border);align-items:start}
+.cot-row:first-of-type{border-top:none}
+.cot-row input{width:1.25rem;height:1.25rem;margin-top:.2rem;accent-color:var(--red)}
+.cot-row .lbl{font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);display:block}
+.cot-row .val{font-family:"Courier New",monospace;font-size:1rem;font-weight:600}
+.cot-row .row-fb{grid-column:2;font-size:.95rem;padding:.5rem .75rem;border-radius:6px;display:none}
+.cot-row .row-fb.show{display:block}
+.cot-row .row-fb.right{background:var(--ok-bg)}
+.cot-row .row-fb.wrong{background:var(--no-bg)}
+
+/* Confidence */
+.conf{width:100%;border-collapse:collapse;margin:1rem 0}
+.conf th,.conf td{border:1px solid var(--border);padding:.6rem;text-align:center}
+.conf th[scope=row]{text-align:left;font-weight:600;background:#fff}
+.conf thead th{background:var(--sand);color:var(--ink);font-size:.85rem}
+.conf input{width:1.3rem;height:1.3rem;accent-color:var(--red);cursor:pointer}
+.conf label{display:block;cursor:pointer;padding:.35rem}
+.conf td.compare{font-weight:700}
+
+textarea{width:100%;min-height:140px;font:inherit;padding:.85rem;border:2px solid var(--border);border-radius:var(--radius);line-height:1.5}
+textarea:focus{border-color:var(--red)}
+.model{display:none;margin-top:1rem}
+.model.show{display:block}
+
+.score{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}
+.score .stat{flex:1;min-width:160px;background:var(--sage-light);border-radius:var(--radius);padding:1rem;text-align:center}
+.score .num{font-size:2rem;font-weight:700;color:var(--red);display:block}
+
+.jobaid{border:3px solid var(--red);border-radius:12px;padding:1.5rem;margin:1rem 0}
+.jobaid h3{margin-top:0;color:var(--red)}
+.jobaid ol li{margin-bottom:.6rem}
+
+/* Footer nav */
+nav.pager{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);z-index:20}
+.pager-row{max-width:860px;margin:0 auto;padding:.75rem 1rem;display:flex;align-items:center;gap:1rem}
+.pager-row .count{flex:1;text-align:center;font-size:.9rem;color:var(--muted);font-weight:600}
+
+/* Dialogs */
+dialog{border:none;border-radius:12px;padding:0;max-width:640px;width:calc(100% - 2rem);max-height:85vh;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(27,27,27,.55)}
+.dlg-head{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.25rem;border-bottom:1px solid var(--border);position:sticky;top:0;background:#fff}
+.dlg-head h2{margin:0;font-size:1.3rem}
+.dlg-body{padding:1rem 1.25rem 1.5rem;overflow:auto}
+.outline{list-style:none;padding:0;margin:0}
+.outline .sec{font-weight:700;color:var(--olive);margin:1rem 0 .35rem;font-size:.9rem;text-transform:uppercase;letter-spacing:.05em}
+.outline button{font:inherit;width:100%;text-align:left;background:none;border:none;padding:.55rem .75rem;border-radius:6px;cursor:pointer;display:flex;gap:.6rem;min-height:44px;align-items:center}
+.outline button:hover{background:var(--sand)}
+.outline button[aria-current="step"]{background:var(--sage-light);font-weight:700}
+.outline .dot{width:1.1rem;flex:0 0 1.1rem;text-align:center;color:var(--ok)}
+.gloss dt{font-weight:700;color:var(--red);margin-top:1rem}
+.gloss dd{margin:.25rem 0 0}
+.gloss .aka{font-size:.9rem;color:var(--muted)}
+.gloss dt.hl, .gloss dt.hl + dd{background:#FFF6D6}
+.settings fieldset{border:1px solid var(--border);border-radius:var(--radius);margin:0 0 1rem;padding:.75rem 1rem}
+.settings legend{font-weight:700;padding:0 .25rem}
+.settings label{display:inline-flex;gap:.4rem;align-items:center;margin-right:1rem;min-height:40px;cursor:pointer}
+
+@media (max-width:640px){
+  .screen{padding:1.25rem}
+  h2{font-size:1.45rem}
+  .hero h2{font-size:1.6rem}
+  .course-name{display:none}
+  .sec-name{display:none}
+  .top-row img{height:28px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+body.reduce-motion *{transition:none!important}
+@media print{
+  header.top,nav.pager,.no-print,dialog{display:none!important}
+  body{background:#fff}
+  main{margin:0;max-width:none}
+  .screen{box-shadow:none;padding:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to course content</a>
+
+<header class="top">
+  <div class="top-row">
+    <img src="data:image/png;base64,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" alt="HawaiiUSA Federal Credit Union">
+    <div class="course-name">Opening Trust Accounts: Certification of Trust</div>
+    <button class="icon-btn" id="btn-menu" type="button" aria-haspopup="dialog">Menu</button>
+    <button class="icon-btn" id="btn-gloss" type="button" aria-haspopup="dialog">Glossary</button>
+  </div>
+  <div class="progress-wrap" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress">
+    <div class="progress-bar" id="progress-bar"></div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="screen" id="screen"></div>
+</main>
+
+<nav class="pager" aria-label="Course navigation">
+  <div class="pager-row">
+    <button class="btn secondary" id="btn-back" type="button">← Back</button>
+    <div class="count" id="count" aria-live="polite"></div>
+    <button class="btn" id="btn-next" type="button">Next →</button>
+  </div>
+</nav>
+
+<dialog id="dlg-menu" aria-labelledby="menu-title">
+  <div class="dlg-head"><h2 id="menu-title">Course menu</h2><button class="icon-btn" type="button" data-close>Close</button></div>
+  <div class="dlg-body">
+    <div class="settings">
+      <fieldset>
+        <legend>Text size</legend>
+        <label><input type="radio" name="fs" value="100"> Standard</label>
+        <label><input type="radio" name="fs" value="112.5"> Large</label>
+        <label><input type="radio" name="fs" value="125"> Larger</label>
+      </fieldset>
+      <fieldset>
+        <legend>Reading comfort</legend>
+        <label><input type="checkbox" id="opt-spacing"> Extra line and letter spacing</label>
+        <label><input type="checkbox" id="opt-motion"> Reduce motion</label>
+      </fieldset>
+    </div>
+    <p class="small muted">Jump to any screen. A ✓ marks the screens you've visited. Your progress saves automatically in this browser.</p>
+    <ul class="outline" id="outline"></ul>
+    <div class="btn-row"><button class="btn ghost" type="button" id="btn-reset">Start over (clears saved progress)</button></div>
+  </div>
+</dialog>
+
+<dialog id="dlg-gloss" aria-labelledby="gloss-title">
+  <div class="dlg-head"><h2 id="gloss-title">Glossary</h2><button class="icon-btn" type="button" data-close>Close</button></div>
+  <div class="dlg-body"><dl class="gloss" id="gloss-list"></dl></div>
+</dialog>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------------- Glossary ---------------- */
+const GLOSSARY = {
+  trust:{term:"Trust",def:"A legal arrangement where one person (the settlor) puts assets into the trust, a trustee manages them, and beneficiaries benefit from them, all according to the rules written in the trust document."},
+  settlor:{term:"Settlor",aka:"Also called the trustor or grantor. Same role, different names.",def:"The person who creates the trust and puts assets into it. In a revocable trust, the settlor keeps the power to change or cancel it."},
+  trustee:{term:"Trustee",def:"The person (or people) who manage the trust's assets and act for the trust. The currently acting trustee signs on trust accounts."},
+  cotrustee:{term:"Co-trustees",def:"Two or more trustees serving at the same time. The trust document says whether any one of them may act alone or whether they must act together."},
+  successor:{term:"Successor trustee",def:"The person named to take over as trustee if the current trustee dies, resigns, or can no longer serve. Until then, the successor trustee has no authority to act."},
+  beneficiary:{term:"Beneficiary",def:"The person or people the trust benefits. Being a beneficiary does not give someone authority to sign or act for the trust."},
+  revocable:{term:"Revocable trust",aka:"Often called a living trust.",def:"A trust the settlor can change (amend), rewrite (restate), or cancel (revoke) during their lifetime. It becomes irrevocable when the settlor dies."},
+  irrevocable:{term:"Irrevocable trust",def:"A trust the settlor generally can't change or cancel on their own. The settlor usually isn't the trustee, and the trust has its own tax ID (EIN)."},
+  amendment:{term:"Amendment",def:"A separate document that changes specific parts of a trust. Everything it doesn't mention stays the same, so you read it together with the trust (or the latest restatement)."},
+  restatement:{term:"Restatement",def:"A new document that rewrites the whole trust and replaces all earlier terms. It usually keeps the trust's original name and date."},
+  cot:{term:"Certification of Trust (CoT)",def:"A short document, signed by the trustee, that confirms the key facts about a trust (that it exists, who the trustees are, and what they can do) so the member doesn't have to hand over the whole trust document. HawaiiUSA's CoT applies only to deposit accounts, not to loans secured by real property."},
+  ein:{term:"EIN",def:"Employer Identification Number, a tax ID the IRS issues. Irrevocable trusts use their own EIN. A revocable trust often uses the settlor's Social Security number while the settlor is alive."},
+  pod:{term:"POD (payable on death)",def:"A beneficiary designation on a deposit account. The POD beneficiary receives the funds after the owner dies but has no access while the owner is alive."}
+};
+function t(key, label){ return `<button type="button" class="term" data-term="${key}" aria-haspopup="dialog">${label}</button>`; }
+
+/* ---------------- Trust documents (fictional) ---------------- */
+const FLAG = `<span class="doc-flag">Training example · fictional</span>`;
+const DOCS = {
+  akana:`<article class="doc" aria-label="Excerpt: The Akana Family Trust">${FLAG}
+    <h4>THE AKANA FAMILY TRUST</h4><p class="sub">Dated March 3, 2018 (excerpt)</p>
+    <p><b>Article 1.</b> Daniel K. Akana and Leilani M. Akana ("Settlors") establish this trust.</p>
+    <p><b>Article 2.</b> The Settlors name themselves as the initial Trustees. Either Trustee may act alone on behalf of the trust.</p>
+    <p><b>Article 3.</b> If both Trustees die, resign, or can no longer serve, Noelani Akana-Ruiz serves as Successor Trustee.</p>
+    <p><b>Article 4.</b> During their lifetimes, the trust holds assets for the benefit of the Settlors. After both Settlors die, the remaining assets pass to their children, Noelani Akana-Ruiz and Makoa Akana, in equal shares.</p>
+    <p><b>Article 5.</b> The Settlors reserve the right to amend, restate, or revoke this trust, in whole or in part, at any time.</p></article>`,
+  nakamura:`<article class="doc" aria-label="Excerpt: The Hiroshi Nakamura Revocable Living Trust">${FLAG}
+    <h4>THE HIROSHI NAKAMURA REVOCABLE LIVING TRUST</h4><p class="sub">Dated August 22, 2016 (excerpt)</p>
+    <p><b>Article 1.</b> Hiroshi T. Nakamura ("Settlor") establishes this trust and serves as Trustee.</p>
+    <p><b>Article 2.</b> If the Settlor dies or can no longer serve as Trustee, Grace Nakamura serves as Successor Trustee. If Grace Nakamura cannot serve, Alan Nakamura serves as Successor Trustee.</p>
+    <p><b>Article 3.</b> After the Settlor's death, the trust assets pass to Grace Nakamura and Alan Nakamura in equal shares.</p>
+    <p><b>Article 4.</b> The Settlor reserves the right to amend or revoke this trust during the Settlor's lifetime.</p></article>`,
+  kahale1:`<article class="doc" aria-label="Document 1: The Kahale Family Trust, 2012">${FLAG}
+    <h4>THE KAHALE FAMILY TRUST</h4><p class="sub">Dated June 10, 2012 (excerpt)</p>
+    <p><b>Article 1.</b> Malia Kahale ("Settlor") establishes this trust and serves as Trustee.</p>
+    <p><b>Article 3.</b> If the Trustee can no longer serve, Kekoa Kahale serves as Successor Trustee.</p>
+    <p><b>Article 6.</b> The Settlor reserves the right to amend, restate, or revoke this trust.</p></article>`,
+  kahale2:`<article class="doc" aria-label="Document 2: First Restatement, 2021">${FLAG}
+    <h4>FIRST RESTATEMENT OF THE KAHALE FAMILY TRUST</h4><p class="sub">Trust dated June 10, 2012 · Restated May 3, 2021 (excerpt)</p>
+    <p>The Settlor, Malia Kahale, restates the trust in its entirety. <mark>These terms replace all prior terms of the trust.</mark></p>
+    <p><b>Article 2.</b> Malia Kahale and Sam Palakiko serve as Co-Trustees. <mark>The Co-Trustees must act jointly.</mark></p>
+    <p><b>Article 3.</b> If a Co-Trustee can no longer serve, Kekoa Kahale serves as Successor Trustee.</p>
+    <p><b>Article 6.</b> The Settlor reserves the right to amend, restate, or revoke this trust.</p></article>`,
+  kahale3:`<article class="doc" aria-label="Document 3: First Amendment, 2024">${FLAG}
+    <h4>FIRST AMENDMENT TO THE RESTATED KAHALE FAMILY TRUST</h4><p class="sub">Dated February 14, 2024 (excerpt)</p>
+    <p>The Settlor, Malia Kahale, amends Article 3 of the restated trust to read: "If a Co-Trustee can no longer serve, Hana Palakiko serves as Successor Trustee."</p>
+    <p>All other terms of the restated trust remain in effect.</p></article>`
+};
+function docsPanel(keys, label, open){
+  return `<details class="docs"${open?" open":""}><summary>${label||"View the trust document"}</summary><div class="inner">${keys.map(k=>DOCS[k]).join("")}</div></details>`;
+}
+
+/* ---------------- Questions ---------------- */
+// mode: "prompt" = guidance shown, "hint" = guidance on request (faded), "none"
+const Q = {
+  pod:{stem:"Auntie Rose opens a savings account and names her nephew Kai as POD beneficiary. While Rose is alive, can Kai withdraw money from the account?",
+    options:[
+      {t:"No. Kai receives the funds only after Rose dies.",c:true,fb:"Exactly. Being named to receive something later doesn't give Kai any control today. Keep this idea handy: trust beneficiaries work the same way. Being named to benefit doesn't give anyone the right to sign."},
+      {t:"Yes. A POD beneficiary shares ownership of the account.",fb:"Not quite. A POD beneficiary isn't an owner. Rose owns the account alone while she's alive, and Kai has no access until after her death. You'll see the same pattern with trust beneficiaries."},
+      {t:"Yes, as long as Kai brings ID showing he's the named beneficiary.",fb:"Not quite. ID proves who Kai is, but it doesn't give him authority. As a POD beneficiary, Kai has no access while Rose is alive. Being named isn't the same as being authorized, and that's true for trusts too."}
+    ]},
+  scope:{stem:"A member who just opened a trust savings account asks, \"Great, can I use this same Certification of Trust for the home equity loan I'm applying for?\" What do you know?",
+    options:[
+      {t:"HawaiiUSA's CoT covers deposit accounts only. It doesn't apply to loans secured by real property.",c:true,fb:"Right. HawaiiUSA's CoT is built for deposit accounts. A home equity loan is secured by real property, so the CoT doesn't carry over. Point the member to the lending team for what that process needs."},
+      {t:"Yes. Once the CoT is on file, it covers everything the trust does at HawaiiUSA.",fb:"Not quite. HawaiiUSA's CoT is meant only for deposit accounts. It doesn't apply to loans secured by real property, like a home equity loan."},
+      {t:"Yes, as long as the trustee signs a new copy for the loan file.",fb:"Close, but a new signature doesn't change what the form covers. HawaiiUSA's CoT applies only to deposit accounts, not loans secured by real property."}
+    ]},
+  n1:{mode:"prompt",guide:"Look at Article 1 and Article 2. Who serves as trustee now that Hiroshi has passed?",
+    stem:"Who is authorized to sign and act for the Nakamura trust today?",
+    options:[
+      {t:"Grace, as the acting successor trustee",c:true,fb:"Yes. Article 2 names Grace as successor trustee if Hiroshi dies. With Hiroshi gone, Grace steps in as the trustee. That gives her the authority to sign and act for the trust."},
+      {t:"Grace and Alan together, because they're both beneficiaries",fb:"Not quite. Grace and Alan are both beneficiaries (Article 3), but beneficiaries don't sign. That's the POD idea again. Grace signs because she's the successor trustee, not because she's a beneficiary."},
+      {t:"Alan, because he's also named as a successor trustee",fb:"Not quite. Alan is the backup. Article 2 says he serves only if Grace cannot serve. Grace can serve, so Alan has no authority to act today."},
+      {t:"No one. The account has to wait until Hiroshi's estate goes through probate.",fb:"This one trips people up. Assets held in a trust usually pass outside probate, and that's a big reason people create living trusts. The trust already names who steps in: Grace, the successor trustee."}
+    ]},
+  n2:{mode:"prompt",guide:"Article 4 says when the settlor can revoke the trust. Does that still apply?",
+    stem:"Grace says, \"The trust says 'revocable' right in the name, so mark it revocable.\" How do you classify the trust today?",
+    options:[
+      {t:"Irrevocable. Hiroshi was the only one who could revoke it, and he has passed away.",c:true,fb:"That's it. Article 4 lets the settlor revoke the trust only during the settlor's lifetime. With Hiroshi gone, no one holds that power, so the trust is now irrevocable, whatever its name says. This also means the trust usually needs its own tax ID (EIN) instead of Hiroshi's SSN. If Grace has tax ID questions, she should ask her tax advisor. Your CoT questions go to Deposit Servicing."},
+      {t:"Revocable. The document's title and Article 4 both say so.",fb:"Not quite. The title is a clue, not the answer. Article 4 limits the power to revoke to the settlor's lifetime. Hiroshi has passed, so no one can revoke the trust now. That makes it irrevocable."},
+      {t:"Grace decides, since she's the trustee now.",fb:"Not quite. A trustee follows the trust's terms but doesn't get to choose them. Only the settlor could revoke this trust, and only during his lifetime. With Hiroshi gone, the trust is irrevocable."},
+      {t:"Revocable until Grace and Alan receive their shares.",fb:"Not quite. Paying out to beneficiaries doesn't control whether a trust is revocable. The power to revoke belonged to Hiroshi during his lifetime. With him gone, the trust is irrevocable now."}
+    ]},
+  n3:{mode:"prompt",guide:"What does it take to act for a trust: being named as a beneficiary, or serving as trustee?",
+    stem:"Grace's brother Alan calls the branch. \"I'm getting half of everything. Add me to the account so I can keep an eye on it.\" What's accurate?",
+    options:[
+      {t:"Being a beneficiary doesn't give Alan signing authority. He's the backup successor trustee and steps in only if Grace can't serve.",c:true,fb:"Right. Alan wears two hats here: beneficiary, and backup successor trustee. Neither one lets him sign today. Who can act comes from the trust document, not from a request at the branch. If Alan has questions about his rights as a beneficiary, he can talk with Grace or his own attorney."},
+      {t:"He can be added, since beneficiaries share ownership of trust assets.",fb:"Not quite. Beneficiaries benefit from the trust, but they don't own or control the account. Only the acting trustee, Grace, signs."},
+      {t:"Grace can add him as a co-trustee by signing a form at the branch.",fb:"This sounds reasonable, but who serves as trustee comes from the trust document itself, not from an account form. The Nakamura trust names Grace, with Alan only as a backup."},
+      {t:"He automatically becomes a co-trustee once Hiroshi passes.",fb:"Not quite. Article 2 makes Alan a successor only if Grace cannot serve. Grace is serving, so Alan isn't a trustee."}
+    ]},
+  n4:{mode:"prompt",guide:"Pick the answer that's accurate, plain-language, and stays out of legal advice.",
+    stem:"Grace asks, \"Why do you need this Certification of Trust? Can't I just give you Dad's whole trust?\" Which response works best?",
+    options:[
+      {t:"\"The certification is a short summary of the trust. It confirms the trust exists, who the trustee is, and what you're allowed to do, so you don't have to share your dad's whole private document with us.\"",c:true,fb:"That's the one. It's accurate, short, and in plain language. It also shows what's in it for Grace: she keeps the private details private, and the account opens today."},
+      {t:"\"Sure, leave the whole trust with us. Our team reviews it and the account should be ready in two to five business days.\"",fb:"That's the old process. With the CoT, you can open trust accounts the same day, with no multi-day review. The CoT also means Grace doesn't have to hand over the full document."},
+      {t:"\"The certification is what makes the trust legal. Without it, the trust isn't valid.\"",fb:"Not quite. The trust was valid before Grace walked in. The CoT doesn't create it. It confirms the key facts so HawaiiUSA can rely on them. Saying otherwise could alarm the member and is inaccurate."},
+      {t:"\"It's required by law. I'd recommend you have an attorney tell you what to put on it.\"",fb:"Not quite. Grace doesn't need an attorney to complete the CoT; the facts come straight from her trust. Sending her away for something you can walk her through slows things down. Save attorney referrals for questions about how a trust should be set up."}
+    ]},
+  k1:{mode:"hint",guide:"Read the first highlighted line in Document 2. What happens to the 2012 terms?",
+    stem:"Malia hands you all three documents. Which ones set out the trust's current terms?",
+    options:[
+      {t:"The 2021 restatement plus the 2024 amendment",c:true,fb:"Yes. The restatement replaced all of the 2012 terms, and the 2024 amendment changes one article of the restatement. Read those two together. One more detail: the trust still goes by its original name and date, \"The Kahale Family Trust dated June 10, 2012.\" That's the date you'll see on the CoT."},
+      {t:"Only the original 2012 trust, since that's the trust's official date",fb:"Not quite. The 2012 date still identifies the trust, but the restatement replaced all of its terms. If you work from the 2012 version, you'd miss Sam as co-trustee and the joint-signing rule."},
+      {t:"Only the 2024 amendment, since it's the newest",fb:"Not quite. An amendment changes specific parts. Here it changes only the successor trustee. Everything else still comes from the 2021 restatement, so you read them together."},
+      {t:"All three, applied in order: the 2012 trust, then the restatement, then the amendment",fb:"Close, and this is a common mix-up. That approach works for amendments, but a restatement starts fresh: it replaces all earlier terms. So the 2012 terms no longer apply. Read the 2021 restatement plus the 2024 amendment."}
+    ]},
+  k2:{mode:"hint",guide:"Find who serves as trustee in the restatement. Did the amendment change that article?",
+    stem:"Who are the currently acting trustees?",
+    options:[
+      {t:"Malia Kahale and Sam Palakiko",c:true,fb:"Right. Article 2 of the restatement names Malia and Sam as co-trustees. The amendment changes only Article 3, the successor trustee, so Article 2 still stands."},
+      {t:"Malia Kahale only",fb:"That was true under the 2012 trust, but the restatement replaced those terms. Article 2 now names Malia and Sam as co-trustees."},
+      {t:"Malia Kahale, Sam Palakiko, and Hana Palakiko",fb:"Not quite. The amendment makes Hana the successor trustee. She steps in only if a co-trustee can no longer serve. Today the trustees are Malia and Sam."},
+      {t:"Malia Kahale and Kekoa Kahale",fb:"Not quite. Kekoa was the successor trustee, never a current trustee, and the 2024 amendment replaced him with Hana. The co-trustees are Malia and Sam."}
+    ]},
+  k3:{mode:"hint",guide:"Look at the second highlighted line in Document 2.",
+    stem:"It's 4:15 p.m. Sam is on Kauaʻi for work all week, and Malia wants to open the account and sign alone today. What does the trust say?",
+    options:[
+      {t:"The co-trustees must act jointly, so Malia can't act for the trust alone. Both Malia and Sam need to sign.",c:true,fb:"Exactly. The restatement says the co-trustees \"must act jointly,\" and the CoT needs to reflect that. It's a frustrating answer for Malia, so explain the reason: you're following her own trust. For next steps on getting Sam's signature, check with RSS."},
+      {t:"Yes, she can sign alone. She's the settlor, and a settlor can always act alone on a revocable trust.",fb:"This is the most tempting choice. As settlor, Malia can change the trust by signing a new amendment. But at your desk she's acting as a trustee, and the trust she wrote says the co-trustees act jointly."},
+      {t:"Yes, as long as Sam calls the branch and gives verbal permission",fb:"Not quite. A phone call doesn't change the trust's terms. The restatement requires the co-trustees to act jointly, and that means both of them sign."},
+      {t:"Yes. Hana can sign in Sam's place, since she's the successor trustee.",fb:"Not quite. A successor trustee steps in only when a trustee can no longer serve. A work trip doesn't count. Sam is still a co-trustee, and Hana has no authority yet."}
+    ]},
+  k4:{mode:"hint",guide:"Who reserved the right to amend in Article 6?",
+    stem:"Malia asks, \"If I want to change who signs, who can actually make that change?\"",
+    options:[
+      {t:"Malia, as settlor. The trust is revocable and Article 6 reserves that right to her.",c:true,fb:"Right. In a revocable trust, the settlor can amend or restate it. Malia could sign a new amendment changing the signing rule. What that amendment should say is a question for her attorney, not for you."},
+      {t:"Malia and Sam together, as co-trustees",fb:"Not quite. Trustees manage the trust under its current terms. The power to change the terms belongs to the settlor. Here that's Malia alone (Article 6)."},
+      {t:"Hana, as successor trustee",fb:"Not quite. A successor trustee has no authority until she takes over as trustee, and even then a trustee doesn't get the settlor's power to rewrite the trust."},
+      {t:"No one. Once a trust is restated, it's locked.",fb:"Not quite. A restatement replaces earlier terms, but it doesn't lock the trust. Malia already amended it in 2024, and Article 6 still lets her amend, restate, or revoke it."}
+    ]},
+  irr:{mode:"hint",guide:"In an irrevocable trust, what does the settlor give up?",
+    stem:"Robert Kealoha created the Kealoha Education Trust, an irrevocable trust, in 2019. His sister Pua is the trustee. Robert asks you to add him as a signer: \"It's my money, I put it in there.\" What's accurate?",
+    options:[
+      {t:"Robert isn't a trustee. In an irrevocable trust, the settlor generally gives up control, so only Pua signs. If Robert wants changes, he needs to talk with his attorney.",c:true,fb:"Exactly. Robert created the trust, but making it irrevocable means he generally gave up control of it. Pua, the trustee, signs. Explain that kindly, and steer him to his attorney instead of advising him yourself."},
+      {t:"Add him. As the settlor, he can always sign.",fb:"Not quite. That's closer to how a revocable trust works, and even there, signing comes from serving as trustee. In an irrevocable trust, the settlor generally gives up control. Pua is the trustee, so Pua signs."},
+      {t:"Add him if Pua agrees in writing at the branch.",fb:"This sounds like a fair compromise, but who can act for the trust comes from the trust document, not from an agreement made at the branch."},
+      {t:"Have Robert sign an amendment making the trust revocable, then add him.",fb:"Not quite. An irrevocable trust generally can't be undone by the settlor alone. Changes like that involve legal steps outside the branch. Suggesting them also edges into legal advice."}
+    ]}
+};
+const APPLY_Q = ["n1","n2","n3","n4","k1","k2","k3","k4","irr"];
+
+function mcq(id){
+  const q = Q[id];
+  const opts = q.options.map((o,i)=>`<label class="opt" data-i="${i}"><input type="radio" name="q-${id}" value="${i}"><span><span class="letter">${"ABCD"[i]}.</span> ${o.t}</span></label>`).join("");
+  let guide = "";
+  if(q.mode==="prompt") guide = `<p class="prompt">${q.guide}</p>`;
+  if(q.mode==="hint") guide = `<div class="btn-row no-print" style="margin-top:0"><button type="button" class="btn ghost" data-hint="${id}" aria-expanded="false" aria-controls="hint-${id}">Need a hint?</button></div><p class="hint" id="hint-${id}" hidden>${q.guide}</p>`;
+  return `<div class="mcq" data-mcq="${id}"><fieldset class="q"><legend>${q.stem}</legend>${guide}${opts}</fieldset>
+    <div class="btn-row"><button type="button" class="btn" data-check="${id}">Check my answer</button></div>
+    <div class="fb" id="fb-${id}" role="status" aria-live="polite" tabindex="-1"></div></div>`;
+}
+
+/* ---------------- Classify ---------------- */
+const CLS = {
+  ri:{cats:["Revocable","Irrevocable"],items:[
+    {s:"\"The Settlor reserves the right to amend or revoke this trust at any time.\"",a:0,fb:"Revocable. The settlor kept the power to change or cancel it."},
+    {s:"\"This trust is irrevocable. The Settlor may not amend, alter, or revoke it.\"",a:1,fb:"Irrevocable. The trust says so directly."},
+    {s:"A revocable living trust whose only settlor passed away last year.",a:1,fb:"Irrevocable now. The power to revoke ended when the settlor died. This one catches a lot of people, so watch for it."}
+  ]}
+};
+function classify(id){
+  const c = CLS[id];
+  return c.items.map((it,i)=>`<div class="cls-item" data-cls="${id}" data-i="${i}"><p class="stmt">${it.s}</p>
+    <div class="btn-row" role="group" aria-label="Classify this statement">${c.cats.map((cat,j)=>`<button type="button" class="btn secondary" data-pick="${j}" aria-pressed="false">${cat}</button>`).join("")}</div>
+    <div class="mini-fb" role="status" aria-live="polite"></div></div>`).join("");
+}
+
+/* ---------------- Spot the errors ---------------- */
+const SPOT = [
+  {l:"Trust name and date",v:"The Akana Family Trust, dated March 3, 2018",err:false,fb:"It matches the document's title and date exactly."},
+  {l:"Revocable or irrevocable",v:"Irrevocable",err:true,fb:"Article 5 reserves the right to amend, restate, or revoke, so the trust is revocable."},
+  {l:"Settlor(s)",v:"Daniel K. Akana; Leilani M. Akana",err:false,fb:"Article 1 names both of them as settlors."},
+  {l:"Currently acting trustee(s)",v:"Daniel K. Akana; Leilani M. Akana; Noelani Akana-Ruiz",err:true,fb:"Noelani is the successor trustee (Article 3). She isn't acting today, so only Daniel and Leilani belong here."},
+  {l:"Co-trustee signing authority",v:"All trustees must sign together",err:true,fb:"Article 2 says either trustee may act alone. Getting this wrong would block Daniel or Leilani from using the account alone."},
+  {l:"Who can revoke the trust",v:"Daniel K. Akana and Leilani M. Akana (Settlors)",err:false,fb:"Article 5 reserves that power to the settlors."},
+  {l:"Additional authorized signer",v:"Makoa Akana (beneficiary)",err:true,fb:"Makoa is a beneficiary. Being a beneficiary never makes someone a signer."}
+];
+function spot(){
+  return `<div class="cot" role="group" aria-labelledby="cot-head"><div class="cot-head" id="cot-head">CoT key facts — Akana Family Trust (draft by a coworker)</div>
+  ${SPOT.map((r,i)=>`<div class="cot-row"><input type="checkbox" id="sp-${i}" data-spot="${i}"><label for="sp-${i}"><span class="lbl">${r.l}</span><span class="val">${r.v}</span></label><div class="row-fb" id="spfb-${i}"></div></div>`).join("")}
+  </div><div class="btn-row"><button type="button" class="btn" id="spot-check">Check my review</button></div>
+  <div class="fb" id="spot-fb" role="status" aria-live="polite" tabindex="-1"></div>`;
+}
+
+/* ---------------- Confidence ---------------- */
+const TOPICS = [
+  ["types","Telling revocable from irrevocable trusts"],
+  ["roles","Identifying the settlor, trustee, successor trustee, and beneficiary"],
+  ["changes","Knowing who can make changes, including amendments and restatements"],
+  ["signers","Knowing who's authorized to sign for a trust"],
+  ["cot","Explaining what a Certification of Trust is and what it contains"]
+];
+const LEVELS = ["Not yet","A little","Mostly","Could teach it"];
+function confidence(set, compare){
+  const head = `<thead><tr><th scope="col">Topic</th>${LEVELS.map(l=>`<th scope="col">${l}</th>`).join("")}${compare?'<th scope="col">At the start</th>':""}</tr></thead>`;
+  const rows = TOPICS.map(([k,label])=>{
+    const cur = (store[set]||{})[k];
+    const cells = LEVELS.map((l,i)=>`<td><label><input type="radio" name="${set}-${k}" value="${i}" data-conf="${set}" data-topic="${k}" ${cur===i?"checked":""}><span class="sr-only" style="position:absolute;left:-9999px">${l}</span></label></td>`).join("");
+    const start = compare ? `<td class="compare">${store.conf[k]!=null?LEVELS[store.conf[k]]:"—"}</td>` : "";
+    return `<tr><th scope="row">${label}</th>${cells}${start}</tr>`;
+  }).join("");
+  return `<div class="table-scroll"><table class="conf"><caption class="small muted">Choose one rating per row.</caption>${head}<tbody>${rows}</tbody></table></div>`;
+}
+
+/* ---------------- Reflection ---------------- */
+function reflect(id, label, model){
+  const v = (store.refl[id]||"").replace(/</g,"&lt;");
+  return `<label for="r-${id}" style="font-weight:700;display:block;margin-bottom:.5rem">${label}</label>
+  <textarea id="r-${id}" data-refl="${id}">${v}</textarea>
+  ${model?`<div class="btn-row"><button type="button" class="btn secondary" data-model="${id}" aria-expanded="false" aria-controls="m-${id}">Compare with a sample answer</button></div>
+  <div class="model callout sage" id="m-${id}"><strong>Sample answer</strong>${model}<p class="small muted" style="margin-top:.75rem">Check yourself: Did you separate who <em>manages and signs</em> from who <em>benefits</em>? Did you mention that the trust document decides how co-trustees sign?</p></div>`:""}`;
+}
+
+/* ---------------- Steps (worked example) ---------------- */
+const STEPS = [
+  {h:"Step 1: Get the trust's name and date",b:"Kainoa writes the trust's name and date exactly as the title page shows them: <b>The Akana Family Trust, dated March 3, 2018.</b>",th:"That's how the trust identifies itself, so I copy it word for word."},
+  {h:"Step 2: Is it revocable or irrevocable?",b:"Kainoa skips the cover page and goes straight to the clause about changes. Article 5 says the settlors \"reserve the right to amend, restate, or revoke.\" <b>Revocable.</b> And the people who can revoke it are the settlors, Daniel and Leilani.",th:"I don't go by the title or what the member tells me. I look for the clause."},
+  {h:"Step 3: Map each person to a role",b:`<ul><li><b>Daniel and Leilani</b> are the settlors, the trustees, <em>and</em> the beneficiaries for now. That's three hats on the same two people, which is common in living trusts.</li><li><b>Noelani</b> is the successor trustee. She's waiting in the wings, and she's also a future beneficiary.</li><li><b>Makoa</b> is a future beneficiary only.</li></ul>`,th:"One person can hold more than one role. I sort by role, not by person."},
+  {h:"Step 4: Who can sign today?",b:"Only the <b>currently acting trustees</b> sign: Daniel and Leilani. Article 2 says <b>either may act alone</b>, so either one can sign. Noelani doesn't sign today, and Makoa never signs as a beneficiary.",th:"Who's acting <em>now</em>? And do co-trustees sign alone or together? I check both."},
+  {h:"Step 5: Check for changes",b:"Kainoa asks, <span class=\"quote\">\"Have you signed any amendments or restatements since 2018?\"</span> Leilani says no.",th:"If they had, I'd need the most recent restatement plus every amendment after it. I always ask, because members don't always think to mention them."},
+  {h:"Step 6: Explain the CoT in plain words",b:`Kainoa says: <span class="quote">"This certification is a short summary of your trust. It confirms the trust exists, who the trustees are, and what you're allowed to do, so you don't have to share your whole trust with us."</span><br><br>Leilani asks, <span class="quote">"Should we add Noelani now, just in case?"</span> Kainoa answers: <span class="quote">"That's a good question for your attorney, since it's about how your trust is set up. Today, the form follows what your trust already says."</span>`,th:"I can explain the form all day. How they should set up their trust is legal advice, so I don't go there."}
+];
+function steps(){
+  const n = store.steps||1;
+  return `<ol class="steps" id="steps">${STEPS.map((s,i)=>`<li class="step" id="step-${i}" ${i>=n?"hidden":""} tabindex="-1"><h3>${s.h}</h3><div>${s.b}</div><div class="think">${s.th}</div></li>`).join("")}</ol>
+  <div class="btn-row no-print"><button type="button" class="btn" id="step-next" ${n>=STEPS.length?"hidden":""}>Show Kainoa's next step</button><button type="button" class="btn ghost" id="step-all" ${n>=STEPS.length?"hidden":""}>Show all steps</button></div>`;
+}
+
+/* ---------------- Results ---------------- */
+function results(){
+  const done = APPLY_Q.filter(id=>store.q[id]&&store.q[id].solved);
+  const first = APPLY_Q.filter(id=>store.q[id]&&store.q[id].first===true);
+  return `<div class="score"><div class="stat"><span class="num">${first.length}/${APPLY_Q.length}</span>right on the first try</div><div class="stat"><span class="num">${done.length}/${APPLY_Q.length}</span>practice decisions completed</div></div>`;
+}
+
+/* ---------------- Screens ---------------- */
+const SECTIONS = {
+  start:"Start here",
+  activate:"What you already know",
+  show:"See how it works",
+  apply:"Your turn",
+  integrate:"Make it yours"
+};
+const S = [
+/* ---------- START ---------- */
+{sec:"start",title:"Welcome",html:()=>`
+<div class="hero"><span class="eyebrow" style="background:rgba(255,255,255,.2);color:#fff">Frontline · Trust account opening</span>
+<h2 tabindex="-1">Opening Trust Accounts with a Certification of Trust</h2>
+<p>Today, a member who wants a trust account waits 2–5 business days while their trust gets reviewed. With the Certification of Trust (CoT), you open that account the same day, right at your desk.</p>
+<div class="meta"><span class="chip">About 30 minutes</span><span class="chip">5 short sections</span><span class="chip">Progress saves automatically</span></div></div>
+<p class="lead">This course gets you ready to read a member's trust, figure out who's who, and know who can sign, so the CoT you complete is right the first time.</p>
+<h3>How this course works</h3>
+<ul>
+<li><b>It follows real members.</b> You watch a coworker handle a trust opening, then you handle two of your own.</li>
+<li><b>Mistakes are part of practice.</b> Every answer gets feedback that explains <em>why</em>, and you can try again.</li>
+<li><b>You set the pace.</b> Use <b>Menu</b> to jump around, change text size, or add spacing. Use <b>Glossary</b> (or any underlined term like ${t("settlor","settlor")}) for a quick definition.</li>
+</ul>
+<div class="callout red"><strong>We don't give legal advice.</strong>You don't need to be a trust expert. You need to read the member's trust, translate what it says onto HawaiiUSA's CoT, and know when to refer a question elsewhere.</div>`},
+
+{sec:"start",title:"Your goal for this course",html:()=>`
+<span class="eyebrow">Start here</span><h2 tabindex="-1">Here's the job you're preparing for</h2>
+<div class="scene"><p>It's 10:15 a.m. at Main. A member sets a thick binder on your desk. <span class="quote">"My husband and I have a living trust. We'd like to open a savings account for it today."</span></p><p>You flip through 30 pages of legal language. Who are the trustees? Can either of them sign? Has anything changed since they signed it? And how do you explain the CoT in a way that makes sense?</p></div>
+<p>By the end of this course, you can:</p>
+<ol class="objectives">
+<li><b>Classify</b> a trust as revocable or irrevocable, and explain what that means for changes.</li>
+<li><b>Identify</b> the settlor (trustor), trustee, successor trustee, and beneficiaries in a member's trust.</li>
+<li><b>Determine</b> who can change a trust, and how amendments and restatements affect its current terms.</li>
+<li><b>Determine</b> who is authorized to sign and act for the trust.</li>
+<li><b>Describe</b> what a Certification of Trust is, what it contains, and how to explain it to a member without giving legal advice.</li>
+</ol>
+<h3>Where you fit in the new process</h3>
+<ol class="flow">
+<li>A member asks to open a trust account.</li>
+<li class="you">You complete HawaiiUSA's Certification of Trust with the member. <span class="tag">You</span></li>
+<li>The trust account opens the same day.</li>
+<li>Deposit Servicing images and keeps all the trust documents.</li>
+<li>New Share Audit reviews the opening the next day as a quality check.</li>
+</ol>
+<p class="small muted">You'll practice the actual member conversation and walk through HawaiiUSA's CoT form in a live session after this course.</p>`},
+
+{sec:"start",title:"Check your starting point",html:()=>`
+<span class="eyebrow">Start here</span><h2 tabindex="-1">Where are you starting from?</h2>
+<p>Take 30 seconds to rate how ready you feel on each topic. There's no score, and no one sees this but you. At the end, you'll rate yourself again and see what changed.</p>
+${confidence("conf",false)}
+<div class="callout sage" id="conf-tip"><strong>Tip</strong>If you choose "Not yet" for a topic, slow down on that part, and keep the <b>Glossary</b> open in a second window if that helps. If you choose "Could teach it," try answering each practice question before you open any hints.</div>`},
+
+/* ---------- ACTIVATE ---------- */
+{sec:"activate",title:"You already know more than you think",html:()=>`
+<span class="eyebrow">What you already know</span><h2 tabindex="-1">You already know more than you think</h2>
+<p>You open accounts with beneficiaries all the time. That experience is your head start on trusts. Try this quick one.</p>
+${mcq("pod")}`},
+
+{sec:"activate",title:"The four roles in a trust",html:()=>`
+<span class="eyebrow">What you already know</span><h2 tabindex="-1">Four roles, one picture</h2>
+<p>A ${t("trust","trust")} is like a car: someone buys it, someone drives it, someone is next in line to drive, and someone rides along. Choose each role to see what it means at your desk.</p>
+<div class="roles" role="group" aria-label="Trust roles">
+${[
+ ["settlor","Settlor","Buys the car: creates the trust and puts assets in"],
+ ["trustee","Trustee","Drives the car: manages the trust and signs"],
+ ["successor","Successor trustee","Next driver: takes over if the trustee can't serve"],
+ ["beneficiary","Beneficiary","Rides along: benefits, but doesn't drive"]
+].map(([k,n,s])=>`<button type="button" class="role-btn" data-role="${k}" aria-expanded="false" aria-controls="role-detail"><span class="rname">${n}</span><span class="rshort">${s}</span></button>`).join("")}
+</div>
+<div id="role-detail" class="role-detail" hidden tabindex="-1"></div>
+<div class="callout"><strong>One person, many hats</strong>In a living trust, the same person is often the settlor, the trustee, <em>and</em> the beneficiary. So always ask, "What role is this person playing right now?"</div>`,
+init(el){
+  const R = {
+    settlor:{h:"Settlor",aka:"Also called the trustor or grantor. Same role, three names.",d:"Creates the trust and puts assets into it. In a revocable trust, the settlor can change or cancel it.",y:"Hiroshi creates a trust and moves his savings into it.",n:"Hiroshi's daughter, who is named to inherit, isn't a settlor just because she's in the document."},
+    trustee:{h:"Trustee",d:"Manages the trust's assets by its rules and acts for the trust. <b>The currently acting trustee signs on the account.</b> If there are co-trustees, the trust says whether one can act alone or all must act together.",y:"Daniel and Leilani are co-trustees, and either may act alone. Either one can sign.",n:"A person named as \"successor trustee\" isn't a trustee yet."},
+    successor:{h:"Successor trustee",d:"Named to take over if the trustee dies, resigns, or can no longer serve. <b>Until then, no authority.</b>",y:"Hiroshi passed away, so Grace, the named successor, is now the trustee and signs.",n:"Hiroshi is alive and serving, so Grace can't sign yet, even though she's named."},
+    beneficiary:{h:"Beneficiary",d:"Who the trust is for. <b>Being a beneficiary doesn't make someone a signer</b>, just like a POD beneficiary.",y:"Makoa will receive half the trust assets someday.",n:"Makoa asks to be added as a signer because he's a beneficiary. That's not how it works."}
+  };
+  el.querySelectorAll("[data-role]").forEach(b=>b.addEventListener("click",()=>{
+    const k=b.dataset.role, r=R[k], box=el.querySelector("#role-detail");
+    el.querySelectorAll("[data-role]").forEach(x=>x.setAttribute("aria-expanded","false"));
+    b.setAttribute("aria-expanded","true");
+    box.innerHTML=`<h3>${r.h}</h3>${r.aka?`<p class="muted small">${r.aka}</p>`:""}<p>${r.d}</p><div class="ex"><div class="yes"><b>Example</b>${r.y}</div><div class="no"><b>Non-example</b>${r.n}</div></div>`;
+    box.hidden=false; box.focus();
+  }));
+}},
+
+/* ---------- SHOW ---------- */
+{sec:"show",title:"Revocable vs. irrevocable",html:()=>`
+<span class="eyebrow">See how it works</span><h2 tabindex="-1">Revocable or irrevocable?</h2>
+<p>Every trust you see is one or the other, and the answer changes who can make changes. You find it in the trust's clause about amending or revoking, not in the title.</p>
+<div class="table-scroll"><table><caption>Side by side</caption>
+<thead><tr><th scope="col"></th><th scope="col">${"Revocable"} <span style="font-weight:400">(often a "living trust")</span></th><th scope="col">Irrevocable</th></tr></thead>
+<tbody>
+<tr><th scope="row">Can the settlor change or cancel it?</th><td>Yes, during their lifetime, as the trust allows</td><td>Generally no, not on their own</td></tr>
+<tr><th scope="row">Who's usually the trustee?</th><td>Often the settlor</td><td>Usually someone other than the settlor</td></tr>
+<tr><th scope="row">Tax ID</th><td>Often the settlor's SSN while they're alive</td><td>Its own ${t("ein","EIN")}</td></tr>
+<tr><th scope="row">When the settlor dies…</th><td><b>It becomes irrevocable</b>, and the successor trustee takes over</td><td>Stays irrevocable</td></tr>
+</tbody></table></div>
+<h3>Quick sort</h3>
+<p>Classify each one. You'll get feedback right away.</p>
+${classify("ri")}`},
+
+{sec:"show",title:"Amendments and restatements",html:()=>`
+<span class="eyebrow">See how it works</span><h2 tabindex="-1">Who can change a trust, and how?</h2>
+<p>Trusts change over time. People marry, kids grow up, and a trustee moves away. When a member brings you more than one document, you need to know which one rules.</p>
+<div class="grid two">
+<div class="card"><h3>${t("amendment","Amendment")}</h3><p>Changes <b>specific parts</b>. Everything it doesn't mention stays the same.</p><p class="small"><b>How to read it:</b> read it <em>together with</em> the trust, or with the latest restatement.</p></div>
+<div class="card"><h3>${t("restatement","Restatement")}</h3><p>Rewrites the <b>whole trust</b> and replaces all earlier terms. It usually keeps the original name and date.</p><p class="small"><b>How to read it:</b> start from the restatement, then apply any amendments made after it.</p></div>
+</div>
+<h3>What it looks like in real life</h3>
+<ol class="timeline">
+<li><span class="date">2012 · Original trust</span><br>Malia is the only trustee. <span class="muted">(Replaced by the restatement.)</span></li>
+<li class="current"><span class="date">2021 · Restatement</span><br>The whole trust is rewritten: Malia and Sam become co-trustees.</li>
+<li class="current"><span class="date">2024 · Amendment</span><br>Changes only the successor trustee.</li>
+</ol>
+<p>The current terms are the <b>2021 restatement + the 2024 amendment</b>. The trust still goes by its 2012 name and date.</p>
+<h3>So who can make changes?</h3>
+<ul>
+<li><b>Revocable trust:</b> the <b>settlor</b>, as the trust allows.</li>
+<li><b>Irrevocable trust:</b> generally <b>not the settlor alone</b>. Changes involve legal steps outside the branch.</li>
+<li><b>Trustees, successor trustees, and beneficiaries</b> can't rewrite the trust just because of their role.</li>
+</ul>
+<div class="callout"><strong>Make it a habit</strong>With every trust, ask: <span class="quote">"Have you signed any amendments or restatements since this was created?"</span> Members often don't think to mention them.</div>`},
+
+{sec:"show",title:"What a CoT is and what it contains",html:()=>`
+<span class="eyebrow">See how it works</span><h2 tabindex="-1">What's a Certification of Trust?</h2>
+<p>A ${t("cot","Certification of Trust")} is a short document the trustee signs. It confirms the key facts about the trust, so HawaiiUSA can rely on them <b>without</b> reviewing the whole trust document. That's how you open the account the same day.</p>
+<div class="grid two">
+<div class="card"><h3>What it confirms</h3><ul class="small">
+<li>The trust exists, plus its name and date</li>
+<li>Who the settlor(s) are</li>
+<li>Who the currently acting trustee(s) are</li>
+<li>The trustees' powers, such as opening and managing accounts</li>
+<li>Whether it's revocable or irrevocable, and who can revoke it</li>
+<li>For co-trustees: whether one can sign alone or all must sign together</li>
+<li>The trust's tax ID number</li>
+<li>That the trust hasn't been revoked or changed in a way that makes the certification wrong</li>
+</ul></div>
+<div class="card"><h3>What it doesn't need</h3><ul class="small">
+<li>The entire trust document</li>
+<li>Who gets what, and when. That's private, and it's not needed to open the account.</li>
+<li>Your opinion on whether the trust is set up well</li>
+</ul>
+<h3>Who to go to</h3><ul class="small"><li><b>New Accounts questions:</b> RSS</li><li><b>CoT questions:</b> Deposit Servicing</li></ul></div>
+</div>
+<div class="callout red"><strong>Explain the form, but don't advise on the trust</strong>You can explain what each part of the CoT asks for and translate the roles in the member's trust onto HawaiiUSA's CoT. If a member asks how they <em>should</em> set up or change their trust, refer them to their attorney.</div>
+${mcq("scope")}`},
+
+{sec:"show",title:"Watch Kainoa: meet the Akanas",html:()=>`
+<span class="eyebrow">See how it works · Worked example</span><h2 tabindex="-1">Watch Kainoa handle a trust opening</h2>
+<div class="scene"><p>Kainoa has been an MSR at Main for three years. Daniel and Leilani Akana sit down at his desk with their trust. <span class="quote">"We set this up a few years ago. Can we open a savings account for it?"</span></p><p>Kainoa asks to see the trust and turns to the key articles. Read the excerpt yourself first. What do you notice?</p></div>
+${DOCS.akana}
+<p class="muted small">Next, you'll follow Kainoa's thinking one step at a time.</p>`},
+
+{sec:"show",title:"Kainoa's thinking, step by step",html:()=>`
+<span class="eyebrow">See how it works · Worked example</span><h2 tabindex="-1">Kainoa's thinking, step by step</h2>
+<p>Reveal one step at a time. Before each reveal, guess what Kainoa will do.</p>
+${docsPanel(["akana"],"View the Akana trust excerpt")}
+${steps()}`,
+init(el){
+  const next=el.querySelector("#step-next"), all=el.querySelector("#step-all");
+  function show(n){ store.steps=n; save();
+    STEPS.forEach((_,i)=>{ el.querySelector("#step-"+i).hidden = i>=n; });
+    if(n>=STEPS.length){ next.hidden=true; all.hidden=true; }
+  }
+  next&&next.addEventListener("click",()=>{ const n=Math.min((store.steps||1)+1,STEPS.length); show(n); el.querySelector("#step-"+(n-1)).focus(); });
+  all&&all.addEventListener("click",()=>{ show(STEPS.length); el.querySelector("#step-1").focus(); });
+}},
+
+{sec:"show",title:"Spot the errors",html:()=>`
+<span class="eyebrow">See how it works · Compare</span><h2 tabindex="-1">Good vs. bad: spot the errors</h2>
+<p>A newer coworker drafted the key facts for the Akana trust before Kainoa reviewed them. Compare the draft with the trust document and <b>check every line that's wrong</b>.</p>
+${docsPanel(["akana"],"View the Akana trust excerpt",true)}
+${spot()}`},
+
+/* ---------- APPLY ---------- */
+{sec:"apply",title:"Case 1: Meet Grace",html:()=>`
+<span class="eyebrow">Your turn · Case 1 of 2</span><h2 tabindex="-1">Now it's your turn: Grace Nakamura</h2>
+<p>From here on, <b>you're the MSR</b>. This case includes thinking prompts to guide you. The next one won't.</p>
+<div class="scene"><p>Grace Nakamura sits down across from you. <span class="quote">"My dad passed away in October. He had a trust, and I'm supposed to handle it. I need a savings account for the trust so I can deposit the money from selling his car."</span></p><p>She hands you the trust.</p></div>
+${DOCS.nakamura}
+<p class="small muted">Take a moment to map the roles yourself before you move on: who's the settlor, the trustee, the successor trustee, and the beneficiaries?</p>`},
+{sec:"apply",title:"Grace: who signs?",html:()=>`<span class="eyebrow">Your turn · Case 1 · Decision 1 of 4</span><h2 tabindex="-1">Who can sign?</h2>${docsPanel(["nakamura"],"View the Nakamura trust",true)}${mcq("n1")}`},
+{sec:"apply",title:"Grace: revocable?",html:()=>`<span class="eyebrow">Your turn · Case 1 · Decision 2 of 4</span><h2 tabindex="-1">Revocable or irrevocable?</h2>${docsPanel(["nakamura"],"View the Nakamura trust")}${mcq("n2")}`},
+{sec:"apply",title:"Grace: Alan calls",html:()=>`<span class="eyebrow">Your turn · Case 1 · Decision 3 of 4</span><h2 tabindex="-1">Alan calls the branch</h2>${docsPanel(["nakamura"],"View the Nakamura trust")}${mcq("n3")}`},
+{sec:"apply",title:"Grace: explain the CoT",html:()=>`<span class="eyebrow">Your turn · Case 1 · Decision 4 of 4</span><h2 tabindex="-1">Explain the CoT</h2>${mcq("n4")}`},
+{sec:"apply",title:"Pause and check",html:()=>{
+  const ids=["n1","n2","n3","n4"], labels={n1:"Who signs",n2:"Revocable vs. irrevocable",n3:"Beneficiary vs. trustee",n4:"Explaining the CoT"};
+  return `<span class="eyebrow">Your turn · Check-in</span><h2 tabindex="-1">Pause and check in</h2>
+<p>Here's how Case 1 went on your first try:</p>
+<ul>${ids.map(id=>{const s=store.q[id]; const r=!s?"Not answered yet":s.first?"✓ Right the first time":"↻ Took another try"; return `<li><b>${labels[id]}:</b> ${r}</li>`;}).join("")}</ul>
+<div class="callout sage"><strong>Before Case 2</strong>Where did you hesitate? Case 2 is harder: three documents and no thinking prompts. A hint is still there if you need it. Try reasoning it out first, and use the hint only if you get stuck.</div>
+${reflect("pause","Optional: In a sentence, what will you watch for in the next case?","")}`}},
+
+{sec:"apply",title:"Case 2: Meet Malia",html:()=>`
+<span class="eyebrow">Your turn · Case 2 of 2</span><h2 tabindex="-1">Malia Kahale brings three documents</h2>
+<div class="scene"><p>Late afternoon. Malia Kahale hands you a folder. <span class="quote">"Here's our family trust. There's the original, plus some updates our attorney did. I'd like to open a savings account for it today."</span></p></div>
+<p>Read all three documents. The highlights are yours to notice.</p>
+${DOCS.kahale1}${DOCS.kahale2}${DOCS.kahale3}`},
+{sec:"apply",title:"Malia: which documents?",html:()=>`<span class="eyebrow">Your turn · Case 2 · Decision 1 of 4</span><h2 tabindex="-1">Which documents rule?</h2>${docsPanel(["kahale1","kahale2","kahale3"],"View all three Kahale documents")}${mcq("k1")}`},
+{sec:"apply",title:"Malia: acting trustees",html:()=>`<span class="eyebrow">Your turn · Case 2 · Decision 2 of 4</span><h2 tabindex="-1">Who are the trustees now?</h2>${docsPanel(["kahale2","kahale3"],"View the restatement and amendment")}${mcq("k2")}`},
+{sec:"apply",title:"Malia: signing alone?",html:()=>`<span class="eyebrow">Your turn · Case 2 · Decision 3 of 4</span><h2 tabindex="-1">Can Malia sign alone?</h2>${docsPanel(["kahale2","kahale3"],"View the restatement and amendment")}${mcq("k3")}`},
+{sec:"apply",title:"Malia: who can change it?",html:()=>`<span class="eyebrow">Your turn · Case 2 · Decision 4 of 4</span><h2 tabindex="-1">Who can change the trust?</h2>${docsPanel(["kahale2","kahale3"],"View the restatement and amendment")}${mcq("k4")}`},
+{sec:"apply",title:"Quick case: an irrevocable trust",html:()=>`<span class="eyebrow">Your turn · Quick case</span><h2 tabindex="-1">One more: an irrevocable trust</h2>
+<div class="scene"><p>Later that week, Robert Kealoha walks in looking frustrated.</p></div>${mcq("irr")}`},
+
+/* ---------- INTEGRATE ---------- */
+{sec:"integrate",title:"Teach it back",html:()=>`
+<span class="eyebrow">Make it yours</span><h2 tabindex="-1">Teach it back</h2>
+<p>Explaining something in your own words is one of the best ways to find out what you really understand.</p>
+<div class="scene"><p>A new MSR at your branch asks: <span class="quote">"What's the difference between a trustee and a beneficiary? And who actually signs?"</span></p></div>
+${reflect("teach","Write your answer in two or three sentences, as if you're talking to them.","<p>\"The trustee runs the trust. Think of them as the driver, and they're the one who signs. The beneficiary is who the trust is for. They benefit, but being a beneficiary doesn't let them sign. We only list the trustees who are acting right now, and the trust tells us whether co-trustees can sign alone or have to sign together.\"</p>")}`},
+
+{sec:"integrate",title:"How far you've come",html:()=>`
+<span class="eyebrow">Make it yours</span><h2 tabindex="-1">How far have you come?</h2>
+<p>Rate yourself again. The last column shows your rating from the start.</p>
+${confidence("conf2",true)}
+${results()}
+<div class="callout sage"><strong>Check your calibration</strong>Compare your confidence with your first-try results. If you felt sure about a topic but needed a second try, go back to it, or bring it up at the live session.</div>
+${reflect("plan","At your next trust opening, what's one thing you'll double-check?","")}
+${reflect("ask","What question do you want to bring to the live session?","")}`},
+
+{sec:"integrate",title:"Your trust opening checklist",html:()=>`
+<span class="eyebrow">Make it yours</span><h2 tabindex="-1">You're ready for the live session</h2>
+<p>Here's everything you practiced, on one page. Print it or save it as a PDF for your desk.</p>
+<div class="jobaid"><h3>Trust opening checklist</h3>
+<ol>
+<li><b>Name and date.</b> Copy them exactly from the title page. For a restated trust, keep the original date.</li>
+<li><b>Revocable or irrevocable?</b> Read the clause about changes. Is the settlor still alive? If not, the trust is now irrevocable.</li>
+<li><b>Map the roles.</b> Identify the settlor, the trustee(s), the successor trustee, and the beneficiaries. One person can hold several roles.</li>
+<li><b>Who signs?</b> Only the <em>currently acting</em> trustee(s). Check whether co-trustees may act alone or must act jointly.</li>
+<li><b>Any changes?</b> Ask about amendments and restatements. The current terms are the latest restatement plus any later amendments.</li>
+<li><b>Explain the CoT plainly.</b> It's a short summary that confirms who can act, so the member keeps the rest private.</li>
+<li><b>Stay in your lane.</b> Explain the form, but don't advise on the trust. For trust setup questions, refer the member to their attorney.</li>
+</ol>
+<p class="small"><b>Who to go to:</b> RSS for New Accounts questions · Deposit Servicing for CoT questions · HawaiiUSA's CoT covers deposit accounts only, not loans secured by real property.</p></div>
+<div class="btn-row no-print"><button type="button" class="btn" id="print">Print or save the checklist</button></div>
+<h3>What's next</h3>
+<p>In the live session, you'll walk through HawaiiUSA's CoT form and practice the member conversation out loud. Bring the question you wrote down.</p>
+<p class="lead"><b>Mahalo for completing the course!</b></p>`,
+init(el){ el.querySelector("#print").addEventListener("click",()=>window.print()); }}
+];
+
+/* ---------------- State ---------------- */
+const KEY="hiusa-cot-course-v1";
+let store;
+function fresh(){ return {i:0,visited:{},q:{},conf:{},conf2:{},refl:{},cls:{},spot:null,steps:1,settings:{fs:"100",spacing:false,motion:false}}; }
+try{ store = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY)||"{}")); }catch(e){ store=fresh(); }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(store)); }catch(e){} }
+
+/* ---------------- Rendering ---------------- */
+const $screen=document.getElementById("screen");
+const $count=document.getElementById("count");
+const $back=document.getElementById("btn-back"), $next=document.getElementById("btn-next");
+
+function go(i, focus){
+  i=Math.max(0,Math.min(S.length-1,i)); store.i=i; store.visited[i]=true; save();
+  const s=S[i];
+  $screen.innerHTML=s.html();
+  bind($screen); if(s.init) s.init($screen);
+  const pct=Math.round(((i+1)/S.length)*100);
+  document.getElementById("progress-bar").style.width=pct+"%";
+  const pb=document.getElementById("progress"); pb.setAttribute("aria-valuenow",pct); pb.setAttribute("aria-valuetext",`Screen ${i+1} of ${S.length}, ${SECTIONS[s.sec]}`);
+  $count.innerHTML=`<span class="sec-name">${SECTIONS[s.sec]} · </span>${i+1} of ${S.length}`;
+  $back.disabled = i===0;
+  $next.textContent = i===S.length-1 ? "Finish ✓" : "Next →";
+  document.title = `${s.title} | Certification of Trust | HawaiiUSA FCU`;
+  window.scrollTo(0,0);
+  if(focus!==false){ const h=$screen.querySelector("h2"); if(h){ h.setAttribute("tabindex","-1"); h.focus(); } }
+}
+$back.addEventListener("click",()=>go(store.i-1));
+$next.addEventListener("click",()=>{ if(store.i<S.length-1) go(store.i+1); else { store.done=true; save(); $count.textContent="Course complete. Nice work!"; } });
+
+/* ---------------- Bindings ---------------- */
+function bind(el){
+  // glossary terms
+  el.querySelectorAll("[data-term]").forEach(b=>b.addEventListener("click",()=>openGloss(b.dataset.term,b)));
+
+  // MCQs
+  el.querySelectorAll("[data-mcq]").forEach(box=>{
+    const id=box.dataset.mcq, q=Q[id], fb=box.querySelector("#fb-"+id);
+    const labels=[...box.querySelectorAll(".opt")];
+    labels.forEach(l=>l.querySelector("input").addEventListener("change",()=>{ labels.forEach(x=>x.classList.remove("sel","is-right","is-wrong")); l.classList.add("sel"); }));
+    const hb=box.querySelector("[data-hint]");
+    if(hb) hb.addEventListener("click",()=>{ const h=box.querySelector("#hint-"+id); const open=h.hidden; h.hidden=!open; hb.setAttribute("aria-expanded",String(open)); hb.textContent=open?"Hide hint":"Need a hint?"; });
+    function show(i, announce){
+      const o=q.options[i], st=store.q[id];
+      labels.forEach(x=>x.classList.remove("sel","is-right","is-wrong"));
+      labels[i].classList.add(o.c?"is-right":"is-wrong");
+      labels[i].querySelector("input").checked=true;
+      if(o.c){
+        const others=q.options.map((x,j)=>j===i?"":`<li><b>${"ABCD"[j]}.</b> ${x.fb}</li>`).join("");
+        fb.className="fb show right";
+        fb.innerHTML=`<div class="fb-title"><span aria-hidden="true">✓</span> ${st.first?"Nice. That's right.":"That's it. You got there."}</div><p>${o.fb}</p><details><summary>Why the other choices don't work</summary><ul>${others}</ul></details>`;
+      } else {
+        fb.className="fb show wrong";
+        fb.innerHTML=`<div class="fb-title"><span aria-hidden="true">↻</span> Try again.</div><p>${o.fb}</p>`;
+      }
+      if(announce) fb.focus();
+    }
+    box.querySelector("[data-check]").addEventListener("click",()=>{
+      const sel=box.querySelector("input:checked");
+      if(!sel){ fb.className="fb show neutral"; fb.innerHTML=`<p>Choose an answer first, then check it.</p>`; fb.focus(); return; }
+      const i=+sel.value, ok=!!q.options[i].c;
+      const st=store.q[id]||(store.q[id]={attempts:0});
+      st.attempts++; if(st.first===undefined) st.first=ok; if(ok) st.solved=true; st.last=i; save();
+      show(i,true);
+    });
+    const st=store.q[id]; if(st&&st.solved&&st.last!=null) show(st.last,false);
+  });
+
+  // Classify
+  el.querySelectorAll("[data-cls]").forEach(row=>{
+    const id=row.dataset.cls, i=+row.dataset.i, it=CLS[id].items[i], mf=row.querySelector(".mini-fb");
+    const btns=[...row.querySelectorAll("[data-pick]")];
+    function show(j){
+      btns.forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.pick===j)));
+      const ok=j===it.a; mf.className="mini-fb show "+(ok?"right":"wrong");
+      mf.innerHTML= ok ? `<b>✓ Right.</b> ${it.fb}` : `<b>↻ Not quite.</b> Look again at what the statement says about who can change or cancel the trust, and whether that person is still able to.`;
+    }
+    btns.forEach(b=>b.addEventListener("click",()=>{ const j=+b.dataset.pick; store.cls[id+i]=j; save(); show(j); }));
+    if(store.cls[id+i]!=null) show(store.cls[id+i]);
+  });
+
+  // Spot the errors
+  const sc=el.querySelector("#spot-check");
+  if(sc){
+    const boxes=[...el.querySelectorAll("[data-spot]")];
+    if(store.spot) boxes.forEach((b,i)=>b.checked=!!store.spot.sel[i]);
+    function grade(announce){
+      let caught=0,missed=0,false_=0;
+      SPOT.forEach((r,i)=>{
+        const c=boxes[i].checked, f=el.querySelector("#spfb-"+i); f.classList.add("show");
+        if(r.err&&c){caught++; f.className="row-fb show right"; f.innerHTML=`<b>✓ Good catch. That's an error.</b> ${r.fb}`;}
+        else if(r.err&&!c){missed++; f.className="row-fb show wrong"; f.innerHTML=`<b>You missed this error.</b> ${r.fb}`;}
+        else if(!r.err&&c){false_++; f.className="row-fb show wrong"; f.innerHTML=`<b>This line is actually fine.</b> ${r.fb}`;}
+        else { f.className="row-fb show right"; f.innerHTML=`<b>✓ Correct as written.</b> ${r.fb}`; }
+      });
+      const total=SPOT.filter(r=>r.err).length, out=el.querySelector("#spot-fb");
+      const perfect=caught===total&&false_===0;
+      out.className="fb show "+(perfect?"right":"wrong");
+      out.innerHTML=`<div class="fb-title">${perfect?"✓ You caught all "+total+" errors.":"You caught "+caught+" of "+total+" errors"+(false_?`, and flagged ${false_} line${false_>1?"s":""} that ${false_>1?"were":"was"} fine`:"")+"."}</div>
+        <p>${perfect?"That's the review New Share Audit would do the next day, and you did it before the account opened.":"Read the notes under each line, then change your checks and try again."} The pattern behind most of these errors: <b>listing people by name instead of by their current role.</b></p>`;
+      if(announce) out.focus();
+    }
+    sc.addEventListener("click",()=>{ store.spot={sel:boxes.map(b=>b.checked)}; save(); grade(true); });
+    if(store.spot&&store.spot.graded!==false&&store.spot.sel) grade(false);
+  }
+
+  // Confidence
+  el.querySelectorAll("[data-conf]").forEach(r=>r.addEventListener("change",()=>{ store[r.dataset.conf][r.dataset.topic]=+r.value; save(); }));
+
+  // Reflection
+  el.querySelectorAll("[data-refl]").forEach(ta=>ta.addEventListener("input",()=>{ store.refl[ta.dataset.refl]=ta.value; save(); }));
+  el.querySelectorAll("[data-model]").forEach(b=>b.addEventListener("click",()=>{
+    const m=el.querySelector("#m-"+b.dataset.model); const open=!m.classList.contains("show");
+    m.classList.toggle("show",open); b.setAttribute("aria-expanded",String(open)); b.textContent=open?"Hide sample answer":"Compare with a sample answer";
+  }));
+}
+
+/* ---------------- Dialogs ---------------- */
+const dMenu=document.getElementById("dlg-menu"), dGloss=document.getElementById("dlg-gloss");
+let returnFocus=null;
+function openDlg(d,from){ returnFocus=from||document.activeElement; d.showModal(); }
+[dMenu,dGloss].forEach(d=>{
+  d.querySelector("[data-close]").addEventListener("click",()=>d.close());
+  d.addEventListener("close",()=>{ if(returnFocus&&document.contains(returnFocus)) returnFocus.focus(); });
+  d.addEventListener("click",e=>{ if(e.target===d) d.close(); });
+});
+document.getElementById("btn-menu").addEventListener("click",e=>{ buildOutline(); openDlg(dMenu,e.currentTarget); });
+document.getElementById("btn-gloss").addEventListener("click",e=>openGloss(null,e.currentTarget));
+
+function buildOutline(){
+  let html="", last=null;
+  S.forEach((s,i)=>{
+    if(s.sec!==last){ html+=`<li class="sec" aria-hidden="true">${SECTIONS[s.sec]}</li>`; last=s.sec; }
+    html+=`<li><button type="button" data-go="${i}" ${i===store.i?'aria-current="step"':""}><span class="dot" aria-hidden="true">${store.visited[i]?"✓":""}</span><span>${s.title}<span class="sr" style="position:absolute;left:-9999px">${store.visited[i]?" (visited)":""}, ${SECTIONS[s.sec]}</span></span></button></li>`;
+  });
+  const ol=document.getElementById("outline"); ol.innerHTML=html;
+  ol.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{ returnFocus=null; dMenu.close(); go(+b.dataset.go); }));
+}
+function openGloss(key,from){
+  const list=document.getElementById("gloss-list");
+  list.innerHTML=Object.entries(GLOSSARY).map(([k,g])=>`<dt id="g-${k}" class="${k===key?"hl":""}" tabindex="-1">${g.term}</dt><dd>${g.aka?`<span class="aka">${g.aka}</span><br>`:""}${g.def}</dd>`).join("");
+  openDlg(dGloss,from);
+  if(key){ const dt=document.getElementById("g-"+key); dt.scrollIntoView({block:"center"}); dt.focus(); }
+}
+
+/* ---------------- Settings ---------------- */
+function applySettings(){
+  const st=store.settings;
+  document.documentElement.style.setProperty("--fs",st.fs+"%");
+  document.body.classList.toggle("spacious",!!st.spacing);
+  document.body.classList.toggle("reduce-motion",!!st.motion);
+  document.querySelectorAll('input[name="fs"]').forEach(r=>r.checked=(r.value===st.fs));
+  document.getElementById("opt-spacing").checked=!!st.spacing;
+  document.getElementById("opt-motion").checked=!!st.motion;
+}
+document.querySelectorAll('input[name="fs"]').forEach(r=>r.addEventListener("change",()=>{ store.settings.fs=r.value; save(); applySettings(); }));
+document.getElementById("opt-spacing").addEventListener("change",e=>{ store.settings.spacing=e.target.checked; save(); applySettings(); });
+document.getElementById("opt-motion").addEventListener("change",e=>{ store.settings.motion=e.target.checked; save(); applySettings(); });
+document.getElementById("btn-reset").addEventListener("click",()=>{
+  if(confirm("Start over? This clears your answers, ratings, and notes saved in this browser.")){ const s=store.settings; store=fresh(); store.settings=s; save(); dMenu.close(); go(0); }
+});
+
+applySettings();
+go(store.i||0,false);
+})();
+</script>
+</body>
+</html>
