@@ -12,6 +12,8 @@ projects/
     courses/
       <course-name>/index.html    one folder per course; single-file HTML eCourses use index.html
     exports/                      downloaded LMS packages (gitignored; rebuild from Parta)
+standards/
+  learning-interactives.md        how to plan, build and score practice activities (with rubric)
 tools/
   scorm-mock-lms/run.js           plays a Parta SCORM export end to end against a mock SCORM 2004 LMS
 ```
@@ -56,11 +58,12 @@ tools/
   - Respect what learners already know (activation, confidence ratings), and prepare them to apply the skill on the job, including obstacles they'll meet.
   - Aim for long-term impact: spaced practice and follow-through after the course. Iterate: test with learners and SMEs, and refine.
 - Follow the UDL guidelines and the Laws of UX. Meet WCAG 2.2 AA: keyboard access, focus management, live-region feedback, and touch targets of at least 48×48px (44px is the floor for pointer-only controls).
-- Build practice as active, inquiry-based learning interactives ([Google Research, learning interactives](https://research.google/blog/the-future-of-practice-enabling-teachers-to-create-learning-interactives-with-generative-ui/)). Learners experiment, test a decision and see what happens, rather than only read and answer. Each interactive has:
-  - **Approved objectives first:** generate precise objectives, get the client's or SME's approval, and build every interactive from them.
-  - **Levels:** a short series of challenges that get progressively harder, each with a clear goal tied to an objective.
-  - **Scaffolding:** a short intro that activates prior knowledge, a toolbox (the key rules, terms or steps learners can open while they work), tiered hints that guide rather than give the answer, feedback on why a specific response works or doesn't, and a worked solution shown only after the learner's own attempt.
-  - **Accuracy and review:** every fact is checked against the source, and the SME vets the interactive before release.
+- Build practice as learning interactives, following [`standards/learning-interactives.md`](standards/learning-interactives.md) (adapted from Google Research). In short:
+  - Get the objectives approved, then write the interactive's concept (challenge, entities, controls, live readouts) before building.
+  - About five levels, each concrete, clear, a step harder than the last, and never a big jump.
+  - Scaffolding: an intro tour, a toolbox of key rules and terms, tiered hints, feedback on correct and incorrect attempts, and a worked solution only after an attempt.
+  - Keep the productive challenge: hints guide, never give the answer. Discourage mindless trial and error.
+  - If the topic is mostly memorization, use scenario decisions, sorting or error-spotting instead of a simulation.
 - Use [Material Design 3](https://m3.material.io/) for interface structure, with the client's brand for color and type:
   - **Color roles:** map brand colors to roles (primary, secondary, surface, error, outline) and always pair each fill with its "on" color for text and icons. Container colors are fills, never text. Check contrast: 4.5:1 for body text, 3:1 for large text, icons and borders.
   - **Breakpoints:** compact under 600px (phone), medium 600–839, expanded 840–1199, large 1200–1599, extra-large 1600+. Go from one pane to two as width grows (the document beside the question from 1200px).
@@ -92,11 +95,13 @@ Reference build: `projects/hawaiiusa-certification-of-trust/courses/cot-ecourse/
 - **Learn more:** end with a resources list (title, source, time estimate) when the client supplies links. External links open in a new tab through `openExternal` (works inside Parta's sandbox), with the address shown as a fallback.
 - **Finish:** the last page has a "One last step" callout telling learners to select **Finish course** to record completion. Finish checks that every gated activity is done (if not, it sends the learner to the first open one), then confirms in the footer status. The LMS calls in `finishCourse()` are harmless outside a SCORM player, so keep them in every build.
 - **Layout:** use a fluid root font size, put the document beside the question at 1200px and wider, and progress is saved in localStorage.
-- **Verify:** script a full playthrough with Playwright (every gated page blocks until its activity is done) and measure the header and footer at all four widths before publishing. Then run three quality checks, and fix and re-check until they pass:
-  - **Pedagogy:** every objective has practice, and the challenges get harder as the course goes on.
-  - **Mechanics:** every control works and every activity can be solved. The playthrough proves this.
-  - **Visuals:** nothing on screen is redundant or distracting, and nothing overlaps at any width. At final production, also run the mock-LMS test on the exported package.
+- **Verify:** never ship the first build. Before publishing:
+  - Script a full playthrough with Playwright: every gated page blocks until its activity is done, and every level can be solved with the intended answer.
+  - Measure the header and footer and check screenshots at all four widths.
+  - Critique four areas, fixing and re-checking all of them until they pass: visual (no overflow, overlap or clutter), solution, readouts and mechanics (every control works, no console errors, no placeholders).
+  - Score the course with the rubric in `standards/learning-interactives.md`: no Fail, and an average of Good (2) or better.
+  - At final production, also run the mock-LMS test on the exported package.
 
 ## Environment
 
-- The "instructional_designer" cloud environment allows `mcp.parta.io`, `app.parta.io`, the Parta S3 host and Google Fonts, so Block Builder preview links can be opened with Playwright. It also allows `elearningmanifesto.org`, `m3.material.io`, `research.google` and `research.google.com` for design reference. The learning interactives library on `research.google.com` needs a Google sign-in, so it can't be read from here. The Material site needs JavaScript, so read it with Playwright rather than curl.
+- The "instructional_designer" cloud environment allows `mcp.parta.io`, `app.parta.io`, the Parta S3 host and Google Fonts, so Block Builder preview links can be opened with Playwright. It also allows `elearningmanifesto.org`, `m3.material.io`, `research.google`, `research.google.com` and `arxiv.org` for design reference. The learning interactives library on `research.google.com` needs a Google sign-in, so it can't be read from here. The Material site needs JavaScript, so read it with Playwright rather than curl.
