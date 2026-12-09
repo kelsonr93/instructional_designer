@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Build an eCourse with Claude</title>
-<meta name="claude:search" content="An interactive eCourse for instructional designers on building an eLearning course with Claude in sprints: kickoff, intake, prototype, alpha, beta and gold. Learners follow a designer whose course needed two redos, then read a client's message and their own notes and write a kickoff message to Claude. It is rated on whether Claude could build a quality course from it, then four more studio levels cover intake, prototype review, feedback and shipping. Ends with a fill-in-the-blanks kickoff template to copy. Clean cobalt-and-highlighter studio styling with a route map of the build stages.">
+<meta name="claude:search" content="An interactive eCourse for instructional designers on building an eLearning course with Claude in rounds: kickoff, plan, build rounds and ship. Learners follow a designer whose course needed two redos, then read a client's message and their own notes and write a kickoff message to Claude. It is rated on whether Claude could build a quality course from it, then three more studio levels cover the plan, feedback and shipping. A step-through chat shows one round with Claude and what every extra round costs. Ends with a fill-in-the-blanks kickoff template to copy. Clean cobalt-and-highlighter studio styling with a route map of the build stages.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -335,6 +335,25 @@ textarea#prompt:focus-visible{outline:3px solid var(--primary);outline-offset:1p
 .fbparts{list-style:none;margin:.3rem 0 .6rem;padding:0}
 .fbparts li{display:flex;gap:.6rem;align-items:baseline;margin:.35rem 0}
 .fbparts .tag{flex:0 0 8.5rem;background:var(--container);color:var(--on-container);font-weight:700;font-size:.85rem;border-radius:999px;padding:.05rem .6rem;text-align:center}
+.round{display:grid;gap:1.25rem;margin-top:.4rem}
+@media (min-width:1200px){.round{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}}
+.chatstage{background:var(--surface);border:1px solid var(--outline);border-radius:var(--r16);padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.75rem;min-height:22rem;max-height:34rem;overflow:auto}
+.step{opacity:0;transform:translateY(12px);transition:opacity .3s var(--enter),transform .3s var(--enter)}
+.step.in{opacity:1;transform:none}
+.cm{display:flex;gap:.6rem;align-items:flex-start;max-width:88%}
+.cm.you{margin-left:auto;flex-direction:row-reverse}
+.cm .av{flex:0 0 auto}
+.rules-card{background:var(--accent);color:var(--on-accent);border-radius:var(--r12);padding:.75rem 1rem}
+.rules-card ul{margin:.3rem 0 0;padding-left:1.2rem}
+.linkcard{display:flex;gap:.6rem;align-items:center;background:var(--surface);color:var(--ink);border:1px solid var(--outline);border-radius:var(--r12);padding:.55rem .8rem;margin-top:.3rem}
+.rside{background:var(--surface);border:1px solid var(--outline);border-radius:var(--r16);padding:1rem 1.2rem}
+@media (min-width:1200px){.rside{position:sticky;top:1rem}}
+.rcap{font-size:1.08rem;margin:.3rem 0 .9rem;min-height:4.5em}
+.tip{margin-top:1rem;border-top:1px solid var(--outline);padding-top:.8rem}
+.tip ul{margin:.3rem 0 0;padding-left:1.2rem}
+.btn[aria-disabled="true"]{opacity:.38;cursor:not-allowed}
+.sec-h{margin:2rem 0 .3rem;font-size:1.35rem}
+.same{margin:.9rem 0 0;background:var(--container);color:var(--on-container);border-radius:var(--r12);padding:.7rem 1rem}
 .ship{list-style:none;margin:.3rem 0 0;padding:0;display:grid;gap:.5rem}
 .ship li{background:var(--surface-2);border:1px solid var(--outline);border-radius:var(--r12);padding:.6rem .85rem}
 .ship b{display:block}
@@ -419,7 +438,7 @@ body.reduce-motion .loop{stroke-dashoffset:0}
   <div class="dlg-head"><h2 id="tools-title">Toolbox</h2><button class="hbtn" type="button" data-close>Close</button></div>
   <div class="tabs" role="tablist" aria-label="Toolbox sections">
     <button type="button" role="tab" class="tab" id="tab-kickoff" aria-controls="pane-kickoff" aria-selected="true">Kickoff</button>
-    <button type="button" role="tab" class="tab" id="tab-sprints" aria-controls="pane-sprints" aria-selected="false" tabindex="-1">Sprints</button>
+    <button type="button" role="tab" class="tab" id="tab-sprints" aria-controls="pane-sprints" aria-selected="false" tabindex="-1">Builds</button>
     <button type="button" role="tab" class="tab" id="tab-feedback" aria-controls="pane-feedback" aria-selected="false" tabindex="-1">Feedback</button>
     <button type="button" role="tab" class="tab" id="tab-words" aria-controls="pane-words" aria-selected="false" tabindex="-1">Words</button>
   </div>
@@ -437,22 +456,26 @@ body.reduce-motion .loop{stroke-dashoffset:0}
         <li><b>Source material</b>: where the facts come from</li>
       </ul>
       <h3>Already in the workspace</h3>
-      <p>You don't need to ask for these. Every course gets them:</p>
+      <p>The workspace is the project you chat with Claude in. Its house rules, which Claude reads at the start of every chat, already cover these, so you don't need to ask for them:</p>
       <ul>
-        <li>Design principles: Merrill's First Principles, the Serious eLearning Manifesto, scenario practice</li>
-        <li>Accessibility: WCAG 2.2 AA, keyboard access</li>
+        <li>Proven design principles: practice built on real problems and decisions, not fact quizzes (Merrill's First Principles, the Serious eLearning Manifesto)</li>
+        <li>Accessibility: works with a keyboard and screen readers (WCAG 2.2 AA)</li>
         <li>An intake proposal before any design</li>
-        <li>Sprints, with a private test link after each build</li>
+        <li>Building in rounds, with a private test link after each build</li>
         <li>Layout checks at laptop and desktop sizes</li>
       </ul>
       <p class="note">Ask for something different only when this project needs it, and say why. For a worked example, see the "What Claude needs to start" page.</p>
     </div>
     <div role="tabpanel" id="pane-sprints" aria-labelledby="tab-sprints" tabindex="0" hidden>
-      <h3>Prototype</h3><p>The look and feel, the outline, one representative page and the core activity. <b>Judge the direction</b>, not the polish.</p>
-      <h3>Alpha</h3><p>Every page and activity in rough form, with content complete enough to review. <b>Judge the content</b>: is it right, complete and in the right order?</p>
-      <h3>Beta</h3><p>Feedback applied and fully checked, ready to test with learners. <b>Judge it as a learner would.</b></p>
-      <h3>Gold</h3><p>Final polish, plus LMS packaging if it's needed.</p>
-      <p class="note">Speak up at the sprint where a change is cheapest. A direction change costs little at prototype and a lot at beta.</p>
+      <h3>How many builds?</h3><p>As many as the project needs, and no more. A small change can take one build. A new course often takes three: a first look, every page, then a version tried with learners.</p>
+      <h3>What to look at</h3>
+      <ul>
+        <li><b>A first look:</b> is the direction right? Does the main activity practice the real mistake? Skip the polish.</li>
+        <li><b>Every page:</b> is the content right, complete and in order?</li>
+        <li><b>With learners:</b> does it work for the people who'll use it, on the screens they'll use?</li>
+        <li><b>Final:</b> approve it, then share a link or package it for your LMS.</li>
+      </ul>
+      <p class="note">Every round costs time: Claude rebuilds and you check again. Speak up early and specifically, and each round counts.</p>
     </div>
     <div role="tabpanel" id="pane-feedback" aria-labelledby="tab-feedback" tabindex="0" hidden>
       <h3>Useful feedback says</h3>
@@ -466,11 +489,18 @@ body.reduce-motion .loop{stroke-dashoffset:0}
     </div>
     <div role="tabpanel" id="pane-words" aria-labelledby="tab-words" tabindex="0" hidden>
       <dl class="gloss">
-        <dt>Artifact page</dt><dd>A private web page where Claude publishes each build, so you can test it quickly. The same page is updated each sprint.</dd>
+        <dt>Kickoff</dt><dd>Your first message to Claude about a new course: the seven things in the Kickoff tab.</dd>
+        <dt>Workspace</dt><dd>The project you chat with Claude in. Its house rules tell Claude how every course is built, so your messages only need what's different.</dd>
+        <dt>Prototype, alpha, beta, gold</dt><dd>Names you may hear for builds: prototype (a first look), alpha (every page, rough), beta (ready to try with learners) and gold (final). Not every project needs all four.</dd>
+        <dt>Learning objectives</dt><dd>What learners can do by the end, said as actions ("load the sterilizer to the chart"), not "understand."</dd>
+        <dt>HTML eCourse</dt><dd>A course built as a web page. "Single-file" means one file holds everything, so it opens in any browser.</dd>
+        <dt>LMS</dt><dd>Learning management system: where an organization assigns training and records who finished it.</dd>
+        <dt>Activity locks</dt><dd>Next stays locked until a learner finishes the page's activity. They're off while you review earlier builds, so you can move freely, and on for the final review.</dd>
+        <dt>Artifact page</dt><dd>A private web page where Claude publishes each build, so you can test it quickly. The same page is updated each round.</dd>
         <dt>Intake</dt><dd>Claude's proposal of audience, objectives, scope and tone, plus a check that training is the right fix. Nothing is designed until you confirm it.</dd>
-        <dt>Sprint</dt><dd>One round of building, publishing and feedback: prototype, alpha, beta, then gold.</dd>
+        <dt>Round</dt><dd>One build and your reply to it. Also called a sprint.</dd>
         <dt>Job aid</dt><dd>A quick reference people use on the job, such as a checklist or template. Sometimes it fixes the problem better than a course.</dd>
-        <dt>Parta</dt><dd>The authoring platform courses are sent to. During development, it links to the HTML; for final production, it packages the course for the LMS.</dd>
+        <dt>Parta</dt><dd>A course-building platform some teams use. While a course is changing, Parta shows it by link; at the end, it packages the course for the LMS. You only need it if your team uses it.</dd>
         <dt>SCORM</dt><dd>The package format an LMS uses to launch a course and record completion. It's built only when the course is ready for the LMS.</dd>
       </dl>
     </div>
@@ -489,56 +519,56 @@ function planned(items,obj){
 }
 
 const ROUTE_SVG=`<svg viewBox="0 0 1000 235" role="img" aria-labelledby="map-t map-d">
-<title id="map-t">Maya's route from kickoff to beta</title>
-<desc id="map-d">The planned route runs kickoff, intake, prototype, alpha, beta, gold. Maya's route loops back twice: from prototype to intake, and from alpha to prototype.</desc>
+<title id="map-t">Maya's route from kickoff to ship</title>
+<desc id="map-d">The route runs kickoff, plan, build rounds, ship. Maya's route loops back twice: from the build rounds back to the plan, and once more inside the build rounds.</desc>
 <defs><marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B3261E"/></marker></defs>
 <line x1="70" y1="150" x2="920" y2="150" stroke="#2145C9" stroke-width="10" stroke-linecap="round"/>
-<path class="loop" pathLength="1" d="M405 127 C 400 45, 250 45, 245 120" marker-end="url(#arr)"/>
-<path class="loop l2" pathLength="1" d="M575 127 C 570 45, 420 45, 415 120" marker-end="url(#arr)"/>
-<text x="325" y="36" text-anchor="middle" font-size="20" font-weight="700" fill="#B3261E">Redo 1</text>
-<text x="495" y="36" text-anchor="middle" font-size="20" font-weight="700" fill="#B3261E">Redo 2</text>
-${[["Kickoff",70],["Intake",240],["Prototype",410],["Alpha",580],["Beta",750],["Gold",920]].map(([n,x],i)=>`<circle cx="${x}" cy="150" r="${i===5?24:20}" fill="${i===5?"#FFD93D":"#fff"}" stroke="${i===5?"#16181F":"#2145C9"}" stroke-width="6"/><text x="${x}" y="212" text-anchor="middle" font-size="22" font-weight="700" fill="#16181F">${n}</text>`).join("")}
+<path class="loop" pathLength="1" d="M640 127 C 620 30, 380 30, 365 120" marker-end="url(#arr)"/>
+<path class="loop l2" pathLength="1" d="M668 132 C 720 60, 820 70, 810 112 C 800 150, 730 160, 690 152" marker-end="url(#arr)"/>
+<text x="500" y="36" text-anchor="middle" font-size="20" font-weight="700" fill="#B3261E">Redo 1</text>
+<text x="850" y="62" text-anchor="middle" font-size="20" font-weight="700" fill="#B3261E">Redo 2</text>
+${[["Kickoff",70],["Plan",360],["Build rounds",650],["Ship",920]].map(([n,x],i)=>`<circle cx="${x}" cy="150" r="${i===3?24:20}" fill="${i===3?"#FFD93D":"#fff"}" stroke="${i===3?"#16181F":"#2145C9"}" stroke-width="6"/><text x="${x}" y="212" text-anchor="middle" font-size="22" font-weight="700" fill="#16181F">${n}</text>`).join("")}
 </svg>`;
 
 const S=[
  {sec:"start",title:"Maya's course took five builds",html:()=>`
   <h2>Maya's course took five builds</h2>
-  <p class="lead">Maya, an L&amp;D designer at a regional grocer, needed a short course on the new returns policy. With Claude, it should take three builds to reach a reviewed beta: prototype, alpha, beta. Hers took five.</p>
+  <p class="lead">Maya, an L&amp;D designer at a regional grocer, needed a short course on the new returns policy. With Claude, a course is built in rounds: Claude builds a version, you try it and say what to change. Maya's should have taken three rounds to reach a version ready for real learners. It took five.</p>
   <div class="hero">
     <figure class="map" style="margin:0">${ROUTE_SVG}</figure>
     <div class="redos">
-      <div class="redo"><span class="tag">Redo 1</span><p>"Looks good, go ahead," Maya replied to the intake proposal. She hadn't read it closely. The prototype was pitched at store managers. The course was for cashiers.</p></div>
-      <div class="redo"><span class="tag">Redo 2</span><p>"It doesn't pop," Maya wrote about the alpha. Claude changed the colors. A week later: "No, I meant the cases are too easy."</p></div>
+      <div class="redo"><span class="tag">Redo 1</span><p>"Looks good, go ahead," Maya replied to Claude's plan for the course. She hadn't read it closely. The first build was pitched at store managers. The course was for cashiers.</p></div>
+      <div class="redo"><span class="tag">Redo 2</span><p>"It doesn't pop," Maya wrote about the first full draft. Claude changed the colors. A week later: "No, I meant the cases are too easy."</p></div>
     </div>
   </div>
   <div class="callout"><b>Neither redo was a building problem.</b> Both came from calls only Maya could make: what to say, and when to speak up.</div>
   <div class="twocol">
     <section class="panel" aria-labelledby="obj-h">
       <h3 id="obj-h">In this course, you make those calls</h3>
-      <p>You take a client's course from kickoff to a reviewed beta. By the end, you can:</p>
+      <p>You take a client's course from the first message to a version ready for learners. You don't need to have used Claude before. By the end, you can:</p>
       <ol class="obj">
-        <li>Write a kickoff prompt with what's different about the project, and nothing the workspace already handles.</li>
-        <li>Answer an intake proposal well: is training the right fix, and what should people do afterward?</li>
-        <li>Decide what each sprint covers, and what to judge at each one.</li>
+        <li>Write a first message (a kickoff) that gives Claude what it needs to build your course.</li>
+        <li>Answer Claude's plan for the course (the intake proposal): is training the right fix, and what should people do afterward?</li>
+        <li>Know what to look at in each build, and why every extra round costs time.</li>
         <li>Turn a reaction to a build into specific feedback.</li>
-        <li>Know when a course moves to Parta, and when it's worth packaging for the LMS.</li>
+        <li>Know how a finished course reaches learners: a link, or a package for a learning management system (LMS).</li>
       </ol>
     </section>
     <section class="panel" aria-labelledby="how-h">
       <h3 id="how-h">How it works</h3>
       <ul class="how">
         <li><span class="bul"><span class="ico lock" aria-hidden="true"></span></span><span>About 15–20 minutes. <b>Next</b> unlocks when you finish each page's activity.</span></li>
-        <li><span class="bul"><span class="ico check" aria-hidden="true"></span></span><span>The <b>Toolbox</b> at the top holds the rules: what a kickoff needs, what each sprint is for, and how to give feedback.</span></li>
-        <li><span class="bul"><span class="ico" style="--m:var(--i-dot)" aria-hidden="true"></span></span><span>Your progress saves in this browser, so you can stop and come back.</span></li>
+        <li><span class="bul"><span class="ico check" aria-hidden="true"></span></span><span>The <b>Toolbox</b> at the top holds the rules: what a kickoff needs, what to look at in each build, and how to give feedback.</span></li>
+        <li><span class="bul"><span class="ico" style="--m:var(--i-dot)" aria-hidden="true"></span></span><span>New words are in the Toolbox's <b>Words</b> tab. Your progress saves in this browser, so you can stop and come back.</span></li>
       </ul>
     </section>
   </div>`},
  {sec:"know",title:"Which first message?",req:[{t:"dec",id:"first"}],html:()=>firstHtml(),init:el=>bindDecisions(el,{first:FIRST})},
- {sec:"see",title:"Who does what",html:()=>whoHtml(),init:el=>initWho(el)},
+ {sec:"see",title:"Working with Claude",html:()=>roundHtml()+whoHtml(),init:el=>{ initRound(el); initWho(el); }},
  {sec:"see",title:"What Claude needs to start",html:()=>kickoffDemo()},
  {sec:"see",title:"Dev's intake",html:()=>devIntakeHtml()},
- {sec:"see",title:"Dev's sprint reviews",req:[{t:"dec",id:"devbeta"}],html:()=>devSprintsHtml(),init:el=>bindDecisions(el,{devbeta:DEVBETA})},
- {sec:"turn",title:"The build studio",wide:true,req:[0,1,2,3,4].map(n=>({t:"lvl",n})),html:()=>studio(),init:el=>initStudio(el)},
+ {sec:"see",title:"Dev's build rounds",req:[{t:"dec",id:"devbeta"}],html:()=>devSprintsHtml(),init:el=>bindDecisions(el,{devbeta:DEVBETA})},
+ {sec:"turn",title:"The build studio",wide:true,req:[0,1,2,3].map(n=>({t:"lvl",n})),html:()=>studio(),init:el=>initStudio(el)},
  {sec:"yours",title:"Your kickoff template",html:()=>templateHtml(),init:el=>initTemplate(el)},
  {sec:"yours",title:"Your own redo",req:[{t:"redo"}],html:()=>redoHtml(),init:el=>initRedo(el)},
  {sec:"yours",title:"Your next course",html:()=>nextHtml(),init:el=>{ const t=el.querySelector("#plan"); t.addEventListener("input",()=>{ store.plan=t.value; try{ localStorage.setItem(KEY,JSON.stringify(store)); }catch(e){} }); }}
@@ -577,18 +607,63 @@ function bindDecisions(el,specs,onDone){
   }));
 }
 
+/* ---------------- One round with Claude (animated demonstration) ---------------- */
+const ROUND=[
+ {cap:"Before you type anything, the workspace is already set up. Its house rules tell Claude how every course is built, and Claude reads them at the start of every chat.",
+  el:`<div class="rules-card"><b>House rules Claude reads every time</b><ul><li>Plan first: propose a plan, and build nothing until you agree</li><li>Build in rounds, with a private test link after each one</li><li>Practice built on real decisions, not quizzes on facts</li><li>Works with a keyboard and screen readers</li></ul></div>`},
+ {cap:"You start a new chat and send your kickoff message: only what's different about this project.",
+  el:`<div class="cm you"><span class="av" aria-hidden="true" style="background:var(--ink)">Y</span><div class="bubble plain"><p>Hi Claude, I'd like to start a new project. The client is Harbor Lane Bikes…</p></div></div>`},
+ {cap:"Claude doesn't build yet. It replies with a plan, called the intake proposal, and waits for you.",
+  el:`<div class="cm"><span class="av" aria-hidden="true">C</span><div class="bubble"><p>Here's my plan. <b>Audience:</b> new mechanics. <b>Objectives:</b> … <b>Need check:</b> a counter card might help too. Does this match what you need?</p></div></div>`},
+ {cap:"You read the plan closely and answer it in plain words: what's right, and what to change.",
+  el:`<div class="cm you"><span class="av" aria-hidden="true" style="background:var(--ink)">Y</span><div class="bubble plain"><p>Close. They already know the parts, so focus on keeping to the check when customers push back.</p></div></div>`},
+ {cap:"Claude builds the first version and sends a link to a private test page. Only you can open it until you share it.",
+  el:`<div class="cm"><span class="av" aria-hidden="true">C</span><div class="bubble"><p>The first build is ready. Try it here:</p><div class="linkcard"><span class="ico" style="--m:var(--i-dot)" aria-hidden="true"></span><span><b>New-tech safety check</b><br><span class="small">Private test page</span></span></div></div></div>`},
+ {cap:"You open the link and go through the course the way a learner would. Then you reply in the chat with what to change.",
+  el:`<div class="cm you"><span class="av" aria-hidden="true" style="background:var(--ink)">Y</span><div class="bubble plain"><p>The direction works. One change: in every case the customer agrees at once. Add some who push back.</p></div></div>`},
+ {cap:"Claude makes the changes and updates the same link. That's one round. Some projects need one round, others several. Every round costs time, so make each message count.",
+  el:`<div class="cm"><span class="av" aria-hidden="true">C</span><div class="bubble"><p>Done: two customers now push back. Same link as before. Shall I build the rest of the pages?</p></div></div>`}
+];
+function roundHtml(){
+  const n=store.round||0;
+  return `<h2>Working with Claude</h2>
+  <p class="lead">New to Claude? Here's what working with it looks like. You chat in plain words, the same way you'd message a colleague who builds courses. Step through one round.</p>
+  <div class="round">
+    <div class="chatstage" id="stage" aria-hidden="true">${ROUND.slice(0,n+1).map((s,i)=>`<div class="step in" data-i="${i}">${s.el}</div>`).join("")}</div>
+    <div class="rside">
+      <p class="small muted" style="margin:0">Step <span id="rn">${n+1}</span> of ${ROUND.length}</p>
+      <p id="rcap" class="rcap" aria-live="polite">${ROUND[n].cap}</p>
+      <div class="sr" id="rsr">${ROUND.slice(0,n+1).map(s=>s.el.replace(/<[^>]+>/g," ")).join(" ")}</div>
+      <div class="btn-row"><button class="btn secondary" type="button" id="rback" ${n===0?'aria-disabled="true"':""}>Back a step</button><button class="btn primary" type="button" id="rnext">${n>=ROUND.length-1?"Start over":"Next step"}</button></div>
+      <div class="tip"><b>Good to know</b><ul><li>You make the calls. Claude does the building.</li><li>Ask Claude anything, any time: "What should I look for in this build?" or "Why do you suggest a counter card?"</li><li>If you're unsure, say so. Claude suggests options.</li></ul></div>
+    </div>
+  </div>`;
+}
+function initRound(el){
+  const set=n=>{ store.round=n; try{ localStorage.setItem(KEY,JSON.stringify(store)); }catch(e){}
+    const st=el.querySelector("#stage");
+    st.querySelectorAll(".step").forEach(x=>{ if(+x.dataset.i>n) x.remove(); });
+    if(!st.querySelector(`[data-i="${n}"]`)){ const d=document.createElement("div"); d.className="step"; d.dataset.i=n; d.innerHTML=ROUND[n].el; st.appendChild(d); requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add("in"))); }
+    el.querySelector("#rn").textContent=n+1; el.querySelector("#rcap").textContent=ROUND[n].cap;
+    el.querySelector("#rsr").textContent=ROUND.slice(0,n+1).map(s=>s.el.replace(/<[^>]+>/g," ")).join(" ");
+    const b=el.querySelector("#rback"); if(n===0) b.setAttribute("aria-disabled","true"); else b.removeAttribute("aria-disabled");
+    el.querySelector("#rnext").textContent=n>=ROUND.length-1?"Start over":"Next step";
+    const last=st.querySelector(`[data-i="${n}"]`); if(last) last.scrollIntoView({block:"nearest",behavior:reduceMotion()?"auto":"smooth"});
+  };
+  el.querySelector("#rnext").addEventListener("click",()=>{ const n=store.round||0; if(n>=ROUND.length-1){ el.querySelector("#stage").innerHTML=""; set(0); } else set(n+1); });
+  el.querySelector("#rback").addEventListener("click",()=>{ const n=store.round||0; if(n>0) set(n-1); });
+}
+
 /* ---------------- Your own redo (reflection) ---------------- */
 const REDO=[
  {slip:"The first message left out who the course was for, or what goes wrong, so Claude had to guess.",move:"Send the seven things. Your kickoff template has them all.",where:"Build studio, Level 1"},
- {slip:"A quick \"looks good\" to an intake proposal nobody read closely, like Maya's.",move:"Check the audience and objectives against the real problem, and ask whether a course is even the fix.",where:"Build studio, Level 2"},
- {slip:"The review was about colors and wording, and nobody asked whether it was the right activity.",move:"Judge the direction: is this activity the real mistake people make?",where:"Build studio, Level 3"},
- {slip:"Feedback like \"it doesn't pop\" that had to be guessed at, sometimes twice.",move:"Say where, what you saw, what you expected and why it matters.",where:"Build studio, Level 4"},
- {slip:"Big changes came up late, or no real learner tried it before launch.",move:"Test with three to five real learners and fix what gets in their way.",where:"Dev's sprint reviews, beta"},
- {slip:"An extra packaging or review round nobody needed, or a redesign right before launch.",move:"Ship it the way learners will open it: a link, or a SCORM package only for an LMS.",where:"Dev's sprint reviews (gold) and Level 5"}
+ {slip:"A quick \"looks good\" to a plan nobody read closely, like Maya's.",move:"Check the audience and objectives against the real problem, and ask whether a course is even the fix.",where:"Build studio, Level 2"},
+ {slip:"Feedback like \"it doesn't pop,\" or a review about colors that missed the real problem. Each one added a round.",move:"Ask whether it practices the real mistake, then say where, what you saw, what you expected and why it matters.",where:"Build studio, Level 3"},
+ {slip:"Another round of changes nobody needed, or a redesign right before launch.",move:"Once learners can do the job, ship it: a link, or a package only if there's an LMS.",where:"Build studio, Level 4"}
 ];
 function redoPanel(i){
   if(i==null) return "";
-  if(i===6) return `<div class="wpanel one"><div class="wcol"><h3>Start clean</h3><p>No redo yet? Keep it that way: send your first kickoff from the template, and read the intake proposal closely before you say yes.</p></div></div>`;
+  if(i===STOPS.length) return `<div class="wpanel one"><div class="wcol"><h3>Start clean</h3><p>No redo yet? Keep it that way: send your first kickoff from the template, and read the intake proposal closely before you say yes.</p></div></div>`;
   const R=REDO[i], S0=STOPS[i];
   return `<div class="wpanel"><div class="wcol"><h3>What often goes wrong here</h3><p>${R.slip}</p></div>
     <div class="wcol"><h3>The move that prevents it</h3><p>${R.move}</p><p class="small muted" style="margin:.4rem 0 0">You practiced it in: ${R.where}.</p></div>
@@ -597,10 +672,10 @@ function redoPanel(i){
 function redoHtml(){
   const i=store.redo;
   return `<h2>Your own redo</h2>
-  <p class="lead">Think of a course you built or reviewed that went back for changes it shouldn't have needed. Where on the route did the trouble start?</p>
+  <p class="lead">Think of a course or training you built or reviewed, with any tool, that went back for changes it shouldn't have needed. New to building courses? Choose <b>No redo yet</b>. Where on the route did the trouble start?</p>
   <div class="wdw">
-    <div class="wmap" id="rmap">${routeSvg(i!=null&&i<6?i:0)}</div>
-    <div class="stops" role="group" aria-label="Where the trouble started">${STOPS.map((s,k)=>`<button type="button" class="stop" data-redo="${k}" aria-pressed="${i===k}">${s.n}</button>`).join("")}<button type="button" class="stop" data-redo="6" aria-pressed="${i===6}">No redo yet</button></div>
+    <div class="wmap" id="rmap">${routeSvg(i!=null&&i<STOPS.length?i:0)}</div>
+    <div class="stops" role="group" aria-label="Where the trouble started">${STOPS.map((s,k)=>`<button type="button" class="stop" data-redo="${k}" aria-pressed="${i===k}">${s.n}</button>`).join("")}<button type="button" class="stop" data-redo="${STOPS.length}" aria-pressed="${i===STOPS.length}">No redo yet</button></div>
     <div id="rpanel" aria-live="polite">${redoPanel(i)}</div>
   </div>
   <div class="panel" style="margin-top:1.25rem"><label for="redo-note"><b>If you could do it again, what would you say, and when?</b> <span class="muted">(optional)</span></label>
@@ -610,7 +685,7 @@ function redoHtml(){
 function initRedo(el){
   el.querySelectorAll("[data-redo]").forEach(b=>b.addEventListener("click",()=>{
     const i=+b.dataset.redo; store.redo=i; save();
-    el.querySelector("#rmap").innerHTML=routeSvg(i<6?i:0); el.querySelector("#rpanel").innerHTML=redoPanel(i);
+    el.querySelector("#rmap").innerHTML=routeSvg(i<STOPS.length?i:0); el.querySelector("#rpanel").innerHTML=redoPanel(i);
     el.querySelectorAll("[data-redo]").forEach(x=>x.setAttribute("aria-pressed",String(+x.dataset.redo===i)));
   }));
   const t=el.querySelector("#redo-note"); t.addEventListener("input",()=>{ store.redoNote=t.value; try{ localStorage.setItem(KEY,JSON.stringify(store)); }catch(e){} });
@@ -636,37 +711,35 @@ function firstHtml(){
   ${decisionHtml("first",FIRST)}`;
 }
 
-/* ---------------- Who does what ---------------- */
+/* ---------------- What every round costs ---------------- */
 const STOPS=[
- {n:"Kickoff",you:"Send what's different about the project: the seven things.",cl:"Reads it and asks for anything missing.",cost:1,costT:"Almost nothing. It's one message."},
- {n:"Intake",you:"Confirm or correct the audience, objectives and scope. Is a course even the right fix?",cl:"Proposes the plan. Nothing is designed yet.",cost:1,costT:"Low. It's words on a page."},
- {n:"Prototype",you:"Judge the direction: the look, the outline, one page and the core activity.",cl:"Builds and publishes the prototype.",cost:2,costT:"Low. One page and one activity to redo."},
- {n:"Alpha",you:"Judge the content: is it right, complete and in the right order?",cl:"Builds every page and activity in rough form.",cost:3,costT:"Medium. A change now touches several pages."},
- {n:"Beta",you:"Test it with real learners, the way they'll use it.",cl:"Applies your feedback and runs the full checks.",cost:4,costT:"High. Big changes undo finished, checked work."},
- {n:"Gold",you:"Give final approval. Activity locks go on for the last review.",cl:"Polishes, and packages for the LMS if there is one.",cost:5,costT:"Highest. It's about to ship."}
+ {n:"Kickoff",you:"Send what's different about the project: the seven things.",cl:"Reads it and asks about anything missing.",cost:1,costT:"One message. A missing fact costs a round of questions.",same:"Say it in the kickoff: one sentence, nothing to redo."},
+ {n:"Plan",you:"Read Claude's plan closely. Is a course even the right fix? Are the objectives right?",cl:"Proposes the plan (the intake proposal). Nothing is built yet.",cost:1,costT:"Low. It's words on a page.",same:"Change the plan: one reply, still nothing to rebuild."},
+ {n:"Build rounds",you:"Try each build the way a learner would, and reply with specific feedback. A small project may need one round; a new course often takes a few.",cl:"Builds, then updates the same test link each round.",cost:3,costT:"It rises every round. Each change touches more finished work, and every vague reply adds a round.",same:"In the first build, one activity changes. Once every page exists, every case is rewritten and checked again."},
+ {n:"Ship",you:"Give final approval, then share it with learners.",cl:"Polishes, turns the activity locks on, and shares a link or packages it for your LMS.",cost:5,costT:"Highest. Learners may already be using it.",same:"Rewrite, check again, and send it out again to everyone."}
 ];
 function routeSvg(cur){
-  const xs=[70,240,410,580,750,920];
+  const xs=STOPS.map((_,i)=>70+i*(850/(STOPS.length-1)));
   return `<svg viewBox="0 0 1000 150" aria-hidden="true"><line x1="70" y1="60" x2="920" y2="60" stroke="#CDD2DE" stroke-width="10" stroke-linecap="round"/><line class="done-line" x1="70" y1="60" x2="${xs[cur]}" y2="60" stroke="#2145C9" stroke-width="10" stroke-linecap="round"/>${xs.map((x,i)=>`<circle cx="${x}" cy="60" r="18" fill="${i<=cur?"#2145C9":"#fff"}" stroke="#2145C9" stroke-width="6"/><text x="${x}" y="122" text-anchor="middle" font-size="22" font-weight="700" fill="#16181F" font-family="Space Grotesk,Arial,sans-serif">${STOPS[i].n}</text>`).join("")}<g class="token" style="transform:translateX(${xs[cur]-70}px)"><circle cx="70" cy="60" r="26" fill="#FFD93D" stroke="#16181F" stroke-width="3"/></g></svg>`;
 }
 function whoHtml(){
   const cur=store.stop||0;
-  return `<h2>Who does what</h2>
-  <p class="lead">You bring what's different about the project, and you make the calls only you can make. The workspace brings the rest. Step along the route and watch what it costs to change your mind.</p>
+  return `<h3 class="sec-h">What every round costs</h3>
+  <p>You make the calls; Claude does the building. Every back-and-forth is another round of building and checking, and a change costs more the later it comes. Step along the route to see one change, "customers should push back," made at each point.</p>
   <div class="wdw">
     <div class="wmap" id="wmap">${routeSvg(cur)}</div>
     <div class="stops" role="group" aria-label="Route stops">${STOPS.map((s,i)=>`<button type="button" class="stop" data-stop="${i}" aria-pressed="${i===cur}">${s.n}</button>`).join("")}</div>
-    <div class="wpanel" id="wpanel" aria-live="polite">${stopPanel(cur)}</div>
+    <div id="wpanel" aria-live="polite">${stopPanel(cur)}</div>
   </div>`;
 }
 function stopPanel(i){
   const s=STOPS[i];
-  return `<div class="wcol"><h3>You decide</h3><p>${s.you}</p></div><div class="wcol"><h3>Claude does</h3><p>${s.cl}</p></div><div class="wcol"><h3>Cost to change your mind</h3><div class="cmeter" role="img" aria-label="${s.cost} of 5">${[1,2,3,4,5].map(k=>`<span class="${k<=s.cost?"on":""}"></span>`).join("")}</div><p>${s.costT}</p></div>`;
+  return `<div class="wpanel"><div class="wcol"><h3>You decide</h3><p>${s.you}</p></div><div class="wcol"><h3>Claude does</h3><p>${s.cl}</p></div><div class="wcol"><h3>Cost to change your mind</h3><div class="cmeter" role="img" aria-label="${s.cost} of 5">${[1,2,3,4,5].map(k=>`<span class="${k<=s.cost?"on":""}"></span>`).join("")}</div><p>${s.costT}</p></div></div><p class="same"><b>The same change here:</b> ${s.same}</p>`;
 }
 function initWho(el){
   el.querySelectorAll("[data-stop]").forEach(b=>{
     b.addEventListener("click",()=>{ const i=+b.dataset.stop; store.stop=i; save(); el.querySelector("#wmap").innerHTML=routeSvg(i); el.querySelector("#wpanel").innerHTML=stopPanel(i); el.querySelectorAll("[data-stop]").forEach(x=>x.setAttribute("aria-pressed",String(+x.dataset.stop===i))); });
-    b.addEventListener("keydown",e=>{ const i=+b.dataset.stop; let j=null; if(e.key==="ArrowRight") j=Math.min(5,i+1); if(e.key==="ArrowLeft") j=Math.max(0,i-1); if(j!=null){ e.preventDefault(); const t=el.querySelector(`[data-stop="${j}"]`); t.focus(); t.click(); } });
+    b.addEventListener("keydown",e=>{ const i=+b.dataset.stop; let j=null; if(e.key==="ArrowRight") j=Math.min(STOPS.length-1,i+1); if(e.key==="ArrowLeft") j=Math.max(0,i-1); if(j!=null){ e.preventDefault(); const t=el.querySelector(`[data-stop="${j}"]`); t.focus(); t.click(); } });
   });
 }
 
@@ -687,71 +760,65 @@ function devIntakeHtml(){
       <li><b>Is the follow-through real?</b> "Our lead assistants already check loads, so yes."</li>
       <li><b>Anything missing?</b> "We have two sterilizer models. The course has to cover both."</li></ol></section>
   </div>
-  <figure class="mcard reply-card"><figcaption><span class="av" aria-hidden="true" style="background:var(--ink)">D</span>Dev's reply</figcaption><div class="bubble plain"><p>This works. Yes to the sticker: I'll get one printed for each clinic this week. One change: we have two sterilizer models (the manual covers both), so include both in the loading practice. Go ahead with the prototype.</p></div></figure>`;
+  <figure class="mcard reply-card"><figcaption><span class="av" aria-hidden="true" style="background:var(--ink)">D</span>Dev's reply</figcaption><div class="bubble plain"><p>This works. Yes to the sticker: I'll get one printed for each clinic this week. One change: we have two sterilizer models (the manual covers both), so include both in the loading practice. Go ahead and build a first look.</p></div></figure>`;
 }
 
 /* ---------------- Dev's sprint reviews (fading guidance) ---------------- */
 const DEVBETA={
- q:"Three assistants tried Dev's beta. All passed, in about 18 minutes. One said dragging packs onto the tray was hard on the clinic's touchscreen. What's Dev's call?",
+ q:"Three assistants tried the finished draft. All passed, in about 18 minutes. One said dragging packs onto the tray was hard on the clinic's touchscreen. What's Dev's call?",
  opts:[
-  {t:"Ship it. One complaint isn't a pattern.",ok:false,cons:"The course goes live, and every clinic uses that touchscreen.",fb:"The complaint is about the equipment every learner will use, so it will hit everyone. Beta is the place to catch exactly this."},
+  {t:"Ship it. One complaint isn't a pattern.",ok:false,cons:"The course goes live, and every clinic uses that touchscreen.",fb:"The complaint is about the equipment every learner will use, so it will hit everyone. Testing with learners is how you catch exactly this."},
   {t:"Go back and redesign the tray activity from scratch.",ok:false,cons:"A rebuild of the course's best activity, a week before launch.",fb:"The activity works: all three passed. Only the touch controls need fixing, so a redesign throws away good work."},
-  {t:"Fix the touch dragging first, since every clinic has that screen. Then move to gold.",ok:true,cons:"Claude adds bigger drop targets and tap-to-place. A quick retest on the touchscreen, then gold.",fb:"It's a small, specific fix that affects every learner. Fixing it at beta is cheap; after launch it isn't."}
+  {t:"Fix the touch dragging first, since every clinic has that screen. Then launch it.",ok:true,cons:"Claude adds bigger drop targets and tap-to-place. A quick retest on the touchscreen, then launch.",fb:"It's a small, specific fix that affects every learner. Fixing it now is cheap; after launch it isn't."}
  ]
 };
 function devSprintsHtml(){
-  return `<h2>Dev's sprint reviews</h2>
-  <p class="lead">Each build asks Dev a different question. Watch how Dev reviews the first two, make the call on the third, then see how Dev ships it.</p>
+  return `<h2>Dev's build rounds</h2>
+  <p class="lead">Dev's course took three rounds and a launch, with no redos. Each build asks Dev a different question. Watch how Dev reviews the first two, make the call on the third, then see how it ships.</p>
   <div class="sprints">
-   <section class="sp"><h3>Prototype: is the direction right?</h3>
+   <section class="sp"><h3>Round 1, a first look: is the direction right?</h3>
      <p class="pl">What Dev sees</p><p>A clinic-teal look, the outline, and the core activity: dragging packs onto a sterilizer tray, with the load chart beside it.</p>
      <p class="pl">What Dev thinks</p><p>"Loading the tray is the real mistake, so this is the right activity. I'd pick a different teal, but that isn't worth a round at this stage."</p>
-     <p class="pl">Dev's feedback</p><div class="bubble plain"><p>The direction works. The tray activity is exactly the skill. Go ahead with the alpha.</p></div></section>
-   <section class="sp"><h3>Alpha: is the content right?</h3>
+     <p class="pl">Dev's feedback</p><div class="bubble plain"><p>The direction works. The tray activity is exactly the skill. Go ahead and build the rest.</p></div></section>
+   <section class="sp"><h3>Round 2, every page: is the content right?</h3>
      <p class="pl">Dev's feedback, in four parts</p>
      <ul class="fbparts"><li><span class="tag">Where</span>Case 3, the indicator strip.</li><li><span class="tag">What I saw</span>A failed pack's strip turns dark.</li><li><span class="tag">What I expected</span>The manual says a failed strip stays light.</li><li><span class="tag">Why it matters</span>Assistants would learn the wrong signal and pass a bad pack.</li></ul>
      <p class="small muted" style="margin:0">Open the Feedback tab in the Toolbox to see the pattern.</p></section>
-   <section class="sp you"><h3>Beta: your call</h3>${decisionHtml("devbeta",DEVBETA)}</section>
-   <section class="sp you"><h3>Gold: how does it ship?</h3>
+   <section class="sp you"><h3>Round 3, tried with learners: your call</h3>${decisionHtml("devbeta",DEVBETA)}</section>
+   <section class="sp you"><h3>Launch: how does it go out?</h3>
      <div class="two"><div>
        <p class="pl">What Dev knows</p><p>Bright Smile's clinics track required training in their learning management system (LMS), so this course has to record who finished it.</p>
-       <p class="pl">What Dev thinks</p><p>"While it was changing, we reviewed it by link: on the artifact page, and in Parta for the clinic managers. Now it's final, so it goes in as a package."</p>
-       <p class="pl">Dev's message</p><div class="bubble plain"><p>Approved for gold. Please turn the activity locks on, then package it for our LMS. Completion should count only when they select Finish.</p></div></div>
+       <p class="pl">What Dev thinks</p><p>"While it was changing, we reviewed it on the test link. Now it's final, so it goes in as a package."</p>
+       <p class="pl">Dev's message</p><div class="bubble plain"><p>Approved. Please turn the activity locks on, then package it for our LMS. Completion should count only when they select Finish.</p></div></div>
       <div><p class="pl">Where a course goes</p>
        <ul class="ship">
-        <li><b>Still changing</b><span>Review on the artifact page. If the client works in Parta, Parta embeds the course by link. No packaging yet.</span></li>
-        <li><b>Final, with an LMS</b><span>At gold, Parta packages the course as SCORM, so the LMS can launch it and record completion.</span></li>
+        <li><b>While it's changing</b><span>Everyone reviews it on the test link. No packaging yet.</span></li>
+        <li><b>Final, with an LMS</b><span>It's packaged (as SCORM), so the LMS can launch it and record who finished.</span></li>
         <li><b>Final, no LMS</b><span>Share the link. A package would have nowhere to go.</span></li></ul></div></div></section>
   </div>`;
 }
 
 /* ---------------- Build studio levels 2 to 5 ---------------- */
 const DECIDE=[null,
- {title:"Intake",intro:"Claude sent its intake proposal for Priya's course. Read it the way Dev did.",
+ {title:"Plan",intro:"Claude sent its plan (the intake proposal) for Priya's course. Read it the way Dev did.",
   from:{av:"C",who:"Claude's intake proposal"},msg:["<b>Audience:</b> new mechanics in their first month.","<b>Objectives:</b> by the end, mechanics can (1) name the five parts of the safety check, (2) explain why each part matters, and (3) keep to the check when a customer asks them to skip it.","<b>Need check:</b> from what you've said, mechanics know the check and skip it under pressure. A card at the drop-off counter (“Every bike gets a free 10-minute safety check”) might do a lot on its own. I'd suggest both.","<b>Follow-through:</b> Marco checks the first ten bikes each new mechanic signs off.","Does this match what you need?"],
   spec:{q:"What do you reply?",opts:[
-   {t:"Looks great. Go ahead with the prototype.",ok:false,cons:"The prototype opens with a drill on naming the five parts of the check.",fb:"Priya's mechanics already know the parts; they skip the check under pressure. Approving without reading is Maya's first redo."},
+   {t:"Looks great. Go ahead and build it.",ok:false,cons:"The first build opens with a drill on naming the five parts of the check.",fb:"Priya's mechanics already know the parts; they skip the check under pressure. Approving without reading is Maya's first redo."},
    {t:"Drop objectives 1 and 2, since they know the parts. Make objective 3 the focus, and yes to the counter card: Priya can print it this week.",ok:true,cons:"Claude rebuilds the plan around holding to the check under pressure, and the card goes up on Saturday, before the course is even done.",fb:"You checked the objectives against the real problem and took the cheaper fix too."},
    {t:"Add a ten-question quiz on the five parts at the end, so we can prove they learned them.",ok:false,cons:"The course ends with a quiz the mechanics could already pass.",fb:"A recall quiz proves they can name the parts, which isn't the problem. It doesn't change what happens at the counter on a busy Saturday."}]}},
- {title:"Prototype review",intro:"Claude published the prototype. You play it.",
-  from:{av:"Y",who:"What you notice"},msg:["The look uses Harbor Lane's green and orange. The orange feels loud to you.","The core activity is a Saturday counter: a customer hands over a bike, and you choose what the mechanic says.","In all three cases, the customer says “Oh, sure, go ahead” as soon as the mechanic offers the check.","The text in the footer looks a little small."],
-  spec:{q:"What feedback do you send?",opts:[
-   {t:"The orange is too loud and the footer text is small. Can you fix those first?",ok:false,cons:"Claude retunes the colors. The customers still never push back, and that carries into the alpha, where changing it costs more.",fb:"At prototype, judge the direction. Colors are easy to change later, and Claude already checks text size."},
-   {t:"Looks good! Please build out all the pages now.",ok:false,cons:"The alpha arrives with ten cases where every customer agrees at once.",fb:"The prototype is the cheapest moment to fix the core activity, and its biggest gap slipped through."},
-   {t:"The direction works: practicing the counter conversation is right. One change: every customer says yes at once. Real ones push back, like “It was fine last week, don't bother.” Add pushback to at least two cases.",ok:true,cons:"Claude adds customers who argue, so the alpha practices the moment that actually goes wrong.",fb:"You judged the direction and named the one gap that matters, in Priya's customers' own words."}]}},
- {title:"Feedback",intro:"The alpha is in. Priya went through it with Marco and sent you this.",
+ {title:"Feedback",intro:"Every page is built. Priya went through it with Marco and sent you this.",
   from:{av:"P",who:"Priya Shah",pri:true},msg:["I went through it! The second case feels off and I'm not sure why. Marco says the customer gives in way too easily once the mechanic mentions brakes. Real people want to know what it'll cost first."],
   spec:{q:"Which message do you send Claude?",opts:[
    {t:"In case 2, the customer agrees as soon as the mechanic mentions brakes. Marco says real customers ask about cost first. Add a turn where she asks “How much is this going to cost me?” so mechanics practice saying the check is free.",ok:true,cons:"Claude adds the cost question to case 2. Mechanics practice the line Marco uses every Saturday.",fb:"It says where (case 2), what you saw (she gives in at once), what you expected (a question about cost) and why it matters (practicing “it's free”)."},
-   {t:"Priya and Marco went through the alpha, and they both feel case 2 is a bit off and doesn't quite land the way they hoped. Could you take another pass at it and make it better?",ok:false,cons:"Claude guesses: it rewrites the dialogue to sound more natural. The customer still gives in at once.",fb:"It's long but says only that something is wrong. Claude can't see what Marco saw, so it has to guess."},
+   {t:"Priya and Marco went through the draft, and they both feel case 2 is a bit off and doesn't quite land the way they hoped. Could you take another pass at it and make it better?",ok:false,cons:"Claude guesses: it rewrites the dialogue to sound more natural. The customer still gives in at once.",fb:"It's long but says only that something is wrong. Claude can't see what Marco saw, so it has to guess."},
    {t:"Rewrite case 2 with a different customer.",ok:false,cons:"A new customer, with the same problem.",fb:"It asks for a change without saying what's wrong or why, so the real issue survives the rewrite."}]}},
- {title:"Ship it",intro:"Four new mechanics tried the beta on the shop tablet.",
+ {title:"Ship it",intro:"Four new mechanics tried the finished course on the shop tablet.",
   from:{av:"P",who:"Priya Shah",pri:true},msg:["They loved it. One of them already caught a loose quick release on a customer's bike! Can we make it official?"],
-  notes:["Harbor Lane doesn't have a learning management system (LMS). Mechanics will open the course from a link on the shop tablet.","They're not set up in Parta."],
+  notes:["Harbor Lane doesn't have a learning management system (LMS). Mechanics will open the course from a link on the shop tablet."],
   spec:{q:"What's the next step?",opts:[
    {t:"Export it as a SCORM package so it can track completion.",ok:false,cons:"A day of packaging and LMS testing, for a package with nowhere to go.",fb:"SCORM packaging is for a course going into an LMS. Harbor Lane doesn't have one."},
-   {t:"Send it to Parta as a link embed and start another review round there.",ok:false,cons:"A new project, an extra review round, and a delay, for a client who isn't in Parta.",fb:"Parta's link embed is for courses reviewed in Parta while they're still changing. This one is done, and Priya reviews on the artifact page."},
-   {t:"Move to gold: final polish with the activity locks on, then share the course link.",ok:true,cons:"Claude polishes and turns the locks on, and Priya's mechanics open the link on the tablet.",fb:"Gold is the last review before shipping. With no LMS, a link is the simplest way out."}]}}
+   {t:"Do one more round of changes so it's perfect before anyone else sees it.",ok:false,cons:"Another week of building and checking, while new mechanics keep skipping the check.",fb:"Every round costs time. Four mechanics passed it and one already caught a real problem, so another round only delays that."},
+   {t:"Approve it: final polish with the activity locks on, then share the link on the tablet.",ok:true,cons:"Claude polishes and turns the locks on, and Priya's mechanics open the link on the tablet.",fb:"It works for learners, so it's time to ship. With no LMS, a link is the simplest way out."}]}}
 ];
 
 function decideLevelHtml(n){
@@ -766,7 +833,7 @@ function decideLevelHtml(n){
 }
 function lvlOpen(n){ const sm=simState(); return !LOCKS||n===0||!!sm.solved[n-1]; }
 function studio(){
-  const sm=simState(); const n=Math.min(4,Math.max(0,sm.lvl||0));
+  const sm=simState(); const n=Math.min(3,Math.max(0,sm.lvl||0));
   const solved=!!sm.solved[n];
   return `
   <h2>The build studio</h2>
@@ -776,11 +843,11 @@ function studio(){
     return `<li class="${cur?"cur":done?"done":open?"":"later"}"><button type="button" class="lvbtn" data-lvl="${i}" ${cur?'aria-current="step"':""} ${open?"":'aria-disabled="true"'}><span class="n" aria-hidden="true">${done&&!cur?'<span class="ico check"></span>':!open?'<span class="ico lock"></span>':i+1}</span>${name}<span class="sr">${done?" (solved)":!open?" (locked)":""}</span></button></li>`;
   }).join("")}</ol>
   ${n===0?level1Html():decideLevelHtml(n)}
-  ${solved&&n<4?`<div class="btn-row nextlvl"><button class="btn primary" type="button" data-lvl="${n+1}">Go to level ${n+2}: ${LEVELS[n+1]} <span aria-hidden="true">→</span></button></div>`:""}
-  ${solved&&n===4?`<div class="callout">Studio complete. Priya's course went from kickoff to gold in four builds, with no redos.</div>`:""}`;
+  ${solved&&n<3?`<div class="btn-row nextlvl"><button class="btn primary" type="button" data-lvl="${n+1}">Go to level ${n+2}: ${LEVELS[n+1]} <span aria-hidden="true">→</span></button></div>`:""}
+  ${solved&&n===3?`<div class="callout">Studio complete. Priya's course went from kickoff to launch with no redos.</div>`:""}`;
 }
 function initStudio(el){
-  const sm=simState(), n=Math.min(4,Math.max(0,sm.lvl||0));
+  const sm=simState(), n=Math.min(3,Math.max(0,sm.lvl||0));
   el.querySelectorAll("[data-lvl]").forEach(b=>b.addEventListener("click",()=>{
     if(b.getAttribute("aria-disabled")==="true"){ const g=document.getElementById("gate"); g.className="gate warn"; g.textContent="Solve the level before it to open this one."; return; }
     sm.lvl=+b.dataset.lvl; save(); go(store.i,false); const h=$screen.querySelector(".goal"); if(h){ h.setAttribute("tabindex","-1"); h.focus(); }
@@ -860,21 +927,27 @@ function initTemplate(el){
 /* ---------------- Your next course ---------------- */
 function nextHtml(){
   return `<h2>Your next course</h2>
-  <p class="lead">Priya's course took four builds and no redos. Here's how to get the same on yours.</p>
+  <p class="lead">Priya's course shipped with no redos. Here's how to get the same on yours.</p>
   <div class="two">
    <section class="panel" aria-labelledby="plan-h"><h3 id="plan-h">Your plan</h3>
      <label for="plan" class="small" style="display:block;margin-bottom:.3rem">Which course will you start with the template, and when? (optional)</label>
      <textarea id="plan" rows="3" class="plan">${esc(store.plan||"")}</textarea>
      <p class="small muted" style="margin:.3rem 0 0">Saved in this browser only.</p></section>
-   <section class="panel" aria-labelledby="ck-h"><h3 id="ck-h">At each sprint</h3>
+   <section class="panel" aria-labelledby="ck-h"><h3 id="ck-h">At each step</h3>
      <ul class="checks">
       <li><b>Kickoff:</b> the seven things, from the template.</li>
-      <li><b>Intake:</b> read it closely. Is a course the right fix? Are the objectives things people do?</li>
-      <li><b>Prototype:</b> judge the direction, not the polish.</li>
-      <li><b>Alpha:</b> is the content right, complete and in order? Say where, what you saw, what you expected and why.</li>
-      <li><b>Beta:</b> test with three to five real learners.</li>
-      <li><b>Gold:</b> locks on, final review, then ship. Package for an LMS only if there is one.</li></ul></section>
+      <li><b>Plan:</b> read it closely. Is a course the right fix? Are the objectives things people do?</li>
+      <li><b>Each build:</b> first, is it the right direction? Then say where, what you saw, what you expected and why.</li>
+      <li><b>With learners:</b> try it with a few real learners if you can.</li>
+      <li><b>Ship:</b> share the link, or package it if there's an LMS.</li></ul></section>
   </div>
+  <section class="panel first" aria-labelledby="fs-h" style="margin-top:1.25rem"><h3 id="fs-h">Your first session</h3>
+   <ol class="checks">
+    <li>Open a new chat with Claude in your workspace, where the house rules are set up.</li>
+    <li>Paste the kickoff message from your template and send it.</li>
+    <li>Read Claude's plan closely. Say what's right and what to change. Nothing is built until you agree.</li>
+    <li>After each build, open the test link, go through it as a learner would, and reply with where, what you saw, what you expected and why.</li>
+    <li>Stuck on a word or a step? Ask Claude. "What should I look for in this build?" is a fine question.</li></ol></section>
   <div class="callout"><b>One last step.</b> Select <b>Finish course</b> below to record your completion.</div>`;
 }
 
@@ -882,7 +955,7 @@ function nextHtml(){
 const KO=[
  {k:"Client",t:"Client: Bright Smile Dental, eight clinics. Their brand guide is attached.",why:"Whose brand to use, and where to find it."},
  {k:"Project name",t:"Project name: instrument sterilization.",why:"It names the project folder, so everything has one home."},
- {k:"Course type and length",t:"A single-file HTML eCourse, about 20 minutes.",why:"Sets the size of the build and how many activities fit."},
+ {k:"Course type and length",t:"A single-file HTML eCourse, about 20 minutes.",why:"Sets the size of the build and how many activities fit. A single-file HTML eCourse is one web page that holds the whole course: it opens in any browser and can go into an LMS later. It's the usual choice unless the client needs something else."},
  {k:"Learning objectives",t:"Learning objectives: by the end, new assistants can clean and pack instruments for sterilizing, load the sterilizer without overfilling it, and read the indicator strips and know what to do when one fails.",why:"What learners should be able to do by the end. Claude builds practice around each one, and refines them with you at intake."},
  {k:"Audience",t:"Audience: new dental assistants in their first two weeks. Most learned this in school, but not on our equipment.",why:"Who they are and what they already know, so the course skips the basics and practices what's new."},
  {k:"The problem and its solution",t:"The problem: new assistants overload the sterilizer, so some packs don't get hot enough. Two failed spore tests this year each closed a room for a day. The solution: load packs in a single layer with a finger's width between them, following the manual's load chart, and check the strip on every pack before it goes back in the drawer.",why:"What goes wrong, what it costs, and how it's solved. The problem lets Claude check whether a course is the right fix; the solution is the right way the practice builds toward."},
@@ -905,7 +978,7 @@ function kickoffDemo(){
     <section class="panel" aria-labelledby="lo-h"><h3 id="lo-h">Leave out</h3>
       <ul><li>What every course already gets: accessibility, sound design principles, a test link after each build.</li>
       <li>Design decisions: page counts, quiz types, "make it fun." Claude proposes those at intake, where you can shape them.</li>
-      <li>Asking for the finished course in one go. Claude builds in sprints, so you see the direction early.</li></ul>
+      <li>Asking for the finished course in one go. Claude builds in rounds, so you see the direction early.</li></ul>
     </section>
     <section class="panel" aria-labelledby="ns-h"><h3 id="ns-h">Not sure of something?</h3>
       <p>Say so. "We haven't picked a length yet" is a fine line. Claude asks, or suggests something at intake.</p>
@@ -923,7 +996,7 @@ const RULES=[
  {id:"audience",n:"Audience",q:"Does it say who takes the course and what they already know?"},
  {id:"problem",n:"The problem and its solution",q:"Does it say what goes wrong, what it costs, and how it's solved?"},
  {id:"source",n:"Source material",q:"Does it say where the facts come from?"},
- {id:"lean",n:"Stays lean",q:"Does it leave out what the workspace already does, and anything that skips intake or the sprints?"}
+ {id:"lean",n:"Stays lean",q:"Does it leave out what the workspace already does, and anything that skips the plan or the build rounds?"}
 ];
 const PRIYA=[
  "Hi! Thanks for taking this on.",
@@ -974,7 +1047,7 @@ The problem: when a customer says "just do the gears," new mechanics skip the ch
 The solution: every bike gets the check, no matter what. If a customer's in a hurry, the mechanic explains it takes 10 minutes and is free, and shows them anything they find.
 
 Source: the attached safety-check checklist and Marco's walkthrough notes.`;
-const LEVELS=["Kickoff","Intake","Prototype review","Feedback","Ship it"];
+const LEVELS=["Kickoff","Plan","Feedback","Ship it"];
 const MIN_CHARS=80;
 let sampleFn=null, sampleChecked=false;
 function esc(v){ return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
@@ -985,7 +1058,7 @@ function getSample(){
   return Promise.race([window.claude.use("sample"),new Promise(r=>setTimeout(()=>r(null),8000))]).then(s=>{ sampleFn=s||null; sampleChecked=true; return sampleFn; }).catch(()=>{ sampleChecked=true; return null; });
 }
 function evalPrompt(txt){
-  return `You build single-file HTML eCourses with instructional designers in a workspace that already sets the design defaults: Merrill's First Principles, the Serious eLearning Manifesto, scenario practice, WCAG 2.2 AA, an intake proposal before any design, sprints (prototype, alpha, beta, gold) with a private test link after each build, and layout checks. A kickoff message only needs what's different about the project.
+  return `You build single-file HTML eCourses with instructional designers in a workspace that already sets the design defaults: Merrill's First Principles, the Serious eLearning Manifesto, scenario practice, WCAG 2.2 AA, an intake proposal before any design, building in rounds with a private test link after each build, and layout checks. A kickoff message only needs what's different about the project.
 
 A learner (an instructional designer) has this context:
 """
@@ -1090,7 +1163,7 @@ function modelBtn(){ return `<div class="model"><h3>Stuck? See a model kickoff</
 function modelBody(){
   return `<div class="msg">${MODEL.split("\n\n").map(p=>`<p>${esc(p)}</p>`).join("")}</div>
   <dl><dt>What it keeps</dt><dd>The seven things a kickoff needs, in the same order as Dev's, including the problem and Marco's solution, so Claude can check the need at intake and build practice toward the right way. The deadline stays too: it's useful, not a demand.</dd>
-  <dt>What it leaves out</dt><dd>"All done by Friday" as one finished build (Claude starts with intake and a prototype), click-through cards (they ask for clicks, not thinking) and "works for everyone" (every course already meets accessibility standards, WCAG 2.2 AA).</dd></dl>
+  <dt>What it leaves out</dt><dd>"All done by Friday" as one finished build (Claude starts with a plan and a first build), click-through cards (they ask for clicks, not thinking) and "works for everyone" (every course already meets accessibility standards, WCAG 2.2 AA).</dd></dl>
   <p class="small muted" style="margin:.6rem 0 0">Write your own version. Copying it word for word skips the practice.</p>`;
 }
 
@@ -1150,7 +1223,7 @@ function bindModel(el){
 }
 
 /* ---------------- State ---------------- */
-const KEY="sprintstudio-build-with-claude-v6";
+const KEY="sprintstudio-build-with-claude-v8";
 let store;
 function fresh(){ return {i:0,visited:{},sim:null,settings:{fs:"100",spacing:false,motion:false}}; }
 try{ store=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||"{}")); }catch(e){ store=fresh(); }
