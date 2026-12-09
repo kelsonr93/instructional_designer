@@ -335,15 +335,11 @@ textarea#prompt:focus-visible{outline:3px solid var(--primary);outline-offset:1p
 .fbparts{list-style:none;margin:.3rem 0 .6rem;padding:0}
 .fbparts li{display:flex;gap:.6rem;align-items:baseline;margin:.35rem 0}
 .fbparts .tag{flex:0 0 8.5rem;background:var(--container);color:var(--on-container);font-weight:700;font-size:.85rem;border-radius:999px;padding:.05rem .6rem;text-align:center}
-table.rate{width:100%;table-layout:fixed;border-collapse:collapse;background:var(--surface);border:1px solid var(--outline);border-radius:var(--r16);overflow:hidden;margin-top:.4rem}
-.rate th,.rate td{padding:.6rem .7rem;border-bottom:1px solid var(--outline);text-align:center;white-space:nowrap}
-.rate tbody th{text-align:left;white-space:normal;font-weight:400}
-.rate thead th{background:var(--container);color:var(--on-container);font-size:.92rem}
-.rate thead th:first-child{width:42%;text-align:left}
-.rate td.was{color:var(--muted);font-size:.92rem}
-.rc{display:inline-grid;place-items:center;min-width:48px;min-height:48px;cursor:pointer;border-radius:50%}
-.rc:hover{box-shadow:inset 0 0 0 100vmax rgba(33,69,201,.08)}
-.rc input{width:1.3rem;height:1.3rem;accent-color:var(--primary);cursor:pointer}
+.ship{list-style:none;margin:.3rem 0 0;padding:0;display:grid;gap:.5rem}
+.ship li{background:var(--surface-2);border:1px solid var(--outline);border-radius:var(--r12);padding:.6rem .85rem}
+.ship b{display:block}
+.wpanel.one{grid-template-columns:1fr}
+.wcol h3{font-size:1rem;margin:0 0 .3rem}
 .mlwrap{display:grid;gap:1.25rem;margin-top:.4rem}
 @media (min-width:1200px){.mlwrap{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}.mlout{position:sticky;top:calc(var(--hh,60px) + 1rem)}}
 .madlib,.mlout{background:var(--surface);border:1px solid var(--outline);border-radius:var(--r16);padding:1rem 1.2rem}
@@ -537,7 +533,6 @@ const S=[
       </ul>
     </section>
   </div>`},
- {sec:"know",title:"Rate yourself",req:[{t:"conf",id:"conf"}],html:()=>`<h2>Rate yourself</h2><p class="lead">Before you start, how confident are you with each of these? There are no wrong answers. You'll rate them again at the end.</p>${rateHtml("conf",false)}`,init:el=>bindRate(el,"conf")},
  {sec:"know",title:"Which first message?",req:[{t:"dec",id:"first"}],html:()=>firstHtml(),init:el=>bindDecisions(el,{first:FIRST})},
  {sec:"see",title:"Who does what",html:()=>whoHtml(),init:el=>initWho(el)},
  {sec:"see",title:"What Claude needs to start",html:()=>kickoffDemo()},
@@ -545,7 +540,7 @@ const S=[
  {sec:"see",title:"Dev's sprint reviews",req:[{t:"dec",id:"devbeta"}],html:()=>devSprintsHtml(),init:el=>bindDecisions(el,{devbeta:DEVBETA})},
  {sec:"turn",title:"The build studio",wide:true,req:[0,1,2,3,4].map(n=>({t:"lvl",n})),html:()=>studio(),init:el=>initStudio(el)},
  {sec:"yours",title:"Your kickoff template",html:()=>templateHtml(),init:el=>initTemplate(el)},
- {sec:"yours",title:"Rate yourself again",req:[{t:"conf",id:"conf2"}],html:()=>`<h2>Rate yourself again</h2><p class="lead">Rate the same five skills now. Your first ratings are beside them.</p>${rateHtml("conf2",true)}`,init:el=>bindRate(el,"conf2")},
+ {sec:"yours",title:"Your own redo",req:[{t:"redo"}],html:()=>redoHtml(),init:el=>initRedo(el)},
  {sec:"yours",title:"Your next course",html:()=>nextHtml(),init:el=>{ const t=el.querySelector("#plan"); t.addEventListener("input",()=>{ store.plan=t.value; try{ localStorage.setItem(KEY,JSON.stringify(store)); }catch(e){} }); }}
 ];
 
@@ -582,14 +577,44 @@ function bindDecisions(el,specs,onDone){
   }));
 }
 
-/* ---------------- Ratings (before and after) ---------------- */
-const TOPICS=[["kick","Write a kickoff Claude can build a course from"],["intake","Answer an intake proposal well"],["judge","Know what to judge at each sprint"],["fb","Give specific, useful feedback"],["ship","Know when a course goes to Parta or the LMS"]];
-const SCALE=["Not yet","Getting there","Confident"];
-function rateHtml(set,compare){
-  const r=store[set]||{}, b=store.conf||{};
-  return `<table class="rate"><caption class="sr">Rate yourself on each skill</caption><thead><tr><th scope="col">Skill</th>${compare?`<th scope="col">Before</th>`:""}${SCALE.map(x=>`<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${TOPICS.map(([k,l])=>`<tr><th scope="row">${l}</th>${compare?`<td class="was">${b[k]!=null?SCALE[b[k]]:"—"}</td>`:""}${SCALE.map((x,i)=>`<td><label class="rc"><input type="radio" name="${set}-${k}" value="${i}" ${r[k]===i?"checked":""}><span class="sr">${x}</span></label></td>`).join("")}</tr>`).join("")}</tbody></table>`;
+/* ---------------- Your own redo (reflection) ---------------- */
+const REDO=[
+ {slip:"The first message left out who the course was for, or what goes wrong, so Claude had to guess.",move:"Send the seven things. Your kickoff template has them all.",where:"Build studio, Level 1"},
+ {slip:"A quick \"looks good\" to an intake proposal nobody read closely, like Maya's.",move:"Check the audience and objectives against the real problem, and ask whether a course is even the fix.",where:"Build studio, Level 2"},
+ {slip:"The review was about colors and wording, and nobody asked whether it was the right activity.",move:"Judge the direction: is this activity the real mistake people make?",where:"Build studio, Level 3"},
+ {slip:"Feedback like \"it doesn't pop\" that had to be guessed at, sometimes twice.",move:"Say where, what you saw, what you expected and why it matters.",where:"Build studio, Level 4"},
+ {slip:"Big changes came up late, or no real learner tried it before launch.",move:"Test with three to five real learners and fix what gets in their way.",where:"Dev's sprint reviews, beta"},
+ {slip:"An extra packaging or review round nobody needed, or a redesign right before launch.",move:"Ship it the way learners will open it: a link, or a SCORM package only for an LMS.",where:"Dev's sprint reviews (gold) and Level 5"}
+];
+function redoPanel(i){
+  if(i==null) return "";
+  if(i===6) return `<div class="wpanel one"><div class="wcol"><h3>Start clean</h3><p>No redo yet? Keep it that way: send your first kickoff from the template, and read the intake proposal closely before you say yes.</p></div></div>`;
+  const R=REDO[i], S0=STOPS[i];
+  return `<div class="wpanel"><div class="wcol"><h3>What often goes wrong here</h3><p>${R.slip}</p></div>
+    <div class="wcol"><h3>The move that prevents it</h3><p>${R.move}</p><p class="small muted" style="margin:.4rem 0 0">You practiced it in: ${R.where}.</p></div>
+    <div class="wcol"><h3>Cost to fix it there</h3><div class="cmeter" aria-hidden="true">${[1,2,3,4,5].map(n=>`<span class="${n<=S0.cost?"on":""}"></span>`).join("")}</div><p>${S0.costT}</p></div></div>`;
 }
-function bindRate(el,set){ el.querySelectorAll(`input[name^="${set}-"]`).forEach(x=>x.addEventListener("change",()=>{ store[set]=store[set]||{}; store[set][x.name.slice(set.length+1)]=+x.value; save(); })); }
+function redoHtml(){
+  const i=store.redo;
+  return `<h2>Your own redo</h2>
+  <p class="lead">Think of a course you built or reviewed that went back for changes it shouldn't have needed. Where on the route did the trouble start?</p>
+  <div class="wdw">
+    <div class="wmap" id="rmap">${routeSvg(i!=null&&i<6?i:0)}</div>
+    <div class="stops" role="group" aria-label="Where the trouble started">${STOPS.map((s,k)=>`<button type="button" class="stop" data-redo="${k}" aria-pressed="${i===k}">${s.n}</button>`).join("")}<button type="button" class="stop" data-redo="6" aria-pressed="${i===6}">No redo yet</button></div>
+    <div id="rpanel" aria-live="polite">${redoPanel(i)}</div>
+  </div>
+  <div class="panel" style="margin-top:1.25rem"><label for="redo-note"><b>If you could do it again, what would you say, and when?</b> <span class="muted">(optional)</span></label>
+    <textarea id="redo-note" rows="3" class="plan" style="margin-top:.4rem">${esc(store.redoNote||"")}</textarea>
+    <p class="small muted" style="margin:.3rem 0 0">Saved in this browser only.</p></div>`;
+}
+function initRedo(el){
+  el.querySelectorAll("[data-redo]").forEach(b=>b.addEventListener("click",()=>{
+    const i=+b.dataset.redo; store.redo=i; save();
+    el.querySelector("#rmap").innerHTML=routeSvg(i<6?i:0); el.querySelector("#rpanel").innerHTML=redoPanel(i);
+    el.querySelectorAll("[data-redo]").forEach(x=>x.setAttribute("aria-pressed",String(+x.dataset.redo===i)));
+  }));
+  const t=el.querySelector("#redo-note"); t.addEventListener("input",()=>{ store.redoNote=t.value; try{ localStorage.setItem(KEY,JSON.stringify(store)); }catch(e){} });
+}
 
 /* ---------------- Which first message? ---------------- */
 const FIRST={
@@ -676,7 +701,7 @@ const DEVBETA={
 };
 function devSprintsHtml(){
   return `<h2>Dev's sprint reviews</h2>
-  <p class="lead">Each build asks Dev a different question. Watch how Dev reviews the first two, then make the call on the third.</p>
+  <p class="lead">Each build asks Dev a different question. Watch how Dev reviews the first two, make the call on the third, then see how Dev ships it.</p>
   <div class="sprints">
    <section class="sp"><h3>Prototype: is the direction right?</h3>
      <p class="pl">What Dev sees</p><p>A clinic-teal look, the outline, and the core activity: dragging packs onto a sterilizer tray, with the load chart beside it.</p>
@@ -687,6 +712,16 @@ function devSprintsHtml(){
      <ul class="fbparts"><li><span class="tag">Where</span>Case 3, the indicator strip.</li><li><span class="tag">What I saw</span>A failed pack's strip turns dark.</li><li><span class="tag">What I expected</span>The manual says a failed strip stays light.</li><li><span class="tag">Why it matters</span>Assistants would learn the wrong signal and pass a bad pack.</li></ul>
      <p class="small muted" style="margin:0">Open the Feedback tab in the Toolbox to see the pattern.</p></section>
    <section class="sp you"><h3>Beta: your call</h3>${decisionHtml("devbeta",DEVBETA)}</section>
+   <section class="sp you"><h3>Gold: how does it ship?</h3>
+     <div class="two"><div>
+       <p class="pl">What Dev knows</p><p>Bright Smile's clinics track required training in their learning management system (LMS), so this course has to record who finished it.</p>
+       <p class="pl">What Dev thinks</p><p>"While it was changing, we reviewed it by link: on the artifact page, and in Parta for the clinic managers. Now it's final, so it goes in as a package."</p>
+       <p class="pl">Dev's message</p><div class="bubble plain"><p>Approved for gold. Please turn the activity locks on, then package it for our LMS. Completion should count only when they select Finish.</p></div></div>
+      <div><p class="pl">Where a course goes</p>
+       <ul class="ship">
+        <li><b>Still changing</b><span>Review on the artifact page. If the client works in Parta, Parta embeds the course by link. No packaging yet.</span></li>
+        <li><b>Final, with an LMS</b><span>At gold, Parta packages the course as SCORM, so the LMS can launch it and record completion.</span></li>
+        <li><b>Final, no LMS</b><span>Share the link. A package would have nowhere to go.</span></li></ul></div></div></section>
   </div>`;
 }
 
@@ -1115,17 +1150,17 @@ function bindModel(el){
 }
 
 /* ---------------- State ---------------- */
-const KEY="sprintstudio-build-with-claude-v5";
+const KEY="sprintstudio-build-with-claude-v6";
 let store;
 function fresh(){ return {i:0,visited:{},sim:null,settings:{fs:"100",spacing:false,motion:false}}; }
 try{ store=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||"{}")); }catch(e){ store=fresh(); }
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(store)); }catch(e){} if(typeof refreshGate==="function") refreshGate(); }
 
 /* ---------------- Gating ---------------- */
-const MSG={lvl:"finish the build studio levels",conf:"rate yourself on every skill",dec:"answer the question on this page"};
+const MSG={lvl:"finish the build studio levels",redo:"choose where your redo started, or No redo yet",dec:"answer the question on this page"};
 function reqDone(r){
   if(r.t==="lvl") return !!(store.sim&&store.sim.solved[r.n]);
-  if(r.t==="conf") return TOPICS.every(([k])=>(store[r.id]||{})[k]!=null);
+  if(r.t==="redo") return store.redo!=null;
   if(r.t==="dec") return !!(store.dec&&store.dec[r.id]&&store.dec[r.id].done);
   return true;
 }
@@ -1190,7 +1225,7 @@ function go(i,focus){
 $back.addEventListener("click",()=>go(store.i-1));
 $next.addEventListener("click",()=>{
   const left=unmet(store.i);
-  if(left.length){ const g=document.getElementById("gate"); g.className="gate warn"; g.textContent=gateMsg(left); const t=$screen.querySelector("#prompt, .dec input, .rate input"); if(t){ t.scrollIntoView({block:"center"}); t.focus({preventScroll:true}); } return; }
+  if(left.length){ const g=document.getElementById("gate"); g.className="gate warn"; g.textContent=gateMsg(left); const t=$screen.querySelector("#prompt, .dec input"); if(t){ t.scrollIntoView({block:"center"}); t.focus({preventScroll:true}); } return; }
   if(store.i<S.length-1) go(store.i+1); else finishCourse();
 });
 function reduceMotion(){ return document.body.classList.contains("reduce-motion")||matchMedia("(prefers-reduced-motion: reduce)").matches; }

@@ -10,7 +10,7 @@
 
 | Course | Folder | Status | Test link (private) |
 |---|---|---|---|
-| Build an eCourse with Claude (~15–20 min) | [`courses/build-with-claude/`](courses/build-with-claude/index.html) | **Alpha** (Dec 9): all 11 pages and every activity in rough form. Review build: activity locks are off. Awaiting feedback. | https://claude.ai/artifact/GqPiPJeUBBJqNnswcKhXjv |
+| Build an eCourse with Claude (~15–20 min) | [`courses/build-with-claude/`](courses/build-with-claude/index.html) | **Alpha** (Dec 9): all 10 pages and every activity in rough form. Review build: activity locks are off. Awaiting feedback. | https://claude.ai/artifact/GqPiPJeUBBJqNnswcKhXjv |
 
 ## Intake decisions (confirmed Dec 9)
 
@@ -22,7 +22,7 @@
   3. Decide what each sprint (prototype, alpha, beta, gold) should cover, and what to judge at each one.
   4. Turn a reaction to a build into specific, actionable feedback.
   5. Know when to move from artifact review to Parta, and when SCORM packaging is worth doing.
-- **Scope and length:** About 15–20 minutes, 11 pages. Parta and SCORM stay at the decision level (when and why), not click-by-click.
+- **Scope and length:** About 15–20 minutes, 10 pages. Parta and SCORM stay at the decision level (when and why), not click-by-click.
 - **Design:** Merrill's First Principles. The problem is Maya's course, which took four builds. The conceptual model is "You bring what's different; the workspace brings the rest," mapped onto the route kickoff → intake → prototype → alpha → beta → gold. The worked example (Dev) shows a kickoff, an intake reply and sprint reviews, with guidance that fades.
 - **Scenario rules (design, for Claude):** every scenario in the course follows the scenario-based branching rules in `CLAUDE.md`: begin with the end in mind, a clear purpose, the 3 C's (challenge, choice, consequence), and show, don't tell. They're design rules for building the course, not content the learner is graded on.
 - **Demonstration before practice (Dec 9):** "What Claude needs to start" (See how it works) shows Dev's kickoff for a dental-clinic course, with its seven parts numbered (client and brand guide, project name, type and length, learning objectives, audience, the problem and its solution, source material) and matched to a list of what each part gives Claude. Two short panels follow: what to leave out, and what to do when you're not sure of a detail. It uses a different course from Priya's, so learners get the pattern without the answer. "Dev's kickoff and intake" became "Dev's intake."
@@ -33,8 +33,10 @@
   4. **Feedback (alpha):** Priya and Marco's reaction to the alpha; the learner picks the specific message (where, what I saw, what I expected, why it matters). Correct: A.
   5. **Ship it (alpha):** decide between artifact review, a Parta link embed and SCORM packaging. Correct: C.
   Each choice shows its consequence and feedback. Levels are chips above the studio; a "Go to level" button follows each solved level.
-- **"Sharpen the feedback" cut (alpha):** it repeated studio Level 4, which breaks the no-repeat rule, so the course is 11 pages.
-- **Other pages (alpha):** Rate yourself (five skills, before), Which first message? (a prediction between Maya's two messages, with Claude's reply to each), Who does what (an animated route: step through each sprint to see what you decide, what Claude does and the cost to change your mind), Dev's intake, Dev's sprint reviews (prototype and alpha modeled, beta is the learner's call; correct C), Your kickoff template, Rate yourself again (with the before ratings), Your next course (optional plan, sprint checklist, Finish).
+- **"Sharpen the feedback" cut (alpha):** it repeated studio Level 4, which breaks the no-repeat rule, so the course is 11 pages. Later cut to 10 when the self-ratings went (below).
+- **Ratings replaced (alpha feedback):** self-ratings before and after asked for self-report, not thinking. "Which first message?" already activates what learners know with a real prediction, so "Rate yourself" is cut. "Rate yourself again" became **Your own redo**: learners place a redo from their own past work on the route (or choose No redo yet), and see what often goes wrong there, the move that prevents it, where they practiced it, and the cost to fix it at that stop. An optional note asks what they'd say, and when, next time.
+- **Shipping taught before Level 5 (alpha feedback):** "Dev's sprint reviews" ends with a gold card. Dev's clinics have an LMS, so the course was reviewed by link (artifact page, Parta) while it changed and goes in as a SCORM package at gold. A "Where a course goes" list covers all three cases (still changing, final with an LMS, final with no LMS). Level 5 is the contrast: Priya has no LMS.
+- **Other pages (alpha):** Which first message? (a prediction between Maya's two messages, with Claude's reply to each), Who does what (an animated route: step through each sprint to see what you decide, what Claude does and the cost to change your mind), Dev's intake, Dev's sprint reviews (prototype and alpha modeled, beta is the learner's call; correct C), Your kickoff template, Your own redo, Your next course (optional plan, sprint checklist, Finish).
 - **Kickoff template (mad libs):** "Your kickoff template" turns the seven kickoff parts into a fill-in-the-blanks message: blanks inline, the message assembling live beside them, a Copy button (it selects the text if the browser blocks copying), Priya's example and Clear. Values save in the browser. The same template is in [`job-aids/kickoff-prompt.md`](job-aids/kickoff-prompt.md).
 - **Review mode:** `BUILD_STAGE` at the top of the script is `"alpha"`, so activity locks are off and the footer says so. Add `?locks=on` to the URL to test the gates. Set it to `"gold"` for the gold review and any LMS export.
 - **Look:** "Sprint Studio". Cobalt `#2145C9` (primary, white text), highlighter yellow `#FFD93D` (accent fill, dark text), pale cobalt `#E3E9FF` container with `#102266` text, studio grey `#F4F5F9` background, ink `#16181F`, green `#1E7A46` for correct, red `#B3261E` for errors. Space Grotesk for headings, Atkinson Hyperlegible for body text. The navigation is a vertical route rail on the left (from 840px), unlike the header stage map in Slow Pour.
@@ -46,14 +48,14 @@
 
 - **Job aid:** the kickoff template (in the course with a copy button, and in [`job-aids/kickoff-prompt.md`](job-aids/kickoff-prompt.md)) and the sprint checklist on "Your next course".
 - **Spaced practice:** use the template on a real course within a week; review the first prototype with the checklist.
-- **Measures:** confidence before and after, first-try results in the build studio, and (on the job) how many sprints it takes to reach an approved beta and how many intake rounds it takes.
+- **Measures:** first-try results in the build studio, and (on the job) how many sprints it takes to reach an approved beta and how many intake rounds it takes.
 
 ## Sprints
 
 | Sprint | Scope | Status |
 |---|---|---|
 | Prototype | Look and feel, outline of all 12 pages, the Start here page, the build studio with Level 1 (intro tour, toolbox, hints, worked solution after two tries). Other pages are placeholders that describe their planned content. | Built Dec 9. Feedback applied: Menu removed (reading options in the rail); Level 1 is a kickoff the learner writes, rated on whether Claude could build a quality course from it; the scenario rules are design rules for Claude (in `CLAUDE.md`); Priya speaks plainly and the designer's notes carry the project details. Feedback applied. |
-| Alpha | Every page and activity in rough form: studio levels 2–5, the five remaining content pages, the kickoff template (mad libs), the before and after ratings, Finish. Review mode with locks off. | Built Dec 9. Verified: review mode walks all 11 pages at 1366, 1920 and 2560 with no overflow or console errors; with `?locks=on` every gated page blocks until done, each wrong answer shows "Try again." and stays locked, every level solves with the intended answer, and Finish records completion. Awaiting feedback. |
+| Alpha | Every page and activity in rough form: studio levels 2–5, the remaining content pages, the kickoff template (mad libs), the Your own redo reflection, Finish. Review mode with locks off. | Built Dec 9. Verified: review mode walks all 10 pages at 1366, 1920 and 2560 with no overflow or console errors; with `?locks=on` every gated page blocks until done, each wrong answer shows "Try again." and stays locked, every level solves with the intended answer, and Finish records completion. Awaiting feedback. |
 | Beta | Feedback applied, full verification, rubric | Not started |
 | Gold | Final polish | Not started |
 
