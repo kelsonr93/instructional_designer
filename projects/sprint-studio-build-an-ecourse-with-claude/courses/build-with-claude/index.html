@@ -540,7 +540,7 @@ body.reduce-motion .loop{stroke-dashoffset:0}
         <dt>CLAUDE.md</dt><dd>A file of instructions Claude reads at the start of every chat in a project. This course assumes one with instructional design context built in.</dd>
         <dt>Workspace</dt><dd>The project you chat with Claude in. Its house rules (in CLAUDE.md) tell Claude how every course is built, so your messages only need what's different.</dd>
         <dt>Prototype, alpha, beta, gold</dt><dd>Names you may hear for builds: prototype (a first look), alpha (every page, rough), beta (ready to try with learners) and gold (final). Not every project needs all four.</dd>
-        <dt>Learning objectives</dt><dd>What learners can do by the end, said as actions ("load the sterilizer to the chart"), not "understand."</dd>
+        <dt>Learning objectives</dt><dd>What learners can do by the end, said as actions ("check a bill's security features"), not "understand."</dd>
         <dt>HTML eCourse</dt><dd>A course built as a web page. "Single-file" means one file holds everything, so it opens in any browser.</dd>
         <dt>LMS</dt><dd>Learning management system: where an organization assigns training and records who finished it.</dd>
         <dt>Activity locks</dt><dd>Next stays locked until a learner finishes the page's activity. They're off while you review earlier builds, so you can move freely, and on for the final review.</dd>
@@ -658,25 +658,25 @@ function bindDecisions(el,specs,onDone){
 
 /* ---------------- One round with Claude (animated demonstration) ---------------- */
 const ROUND=[
- {cap:"Before you type anything, the workspace is already set up. Its house rules tell Claude how every course is built, and Claude reads them at the start of every chat.",
+ {cap:"Before Dev types anything, the workspace is already set up. Its house rules tell Claude how every course is built, and Claude reads them at the start of every chat.",
   el:`<div class="rules-card"><b>House rules Claude reads every time</b><ul><li>Plan first: propose a plan, and build nothing until you agree</li><li>Build in rounds, with a private test link after each one</li><li>Practice built on real decisions, not quizzes on facts</li><li>Works with a keyboard and screen readers</li></ul></div>`},
- {cap:"You start a new chat and send your kickoff message: only what's different about this project.",
-  el:`<div class="cm you"><span class="av" aria-hidden="true" style="background:var(--ink)">Y</span><div class="bubble plain"><p>Hi Claude, I'd like to start a new project. The client is Harbor Lane Bikes…</p></div></div>`},
- {cap:"Claude doesn't build yet. It replies with a plan, called the intake proposal, and waits for you.",
-  el:`<div class="cm"><span class="av" aria-hidden="true">C</span><div class="bubble"><p>Here's my plan. <b>Audience:</b> new mechanics. <b>Objectives:</b> … <b>Need check:</b> a counter card might help too. Does this match what you need?</p></div></div>`},
- {cap:"You read the plan closely and answer it in plain words: what's right, and what to change.",
-  el:`<div class="cm you"><span class="av" aria-hidden="true" style="background:var(--ink)">Y</span><div class="bubble plain"><p>Close. They already know the parts, so focus on keeping to the check when customers push back.</p></div></div>`},
- {cap:"Claude builds the first version and sends a link to a private test page. Only you can open it until you share it.",
-  el:`<div class="cm"><span class="av" aria-hidden="true">C</span><div class="bubble"><p>The first build is ready. Try it here:</p><div class="linkcard"><span class="ico" style="--m:var(--i-dot)" aria-hidden="true"></span><span><b>New-tech safety check</b><br><span class="small">Private test page</span></span></div></div></div>`},
- {cap:"You open the link and go through the course the way a learner would. Then you reply in the chat with what to change.",
-  el:`<div class="cm you"><span class="av" aria-hidden="true" style="background:var(--ink)">Y</span><div class="bubble plain"><p>The direction works. One change: in every case the customer agrees at once. Add some who push back.</p></div></div>`},
+ {cap:"Dev starts a new chat and sends a kickoff message: only what's different about this project.",
+  el:`<div class="cm you"><span class="av" aria-hidden="true" style="background:var(--ink)">D</span><div class="bubble plain"><p>Hi Claude, I'd like to start a new project. The client is Lakeside Community Bank…</p></div></div>`},
+ {cap:"Claude doesn't build yet. It replies with a plan, called the intake proposal, and waits for Dev.",
+  el:`<div class="cm"><span class="av" aria-hidden="true">C</span><div class="bubble"><p>Here's my plan. <b>Audience:</b> new tellers. <b>Objectives:</b> … <b>Need check:</b> a "Feel, tilt, look" card at each teller window might help too. Does this match what you need?</p></div></div>`},
+ {cap:"Dev reads the plan closely and answers it in plain words: what's right, and what to change.",
+  el:`<div class="cm you"><span class="av" aria-hidden="true" style="background:var(--ink)">D</span><div class="bubble plain"><p>Yes to the card. One change: our drive-up tellers take cash too, so include the drive-up window.</p></div></div>`},
+ {cap:"Claude builds the first version and sends a link to a private test page. Only Dev can open it until it's shared.",
+  el:`<div class="cm"><span class="av" aria-hidden="true">C</span><div class="bubble"><p>The first build is ready. Try it here:</p><div class="linkcard"><span class="ico" style="--m:var(--i-dot)" aria-hidden="true"></span><span><b>Counterfeit bill checks</b><br><span class="small">Private test page</span></span></div></div></div>`},
+ {cap:"Dev opens the link and goes through the course the way a learner would, then replies in the chat with what to change.",
+  el:`<div class="cm you"><span class="av" aria-hidden="true" style="background:var(--ink)">D</span><div class="bubble plain"><p>The direction works. One change: every customer just walks away. Add some who argue when the teller keeps their bill.</p></div></div>`},
  {cap:"Claude makes the changes and updates the same link. That's one round. Some projects need one round, others several. Every round costs time, so make each message count.",
   el:`<div class="cm"><span class="av" aria-hidden="true">C</span><div class="bubble"><p>Done: two customers now push back. Same link as before. Shall I build the rest of the pages?</p></div></div>`}
 ];
 function roundHtml(){
   const n=store.round||0;
   return `<h2>Working with Claude</h2>
-  <p class="lead">New to Claude? Here's what working with it looks like. You chat in plain words, the same way you'd message a colleague who builds courses. Step through one round.</p>
+  <p class="lead">New to Claude? Here's what working with it looks like. You chat in plain words, the same way you'd message a colleague who builds courses. Step through one round of Dev's project: a short course that teaches new bank tellers to spot counterfeit bills.</p>
   <div class="round">
     <div class="chatstage" id="stage" aria-hidden="true">${ROUND.slice(0,n+1).map((s,i)=>`<div class="step in" data-i="${i}">${s.el}</div>`).join("")}</div>
     <div class="rside">
@@ -684,7 +684,7 @@ function roundHtml(){
       <p id="rcap" class="rcap" aria-live="polite">${ROUND[n].cap}</p>
       <div class="sr" id="rsr">${ROUND.slice(0,n+1).map(s=>s.el.replace(/<[^>]+>/g," ")).join(" ")}</div>
       <div class="btn-row"><button class="btn secondary" type="button" id="rback" ${n===0?'aria-disabled="true"':""}>Back a step</button><button class="btn primary" type="button" id="rnext">${n>=ROUND.length-1?"Start over":"Next step"}</button></div>
-      <div class="tip"><b>Good to know</b><ul><li>You make the calls. Claude does the building.</li><li>Ask Claude anything, any time: "What should I look for in this build?" or "Why do you suggest a counter card?"</li><li>If you're unsure, say so. Claude suggests options.</li></ul></div>
+      <div class="tip"><b>Good to know</b><ul><li>You make the calls. Claude does the building.</li><li>Ask Claude anything, any time: "What should I look for in this build?" or "Why do you suggest a window card?"</li><li>If you're unsure, say so. Claude suggests options.</li></ul></div>
     </div>
   </div>`;
 }
@@ -794,11 +794,11 @@ function initWho(el){
 
 /* ---------------- Dev's sprint reviews (fading guidance) ---------------- */
 const DEVBETA={
- q:"Three assistants tried the finished draft. All passed, in about 18 minutes. One said dragging packs onto the tray was hard on the clinic's touchscreen. What's Dev's call?",
+ q:"Three new tellers tried the finished draft. All passed, in about 15 minutes. One said tilting the bill was hard with the mouse on the teller workstation. What's Dev's call?",
  opts:[
-  {t:"Ship it. One complaint isn't a pattern.",ok:false,cons:"The course goes live, and every clinic uses that touchscreen.",fb:"The complaint is about the equipment every learner will use, so it will hit everyone. Testing with learners is how you catch exactly this."},
-  {t:"Go back and redesign the tray activity from scratch.",ok:false,cons:"A rebuild of the course's best activity, a week before launch.",fb:"The activity works: all three passed. Only the touch controls need fixing, so a redesign throws away good work."},
-  {t:"Fix the touch dragging first, since every clinic has that screen. Then launch it.",ok:true,cons:"Claude adds bigger drop targets and tap-to-place. A quick retest on the touchscreen, then launch.",fb:"It's a small, specific fix that affects every learner. Fixing it now is cheap; after launch it isn't."}
+  {t:"Ship it. One complaint isn't a pattern.",ok:false,cons:"The course goes live, and every teller uses that workstation.",fb:"The complaint is about the equipment every learner will use, so it will hit everyone. Testing with learners is how you catch exactly this."},
+  {t:"Go back and redesign the bill check from scratch.",ok:false,cons:"A rebuild of the course's best activity, a week before launch.",fb:"The activity works: all three passed. Only the tilt control needs fixing, so a redesign throws away good work."},
+  {t:"Fix the tilt control first, since every teller has that workstation. Then launch it.",ok:true,cons:"Claude adds a Tilt button and arrow-key control. A quick retest at a teller workstation, then launch.",fb:"It's a small, specific fix that affects every learner. Fixing it now is cheap; after launch it isn't."}
  ]
 };
 /* ---------------- Dev's project (worked example, intake to launch) ---------------- */
@@ -808,19 +808,19 @@ function devProjectHtml(){
   <ol class="dsteps">
    <li class="dstep"><h3>1. The plan</h3>
      <div class="two"><figure class="mcard"><figcaption><span class="av" aria-hidden="true">C</span>Claude's plan</figcaption><div class="bubble">
-       <p><b>Objectives:</b> load the sterilizer to the chart, read the strips and act on a failed one, and clean and pack instruments.</p>
-       <p><b>Need check:</b> a load-chart sticker on the sterilizer door might fix much of the overloading. I'd pair a short course with it.</p></div></figure>
-      <figure class="mcard"><figcaption><span class="av" aria-hidden="true" style="background:var(--ink)">D</span>Dev's reply</figcaption><div class="bubble plain"><p>Yes to the sticker. One change: we have two sterilizer models, so include both. Go ahead.</p></div>
+       <p><b>Objectives:</b> check every $50 and $100 three ways (feel, tilt, look), and handle a bill that fails a check by the procedure.</p>
+       <p><b>Need check:</b> a small "Feel, tilt, look" card at each teller window might catch a lot on its own. I'd pair a short course with it.</p></div></figure>
+      <figure class="mcard"><figcaption><span class="av" aria-hidden="true" style="background:var(--ink)">D</span>Dev's reply</figcaption><div class="bubble plain"><p>Yes to the card. One change: our drive-up tellers take cash too, so include the drive-up window. Go ahead.</p></div>
        <p class="why"><b>Why it works:</b> Dev checked the plan against the real problem, said yes to a cheaper fix, and caught the one thing missing.</p></figure></div></li>
    <li class="dstep"><h3>2. First look: is the direction right?</h3>
-     <div class="bubble plain"><p>The tray activity is exactly the skill. Go ahead and build the rest.</p></div>
-     <p class="why"><b>Why it works:</b> Dev judged the direction, not the colors. "I'd pick a different teal" can wait.</p></li>
+     <div class="bubble plain"><p>The direction works: checking bills at the window is exactly the skill. One change: every customer just walks away. Add some who argue when the teller keeps their bill.</p></div>
+     <p class="why"><b>Why it works:</b> Dev judged the direction, not the colors ("I'd pick a different green" can wait), and named the one change that matters.</p></li>
    <li class="dstep"><h3>3. Every page: is the content right?</h3>
-     <ul class="fbparts"><li><span class="tag">Where</span>Case 3, the indicator strip.</li><li><span class="tag">What I saw</span>A failed pack's strip turns dark.</li><li><span class="tag">What I expected</span>The manual says a failed strip stays light.</li><li><span class="tag">Why it matters</span>Assistants would pass a bad pack.</li></ul>
+     <ul class="fbparts"><li><span class="tag">Where</span>Case 4, the $50 bill.</li><li><span class="tag">What I saw</span>It says the security thread glows red under UV light.</li><li><span class="tag">What I expected</span>Our guide says a $50's thread glows yellow.</li><li><span class="tag">Why it matters</span>Tellers with a UV light would doubt good bills.</li></ul>
      <p class="why"><b>Why it works:</b> Claude can fix it in one round, with nothing to guess.</p></li>
    <li class="dstep you"><h3>4. Tried with learners: your call</h3>${decisionHtml("devbeta",DEVBETA)}</li>
    <li class="dstep"><h3>5. Launch</h3>
-     <p>Bright Smile's clinics record training in their learning management system (LMS), so Dev asks Claude to turn the activity locks on and package the course for it.</p>
+     <p>Lakeside records required training in its learning management system (LMS), so Dev asks Claude to turn the activity locks on and package the course for it.</p>
      <ul class="ship two"><li><b>Your organization has an LMS</b><span>Claude packages the course (as SCORM) so the LMS can launch it and record who finished.</span></li><li><b>No LMS</b><span>Share the link. A package would have nowhere to go.</span></li></ul></li>
   </ol>`;
 }
@@ -828,21 +828,21 @@ function devProjectHtml(){
 
 /* ---------------- Kickoff template (quick builder) ---------------- */
 const KF=[
- {id:"client",part:"Client",label:"Client",ph:"e.g. Harbor Lane Bikes"},
+ {id:"client",part:"Client",label:"Client",ph:"e.g. Lakeside Community Bank"},
  {id:"brand",part:"Client",label:"Brand comes from",sel:["a brand guide I'll attach","our brand settings in Parta","no brand yet, so please suggest a look"]},
- {id:"project",part:"Project name",label:"Project name",ph:"e.g. new-tech safety check"},
+ {id:"project",part:"Project name",label:"Project name",ph:"e.g. counterfeit bill checks"},
  {id:"type",part:"Type and length",label:"Type of course",ph:"e.g. single-file HTML eCourse",def:"single-file HTML eCourse"},
  {id:"mins",part:"Type and length",label:"Minutes",ph:"15",num:true},
- {id:"objectives",part:"Learning objectives",label:"By the end, learners can… (one per line)",ph:"run the 10-minute safety check on every bike\nkeep to it when a customer asks to skip it",area:2},
- {id:"who",part:"Audience",label:"Who takes it",ph:"e.g. new mechanics in their first month"},
- {id:"know",part:"Audience",label:"They already…",tag:"what they already know or can do",ph:"e.g. have fixed their own bikes, but never a customer's"},
- {id:"problem",part:"Problem and solution",label:"What goes wrong",ph:"e.g. they skip the check when a customer is in a hurry"},
- {id:"cost",part:"Problem and solution",label:"What it costs",ph:"e.g. a bike went out with worn brakes"},
- {id:"solution",part:"Problem and solution",label:"How it's solved, the right way",ph:"e.g. every bike gets the check; explain it's free and takes 10 minutes",area:2},
- {id:"source",part:"Source material",label:"The facts come from",tag:"source material",ph:"e.g. the attached checklist and Marco's notes"}
+ {id:"objectives",part:"Learning objectives",label:"By the end, learners can… (one per line)",ph:"check a $50 or $100 bill three ways\nhandle a bill that fails a check calmly",area:2},
+ {id:"who",part:"Audience",label:"Who takes it",ph:"e.g. new tellers in their first month"},
+ {id:"know",part:"Audience",label:"They already…",tag:"what they already know or can do",ph:"e.g. count cash fast, but haven't learned the security features"},
+ {id:"problem",part:"Problem and solution",label:"What goes wrong",ph:"e.g. they trust the counterfeit pen, which misses bleached bills"},
+ {id:"cost",part:"Problem and solution",label:"What it costs",ph:"e.g. six fake $100s last quarter"},
+ {id:"solution",part:"Problem and solution",label:"How it's solved, the right way",ph:"e.g. feel, tilt and look at every $50 and $100; keep a bill that fails, and call a supervisor",area:2},
+ {id:"source",part:"Source material",label:"The facts come from",tag:"source material",ph:"e.g. the Know Your Money guide and our procedure"}
 ];
 const KPARTS=["Client","Project name","Type and length","Learning objectives","Audience","Problem and solution","Source material"];
-const KF_EX={client:"Harbor Lane Bikes",brand:"no brand yet, so please suggest a look",project:"new-tech safety check",type:"single-file HTML eCourse",mins:"15",objectives:"run the 10-minute safety check on every bike\nkeep to it when a customer asks them to skip it",who:"new mechanics in their first month",know:"have fixed their own bikes, but never a customer's",problem:"new mechanics skip the check when a customer says \"just do the gears\"",cost:"a bike went out with worn brake pads, and the rider had a near miss",solution:"every bike gets the check; mechanics explain it takes 10 minutes and is free, and show the customer what they find",source:"the attached checklist and Marco's walkthrough notes"};
+const KF_EX={client:"Lakeside Community Bank",brand:"a brand guide I'll attach",project:"counterfeit bill checks",type:"single-file HTML eCourse",mins:"15",objectives:"check a $50 or $100 bill three ways: feel, tilt and look\nhandle a bill that fails a check calmly, by our procedure",who:"new tellers in their first month",know:"count cash fast and accurately, but haven't learned the security features",problem:"tellers rely on the counterfeit pen, which misses bleached bills",cost:"our branches took in six fake $100s last quarter, a $600 loss",solution:"check every $50 and $100 three ways (feel the raised printing, tilt for the color-shifting number, hold to the light for the watermark and thread); if one fails, keep the bill, stay calm and call a supervisor",source:"the attached Secret Service \"Know Your Money\" guide and our suspect-bill procedure"};
 function kfState(){ if(!store.kf) store.kf={v:{},edited:false,text:""}; return store.kf; }
 function kfVal(id){ const v=kfState().v, f=KF.find(x=>x.id===id); return v[id]!=null?v[id]:(f.def||(f.sel?f.sel[0]:"")); }
 function kfFilled(id){ return !!String(kfVal(id)).trim(); }
@@ -1021,17 +1021,17 @@ function nextHtml(){
 
 /* ---------------- Demonstration: a good kickoff ---------------- */
 const KO=[
- {k:"Client",t:"Client: Bright Smile Dental, eight clinics. Their brand guide is attached.",why:"Whose brand to use."},
- {k:"Project name",t:"Project name: instrument sterilization.",why:"So everything has one home."},
- {k:"Course type and length",t:"A single-file HTML eCourse, about 20 minutes.",why:"How big a build it is. A single-file HTML eCourse is one web page that holds the whole course."},
- {k:"Learning objectives",t:"Learning objectives: by the end, new assistants can clean and pack instruments for sterilizing, load the sterilizer without overfilling it, and read the indicator strips and know what to do when one fails.",why:"Claude builds practice around each one."},
- {k:"Audience",t:"Audience: new dental assistants in their first two weeks. Most learned this in school, but not on our equipment.",why:"So the course skips what they know."},
- {k:"The problem and its solution",t:"The problem: new assistants overload the sterilizer, so some packs don't get hot enough. Two failed spore tests this year each closed a room for a day. The solution: load packs in a single layer with a finger's width between them, following the manual's load chart, and check the strip on every pack before it goes back in the drawer.",why:"The problem shows whether a course is the fix; the solution is what the practice builds toward."},
- {k:"Source material",t:"Source: the attached sterilization procedure and the sterilizer manual.",why:"Every fact comes from here."}
+ {k:"Client",t:"Client: Lakeside Community Bank, twelve branches. Their brand guide is attached.",why:"Whose brand to use."},
+ {k:"Project name",t:"Project name: counterfeit bill checks.",why:"So everything has one home."},
+ {k:"Course type and length",t:"A single-file HTML eCourse, about 15 minutes.",why:"How big a build it is. A single-file HTML eCourse is one web page that holds the whole course."},
+ {k:"Learning objectives",t:"Learning objectives: by the end, new tellers can check a $50 or $100 bill three ways, and handle a bill that fails a check calmly, by our procedure.",why:"Claude builds practice around each one."},
+ {k:"Audience",t:"Audience: new tellers in their first month. They count cash fast and accurately, but haven't learned the security features.",why:"So the course skips what they know."},
+ {k:"The problem and its solution",t:"The problem: tellers rely on the counterfeit pen, which misses bleached bills (real bill paper reprinted as a $100). Last quarter our branches took in six fake $100s, a $600 loss. The solution: check every $50 and $100 three ways. Feel the raised printing, tilt it to see the number change color, and hold it to the light for the watermark and security thread. If a check fails, keep the bill, stay calm, and call your supervisor.",why:"The problem shows whether a course is the fix; the solution is what the practice builds toward."},
+ {k:"Source material",t:"Source: the attached Secret Service \"Know Your Money\" guide and our suspect-bill procedure.",why:"Every fact comes from here."}
 ];
 function kickoffDemo(){
   return `<h2>What Claude needs to start</h2>
-  <p class="lead">Dev builds courses for a group of dental clinics. Here's Dev's first message for a new one: seven short parts, and Claude starts planning without a single question back.</p>
+  <p class="lead">Here's Dev's whole first message for the counterfeit-bill course: seven short parts, and Claude starts planning without a single question back.</p>
   <figure class="ko-msg ko-one">
     <figcaption><span class="av" aria-hidden="true">D</span>Dev's kickoff message</figcaption>
     <div class="ko-body"><p>Hi Claude, I'd like to start a new project.</p>${KO.map((x,i)=>`<div class="ko-line"><span class="num" aria-hidden="true">${i+1}</span><span><span class="sr">Part ${i+1}, ${x.k}: </span>${x.t}<span class="ko-why">${x.why}</span></span></div>`).join("")}</div>
@@ -1045,7 +1045,7 @@ function kickoffDemo(){
 function esc(v){ return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])); }
 
 /* ---------------- State ---------------- */
-const KEY="sprintstudio-build-with-claude-v10";
+const KEY="sprintstudio-build-with-claude-v11";
 let store;
 function fresh(){ return {i:0,visited:{},sim:null,settings:{fs:"100",spacing:false,motion:false}}; }
 try{ store=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||"{}")); }catch(e){ store=fresh(); }

@@ -23,24 +23,24 @@ Source: **[source material]**.
 
 ---
 
-## Example (Harbor Lane Bikes)
+## Example (Lakeside Community Bank)
 
 Hi Claude, I'd like to start a new project.
 
-Client: Harbor Lane Bikes. The brand comes from no brand yet, so please suggest a look.
-Project name: new-tech safety check.
+Client: Lakeside Community Bank. The brand comes from a brand guide I'll attach.
+Project name: counterfeit bill checks.
 A single-file HTML eCourse, about 15 minutes.
 
 By the end, learners can:
-- run the 10-minute safety check on every bike
-- keep to it when a customer asks them to skip it
+- check a $50 or $100 bill three ways: feel, tilt and look
+- handle a bill that fails a check calmly, by our procedure
 
-Audience: new mechanics in their first month. They already have fixed their own bikes, but never a customer's.
+Audience: new tellers in their first month. They already count cash fast and accurately, but haven't learned the security features.
 
-The problem: new mechanics skip the check when a customer says "just do the gears". It costs us this: a bike went out with worn brake pads, and the rider had a near miss.
-The solution: every bike gets the check; mechanics explain it takes 10 minutes and is free, and show the customer what they find.
+The problem: tellers rely on the counterfeit pen, which misses bleached bills. It costs us this: our branches took in six fake $100s last quarter, a $600 loss.
+The solution: check every $50 and $100 three ways (feel the raised printing, tilt for the color-shifting number, hold to the light for the watermark and thread); if one fails, keep the bill, stay calm and call a supervisor.
 
-Source: the attached checklist and Marco's walkthrough notes.
+Source: the attached Secret Service "Know Your Money" guide and our suspect-bill procedure.
 
 ## Leave out
 
