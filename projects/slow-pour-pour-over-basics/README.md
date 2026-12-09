@@ -10,7 +10,7 @@
 
 | Course | Folder | Status | Test link (private) |
 |---|---|---|---|
-| Pour Over Basics eCourse (~15 min) | [`courses/pour-over-basics/`](courses/pour-over-basics/index.html) | Beta (sprint 3, Dec 9): animated brew demo, lighter activity load; verified with Playwright; ready for learner testing | https://claude.ai/artifact/BHeFUFejWXoiBrUjuVcNRY |
+| Pour Over Basics eCourse (~15 min) | [`courses/pour-over-basics/`](courses/pour-over-basics/index.html) | **Complete** (Dec 9). Closed after sprint 3 (animated brew demo, lighter activity load). The user accepted it as a test project; no gold or LMS packaging. | https://claude.ai/artifact/BHeFUFejWXoiBrUjuVcNRY |
 
 ## Intake decisions
 
@@ -60,7 +60,6 @@
 
 - [How to Make Pour Over Coffee: A Complete Step-by-Step Guide](https://brewingcoffees.com/how-to-make-pour-over-coffee/) (Brewing Coffees). Key facts are in [`source/notes.md`](source/notes.md). The course paraphrases the guide and credits it in "Learn more". No text or images are copied.
 
-## Open items
+## Status
 
-- Test with two or three home beginners: can they brew a 3:30–4:00 cup after the course?
-- Decide whether to add a Parta or LMS version.
+Complete (Dec 9, 2026). This was a test project for trying out the workflow. Its lessons are now in `CLAUDE.md`: sprint-style builds, a fresh design per course, header controls chosen per course, the Dewey principle, rich interactivity where it fits, and desktop-only testing. There are no open items.
