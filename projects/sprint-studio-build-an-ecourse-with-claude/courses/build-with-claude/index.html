@@ -363,7 +363,7 @@ body.reduce-motion .loop{stroke-dashoffset:0}
         <li><b>Client</b>, and where its brand comes from (a brand guide, or brand settings in Parta)</li>
         <li><b>Project name</b> (it names the project folder)</li>
         <li><b>Course type and length</b></li>
-        <li><b>Topic</b>: what the course teaches</li>
+        <li><b>Learning objectives</b>: what learners should be able to do by the end (or the topic, if you don't have objectives yet)</li>
         <li><b>Audience</b>: who takes it and what they already know</li>
         <li><b>Source material</b>: where the facts come from</li>
       </ul>
@@ -483,7 +483,7 @@ const KO=[
  {k:"Client",t:"Client: Bright Smile Dental, eight clinics. Their brand guide is attached.",why:"Whose brand to use, and where to find it."},
  {k:"Project name",t:"Project name: instrument sterilization.",why:"It names the project folder, so everything has one home."},
  {k:"Course type and length",t:"A single-file HTML eCourse, about 20 minutes.",why:"Sets the size of the build and how many activities fit."},
- {k:"Topic",t:"Topic: cleaning, packing and sterilizing instruments between patients, and reading the indicator strips.",why:"What the course teaches, and where it stops."},
+ {k:"Learning objectives",t:"Learning objectives: by the end, new assistants can clean and pack instruments for sterilizing, load the sterilizer without overfilling it, and read the indicator strips and know what to do when one fails.",why:"What learners should be able to do by the end. Claude builds practice around each one, and refines them with you at intake."},
  {k:"Audience",t:"Audience: new dental assistants in their first two weeks. Most learned this in school, but not on our equipment.",why:"Who they are and what they already know, so the course skips the basics and practices what's new."},
  {k:"The job problem",t:"The problem: new assistants overload the sterilizer, so some packs don't get hot enough. Two failed spore tests this year each closed a room for a day.",why:"What goes wrong and what it costs. It lets Claude check whether a course is the right fix, and build practice around the real mistake."},
  {k:"Source material",t:"Source: the attached sterilization procedure and the sterilizer manual.",why:"Every fact in the course comes from here, not from memory."}
@@ -519,7 +519,7 @@ const RULES=[
  {id:"client",n:"Client",q:"Does it name the client, and say where the brand comes from (a brand guide or Parta brand settings)?"},
  {id:"name",n:"Project name",q:"Does it give the project a name for its folder?"},
  {id:"type",n:"Course type and length",q:"Does it say what kind of course, and about how long?"},
- {id:"topic",n:"Topic",q:"Does it say exactly what the course teaches?"},
+ {id:"topic",n:"Learning objectives or topic",q:"Does it say what learners should be able to do by the end, or at least exactly what the course teaches?"},
  {id:"audience",n:"Audience",q:"Does it say who takes the course and what they already know?"},
  {id:"source",n:"Source material",q:"Does it say where the facts come from?"},
  {id:"problem",n:"The job problem",q:"Does it say what goes wrong on the job and what that costs?"},
@@ -543,7 +543,7 @@ const HEUR={
  client:/harbor lane/i,
  name:/new-tech safety check|project name/i,
  type:/(html|e-?course|online course|e-?learning)[\s\S]{0,80}\d+\s*min|\d+\s*min[\s\S]{0,80}(html|e-?course|online course|e-?learning)/i,
- topic:/(10|ten)-minute|brakes|safety check (on|for|of)/i,
+ topic:/objective|able to|(10|ten)-minute|brakes|safety check (on|for|of)/i,
  audience:/new (service )?(techs|mechanics)|first month/i,
  source:/checklist|marco|attached|source/i,
  problem:/skip|near miss|worn|came back|comeback/i
@@ -553,7 +553,7 @@ const HINT2={
  client:"Who's the client, and is there a Parta brand to pull? Your notes answer both.",
  name:"What will the project be called? It's in your notes.",
  type:"What kind of course, and how long? Your notes say what you agreed with Priya.",
- topic:"What exactly does the course teach? Priya lists what the check covers.",
+ topic:"What should new mechanics be able to do by the end? Priya lists what the check covers.",
  audience:"Who takes the course, and what can they already do? Priya says both.",
  source:"What should every fact in the course come from? Priya attached two things.",
  problem:"What goes wrong today, and what did it cost last spring? It lets Claude check whether a course is the right fix and build realistic practice.",
@@ -565,7 +565,7 @@ Client: Harbor Lane Bikes, three bike shops. There's no Parta company, so no bra
 Project name: new-tech safety check.
 A single-file HTML eCourse, about 15 minutes. Priya would like it soon (she mentioned Friday).
 
-Topic: the 10-minute safety check on every bike that comes in for service: brakes, tires, wheel quick releases, steering and chain.
+Learning objectives: by the end, new mechanics can run the 10-minute safety check on every bike that comes in for service (brakes, tires, wheel quick releases, steering and chain), and keep to it when a customer asks them to skip it.
 Audience: new mechanics in their first month. Most have fixed their own bikes, but never a customer's.
 
 The problem: when a customer says "just do the gears," new mechanics skip the check. Last spring a bike went out with the brake pads worn to the metal, and the rider came back after a near miss.
