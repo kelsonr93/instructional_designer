@@ -172,12 +172,6 @@ dl.gloss dd{margin:.1rem 0 0}
 .callout{background:var(--accent);color:var(--on-accent);border-radius:var(--r16);padding:1rem 1.2rem;margin-top:1.25rem;font-size:1.05rem}
 .callout b{font-family:"Space Grotesk",Arial,sans-serif}
 
-/* ---------- Placeholder pages (prototype only) ---------- */
-.planned{border:2px dashed var(--outline-strong);border-radius:var(--r16);background:var(--surface);padding:1.25rem 1.4rem;max-width:52rem}
-.planned .badge{display:inline-block;background:var(--container);color:var(--on-container);font-weight:700;font-size:.85rem;border-radius:999px;padding:.15rem .75rem;margin-bottom:.6rem}
-.planned ul{margin:.3rem 0 0;padding-left:1.2rem}
-.planned li{margin:.35rem 0}
-
 /* ---------- Build studio ---------- */
 .levels{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:.2rem 0 1rem;padding:0}
 .levels li{display:flex;align-items:center;gap:.5rem;background:var(--surface);border:1px solid var(--outline);border-radius:999px;padding:.35rem .9rem .35rem .4rem;font-size:.9rem;color:var(--muted)}
@@ -562,9 +556,6 @@ body.reduce-motion .loop{stroke-dashoffset:0}
 /* ---------------- Course pages ---------------- */
 const SECTIONS={start:"Start here",know:"What you already know",see:"See how it works",yours:"Make it yours"};
 
-function planned(items,obj){
-  return `<div class="planned"><span class="badge">Planned for alpha</span><p>This page isn't built yet. In the alpha it will have:</p><ul>${items.map(x=>`<li>${x}</li>`).join("")}</ul>${obj?`<p class="small muted" style="margin:.8rem 0 0">Practices objective ${obj}.</p>`:""}</div>`;
-}
 
 const ROUTE_SVG=`<svg viewBox="0 0 1000 235" role="img" aria-labelledby="map-t map-d">
 <title id="map-t">Maya's route from kickoff to ship</title>
@@ -623,11 +614,11 @@ const S=[
  {sec:"yours",title:"Your next course",html:()=>nextHtml(),init:el=>{ const t=el.querySelector("#plan"); t.addEventListener("input",()=>{ store.plan=t.value; try{ localStorage.setItem(KEY,JSON.stringify(store)); }catch(e){} }); }}
 ];
 
-/* ---------------- Alpha pages ---------------- */
+/* ---------------- Course pages ---------------- */
 /* ---------------- Review mode ---------------- */
 /* Activity locks run only in gold builds. In prototype, alpha and beta builds every page and level is open for review.
    Set BUILD_STAGE to "gold" for the final review before shipping. ?locks=on forces locks for testing. */
-const BUILD_STAGE="alpha";
+const BUILD_STAGE="gold";
 const LOCKS=BUILD_STAGE==="gold"||/[?&]locks=on/.test(location.search);
 
 /* ---------------- Shared: one-decision activity ---------------- */
@@ -1045,7 +1036,7 @@ function kickoffDemo(){
 function esc(v){ return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])); }
 
 /* ---------------- State ---------------- */
-const KEY="sprintstudio-build-with-claude-v11";
+const KEY="sprintstudio-build-with-claude-gold";
 let store;
 function fresh(){ return {i:0,visited:{},sim:null,settings:{fs:"100",spacing:false,motion:false}}; }
 try{ store=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||"{}")); }catch(e){ store=fresh(); }
