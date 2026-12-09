@@ -20,6 +20,7 @@ tools/
 
 - When a new project starts, create its folder and README before you build anything.
 - When you add a course to an existing project, add a folder under `courses/` and a row in the project README.
+- When the user marks a project complete, merge its branch into the default branch: open a pull request and merge it.
 - Use lowercase, hyphenated folder names.
 
 ## Workflow
