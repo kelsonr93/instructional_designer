@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pour Over Basics | Slow Pour</title>
+<meta name="claude:search" content="A 20-minute interactive eCourse that teaches home beginners to brew pour over coffee at a 1:15 ratio. Learners work through extraction basics, a worked example, a five-level brew simulator with grind, temperature, bloom and pour controls, and troubleshooting scenarios. Warm espresso-and-crema styling with drawn illustrations of drippers and kettles. A barista training module or coffee brewing tutorial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+/* ---------- Slow Pour brand, mapped to Material 3 color roles ---------- */
+:root{
+  --primary:#6B3E26; --on-primary:#fff; --primary-dark:#4E2C1B;
+  --secondary:#A8622A;                 /* caramel: borders, icons, accents (3:1+ on surface) */
+  --container:#F3E3CC; --on-container:#3E2416;   /* crema fill + its text color */
+  --surface:#FFFDF9; --bg:#F6EEE3; --surface-2:#FBF5EC;
+  --ink:#2B1D14; --muted:#65554A; --outline:#D6C4AE; --outline-strong:#8C6B52;
+  --ok:#2E6A3A; --ok-bg:#E4F1E2; --no:#9B2C1F; --no-bg:#FBE8E4;
+  --r4:4px; --r8:8px; --r12:12px; --r16:16px; --r28:28px;
+  --enter:cubic-bezier(.05,.7,.1,1); --exit:cubic-bezier(.3,0,.8,.15);
+  --fsm:1; --lh:1.6;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--hh,60px) + 16px);scroll-padding-bottom:calc(var(--fh,60px) + 16px);font-size:calc(clamp(16px, calc(9.5px + .5vw), 21px) * var(--fsm))}
+body{margin:0;font-family:"Nunito Sans","Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:var(--lh);font-size:1.0625rem}
+body.spacious{--lh:1.9;letter-spacing:.02em;word-spacing:.08em}
+a{color:var(--primary)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:.75rem 1rem;z-index:100;border-radius:var(--r8)}
+.skip:focus{left:.5rem;top:.5rem}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+
+/* ---------- Header ---------- */
+header.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--outline)}
+.top-row{display:flex;align-items:center;gap:.75rem;max-width:86rem;margin:0 auto;padding:4px 16px}
+.brand{display:flex;align-items:center;gap:.5rem;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:1.15rem;color:var(--primary);white-space:nowrap}
+.brand svg{width:2.1rem;height:2.1rem;display:block;flex:0 0 auto}
+.course-name{font-weight:700;font-size:.95rem;color:var(--muted);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:1px solid var(--outline);padding-left:.9rem}
+.icon-btn{font:inherit;font-weight:700;font-size:.88rem;line-height:1.2;background:var(--surface);color:var(--primary);border:1.5px solid var(--outline-strong);border-radius:999px;padding:0 1rem;min-height:48px;cursor:pointer}
+.progress-wrap{height:4px;background:var(--container)}
+.progress-bar{height:100%;background:var(--primary);width:0;transition:width .3s var(--enter)}
+
+/* State layers (M3): hover 8%, focus 10%, pressed 10% in the content color */
+.icon-btn:hover,.btn.secondary:hover,.btn.ghost:hover,.opt:hover,.dial-btn:hover,.chip-opt:hover,.outline button:hover,.lvl-tab:hover,.step-btn:hover{box-shadow:inset 0 0 0 100vmax rgba(107,62,38,.08)}
+.icon-btn:focus-visible,.btn.secondary:focus-visible,.btn.ghost:focus-visible,.dial-btn:focus-visible,.lvl-tab:focus-visible{box-shadow:inset 0 0 0 100vmax rgba(107,62,38,.10)}
+.icon-btn:active,.btn.secondary:active,.btn.ghost:active,.dial-btn:active,.lvl-tab:active,.step-btn:active{box-shadow:inset 0 0 0 100vmax rgba(107,62,38,.10)}
+.btn.primary:hover{box-shadow:inset 0 0 0 100vmax rgba(255,255,255,.08)}
+.btn.primary:focus-visible,.btn.primary:active{box-shadow:inset 0 0 0 100vmax rgba(255,255,255,.10)}
+
+/* ---------- Main ---------- */
+main{max-width:54rem;margin:1.25rem auto calc(var(--fh,60px) + 1.5rem);padding:0 1rem}
+body.wide main,body.wide .pager-row{max-width:86rem}
+.screen{background:var(--surface);border-radius:var(--r16);padding:2rem 2.25rem;border:1px solid #EADCC8}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--on-container);background:var(--container);padding:.25rem .75rem;border-radius:999px;margin-bottom:.75rem}
+h1,h2,h3{line-height:1.25;margin:.25rem 0 1rem}
+h2{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:1.85rem;color:var(--primary)}
+h2:focus{outline:none}
+h3{font-size:1.2rem;margin-top:1.75rem}
+p{margin:0 0 1rem}
+.lead{font-size:1.15rem}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+ul,ol{padding-left:1.4rem;margin:0 0 1rem}
+li{margin-bottom:.4rem}
+
+.hero{display:grid;grid-template-columns:1fr;gap:1rem;align-items:center;background:var(--primary);color:var(--on-primary);border-radius:var(--r16);padding:1.75rem 2rem;margin:-.5rem 0 1.5rem}
+@media (min-width:840px){.hero{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+.hero h2{color:#fff;font-size:2.1rem;margin-bottom:.5rem}
+.hero p{margin:0}
+.hero .eyebrow{background:rgba(255,255,255,.16);color:#fff}
+.hero svg{width:100%;max-width:300px;height:auto;justify-self:center}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.chip{background:rgba(255,255,255,.16);border-radius:999px;padding:.25rem .8rem;font-size:.85rem;font-weight:700}
+
+.callout{border-left:5px solid var(--secondary);background:var(--surface-2);padding:1rem 1.25rem;border-radius:0 var(--r8) var(--r8) 0;margin:1.25rem 0}
+.callout.crema{background:var(--container);color:var(--on-container);border-color:var(--primary)}
+.callout.green{border-color:var(--ok);background:var(--ok-bg)}
+.callout strong:first-child{display:block;margin-bottom:.25rem}
+.callout p:last-child{margin-bottom:0}
+.scene{background:var(--container);color:var(--on-container);border-radius:var(--r12);padding:1.25rem 1.5rem;margin:1rem 0 1.5rem}
+.scene .tag{display:block;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.35rem}
+.scene p:last-child{margin-bottom:0}
+.quote{font-style:italic}
+
+.grid{display:grid;gap:1rem}
+.grid.three{grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.card{border:1.5px solid var(--outline);border-radius:var(--r12);padding:1rem 1.25rem;background:var(--surface)}
+.card h3{margin-top:0;font-size:1.1rem;color:var(--primary)}
+.card svg{display:block;height:110px;width:auto;margin:0 auto .5rem}
+.card .pill{display:inline-block;font-size:.78rem;font-weight:800;background:var(--container);color:var(--on-container);border-radius:999px;padding:.1rem .6rem;margin-bottom:.4rem}
+.figure{margin:1rem 0 1.5rem}
+.figure svg{width:100%;height:auto;display:block}
+.figure figcaption{font-size:.9rem;color:var(--muted);margin-top:.4rem}
+
+/* Objectives */
+.objectives{counter-reset:obj;list-style:none;padding:0}
+.objectives li{counter-increment:obj;position:relative;padding:.6rem 0 .6rem 3rem;border-bottom:1px solid var(--outline);margin:0}
+.objectives li::before{content:counter(obj);position:absolute;left:0;top:.55rem;width:2rem;height:2rem;border-radius:50%;background:var(--container);color:var(--on-container);font-weight:800;display:grid;place-items:center}
+
+/* Tables */
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:.97rem}
+caption{text-align:left;font-weight:800;margin-bottom:.5rem}
+th,td{border:1px solid var(--outline);padding:.65rem .8rem;text-align:left;vertical-align:top}
+thead th{background:var(--primary);color:var(--on-primary)}
+tbody th{background:var(--surface-2);font-weight:700}
+tr.hl td,tr.hl th{background:var(--ok-bg)}
+.table-scroll{overflow-x:auto}
+
+/* Glossary term buttons */
+.term{font:inherit;color:inherit;background:none;border:none;padding:0;cursor:help;border-bottom:2px dotted var(--secondary);font-weight:700}
+.term:hover{color:var(--primary);border-bottom-color:var(--primary)}
+
+/* Dial cards (viewed state = color + border change) */
+.dials{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.75rem;margin:1rem 0}
+.dial-btn{font:inherit;text-align:left;background:var(--surface);color:var(--ink);border:2px solid var(--outline);border-radius:var(--r12);padding:1rem;cursor:pointer;min-height:110px;display:flex;flex-direction:column;gap:.25rem}
+.dial-btn .dname{font-weight:800;font-size:1.05rem;color:var(--primary)}
+.dial-btn .dshort{font-size:.92rem}
+.dial-btn.viewed{background:var(--container);border-color:var(--secondary)}
+.dial-btn[aria-expanded="true"]{border-color:var(--primary);border-width:3px;padding:calc(1rem - 1px)}
+.dial-detail{border:2px solid var(--primary);border-radius:var(--r12);padding:1.25rem;margin-top:.25rem;background:var(--surface)}
+.dial-detail h3{margin-top:0;color:var(--primary)}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.75rem}
+.ex div{padding:.75rem 1rem;border-radius:var(--r8)}
+.ex .under{background:#FFF3D6}
+.ex .over{background:#F4E2DA}
+.ex b{display:block;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.25rem}
+
+/* Steps (worked example) */
+.steps{list-style:none;padding:0;margin:1rem 0}
+.step{border:1.5px solid var(--outline);border-radius:var(--r12);padding:1rem 1.25rem;margin-bottom:.75rem;background:var(--surface);animation:enter .3s var(--enter)}
+.step h3{margin:0 0 .5rem;font-size:1.05rem}
+.step .clock{display:inline-block;font-variant-numeric:tabular-nums;font-weight:800;background:var(--primary);color:#fff;border-radius:999px;padding:.05rem .6rem;margin-right:.4rem;font-size:.9rem}
+.step .think{background:var(--surface-2);border-left:4px solid var(--secondary);border-radius:0 var(--r8) var(--r8) 0;padding:.75rem 1rem;margin-top:.5rem}
+.step .think b{color:var(--primary)}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Buttons */
+.btn{font:inherit;font-weight:800;border-radius:999px;padding:.7rem 1.4rem;min-height:48px;cursor:pointer;border:2px solid var(--primary);background:var(--primary);color:var(--on-primary)}
+.btn.primary{background:var(--primary);color:var(--on-primary)}
+.btn.secondary{background:var(--surface);color:var(--primary)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--primary);text-decoration:underline;text-underline-offset:3px;padding-left:.6rem;padding-right:.6rem}
+.btn:disabled,.btn[aria-disabled="true"]{opacity:.38;cursor:not-allowed}
+.btn-row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-top:1rem}
+
+/* Questions */
+fieldset.q{border:none;padding:0;margin:1.25rem 0 0}
+fieldset.q legend{font-weight:800;font-size:1.12rem;margin-bottom:.75rem;padding:0}
+.opt{display:flex;gap:.85rem;align-items:flex-start;border:1.5px solid var(--outline);border-radius:var(--r12);padding:.85rem 1rem;margin-bottom:.6rem;cursor:pointer;background:var(--surface);min-height:48px}
+.opt input{margin-top:.3rem;width:1.2rem;height:1.2rem;accent-color:var(--primary);flex:0 0 auto}
+.opt.sel{border-color:var(--primary);background:var(--surface-2)}
+.opt.is-right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.is-wrong{border-color:var(--no);background:var(--no-bg)}
+.opt .letter{font-weight:800;color:var(--muted)}
+.hint{background:var(--surface-2);border-radius:var(--r8);padding:.85rem 1rem;margin:.5rem 0 1rem}
+.hint::before{content:"Hint: ";font-weight:800;color:var(--primary)}
+.prompt{background:var(--surface-2);border-radius:var(--r8);padding:.85rem 1rem;margin:.25rem 0 1rem}
+.prompt::before{content:"Think about it: ";font-weight:800;color:var(--primary)}
+.fb{margin-top:1rem;border-radius:var(--r12);padding:1rem 1.25rem;display:none}
+.fb.show{display:block;animation:enter .28s var(--enter)}
+.fb.right{background:var(--ok-bg);border:2px solid var(--ok)}
+.fb.wrong{background:var(--no-bg);border:2px solid var(--no)}
+.fb.neutral{background:var(--surface-2);border:2px solid var(--secondary)}
+.fb .fb-title{font-weight:800;font-size:1.05rem;margin-bottom:.35rem}
+.fb.right .fb-title{color:var(--ok)}
+.fb.wrong .fb-title{color:var(--no)}
+.fb p:last-child{margin-bottom:0}
+.fb details{margin-top:.75rem}
+.fb details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.fb details li{margin-bottom:.6rem}
+
+/* Classify */
+.cls-item{border:1.5px solid var(--outline);border-radius:var(--r12);padding:1rem;margin-bottom:.75rem}
+.cls-item p.stmt{font-weight:700;margin-bottom:.6rem}
+.cls-item .btn-row{margin-top:0}
+.cls-item .btn{padding:.5rem 1rem}
+.cls-item .btn[aria-pressed="true"]{background:var(--primary);color:#fff}
+.mini-fb{margin-top:.6rem;padding:.6rem .85rem;border-radius:var(--r8);display:none}
+.mini-fb.show{display:block}
+.mini-fb.right{background:var(--ok-bg)}
+.mini-fb.wrong{background:var(--no-bg)}
+
+/* Spot the mistakes: brew notes */
+.notes-card{border:1.5px solid var(--outline-strong);border-radius:var(--r12);overflow:hidden;margin:1rem 0;background:#FFFCF5}
+.notes-head{background:var(--primary);color:#fff;padding:.6rem 1rem;font-weight:800}
+.note-row{display:block;padding:.35rem .5rem;border-top:1px dashed var(--outline);align-items:start}
+.note-row:first-of-type{border-top:none}
+.note-line{display:flex;gap:.75rem;align-items:flex-start;cursor:pointer;min-height:48px;padding:.5rem;border-radius:var(--r8)}
+.note-line:hover{box-shadow:inset 0 0 0 100vmax rgba(107,62,38,.08)}
+.note-line input{width:1.3rem;height:1.3rem;margin-top:.2rem;flex:0 0 auto;accent-color:var(--primary)}
+.note-row .row-fb{margin:0 .5rem .5rem 2.55rem;font-size:.95rem;padding:.5rem .75rem;border-radius:var(--r8);display:none}
+.note-row .row-fb.show{display:block}
+.note-row .row-fb.right{background:var(--ok-bg)}
+.note-row .row-fb.wrong{background:var(--no-bg)}
+
+/* Confidence */
+.conf{width:100%;border-collapse:collapse;margin:1rem 0;table-layout:fixed}
+.conf th,.conf td{border:1px solid var(--outline);padding:.6rem;text-align:center}
+.conf col.c-topic{width:38%}
+.conf thead th{white-space:nowrap;line-height:1.25;padding:.6rem .3rem;background:var(--surface-2);color:var(--ink);font-size:.85rem}
+.conf.compare col.c-topic{width:32%}
+.conf.compare thead th{font-size:.78rem}
+.conf .lvl{position:absolute;left:-9999px}
+.conf th[scope=row]{text-align:left;font-weight:700;background:var(--surface)}
+.conf input{width:1.3rem;height:1.3rem;accent-color:var(--primary);cursor:pointer}
+.conf label{display:block;cursor:pointer;padding:.35rem;min-height:44px;display:grid;place-items:center}
+.conf td.compare{font-weight:800}
+@media (max-width:759px){
+  .conf,.conf tbody,.conf tr{display:block}
+  .conf colgroup,.conf thead{display:none}
+  .conf tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--outline);border-radius:var(--r8);margin-bottom:.75rem;overflow:hidden}
+  .conf th,.conf td{border:none}
+  .conf th[scope=row]{grid-column:1/-1;background:var(--surface-2)}
+  .conf td label{padding:.5rem .2rem;min-height:48px}
+  .conf .lvl{position:static;display:block;font-size:.75rem;line-height:1.2;margin-top:.25rem}
+  .conf caption{display:block;width:100%}
+  .conf td.compare{grid-column:1/-1;text-align:left;border-top:1px solid var(--outline);font-size:.9rem}
+  .conf td.compare::before{content:"At the start: ";font-weight:400}
+}
+textarea,input[type=text],input[type=number],select{font:inherit;color:inherit;background:var(--surface);border:1.5px solid var(--outline-strong);border-radius:var(--r8)}
+textarea{width:100%;min-height:130px;padding:.85rem;line-height:1.5}
+textarea:focus,input[type=text]:focus,input[type=number]:focus,select:focus{border-color:var(--primary)}
+.model{display:none;margin-top:1rem}
+.model.show{display:block}
+
+.score{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}
+.score .stat{flex:1;min-width:160px;background:var(--container);color:var(--on-container);border-radius:var(--r12);padding:1rem;text-align:center}
+.score .num{font-family:Fraunces,Georgia,serif;font-size:2rem;font-weight:700;color:var(--primary);display:block}
+
+/* Ratio calculator */
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.75rem;align-items:end;background:var(--surface-2);border:1.5px solid var(--outline);border-radius:var(--r12);padding:1rem 1.25rem;margin:1rem 0}
+.calc label{font-weight:800;display:block;margin-bottom:.35rem}
+.calc input{width:100%;min-height:48px;padding:.5rem .75rem;font-size:1.1rem;font-weight:700}
+.calc .out{background:var(--surface);border-radius:var(--r8);padding:.5rem .9rem;min-height:48px;display:flex;flex-direction:column;justify-content:center}
+.calc .out b{font-family:Fraunces,Georgia,serif;font-size:1.35rem;color:var(--primary)}
+.calc .out span{font-size:.85rem;color:var(--muted);font-weight:700}
+
+/* Recipe card (job aid) */
+.jobaid{border:3px solid var(--primary);border-radius:var(--r16);padding:1.5rem;margin:1rem 0;background:var(--surface)}
+.jobaid h3{margin-top:0;color:var(--primary);font-family:Fraunces,Georgia,serif;font-size:1.4rem}
+.jobaid .cols{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.jobaid ol li{margin-bottom:.45rem}
+.jobaid h4{margin:.25rem 0 .5rem;font-size:1rem;text-transform:uppercase;letter-spacing:.05em;color:var(--on-container)}
+.log{width:100%}
+.log td,.log th{vertical-align:middle}
+.log input,.log select{width:100%;min-height:44px;padding:.35rem .5rem}
+@media (max-width:759px){
+  .log,.log tbody,.log tr,.log td{display:block}
+  .log thead{display:none}
+  .log tr{border:1px solid var(--outline);border-radius:var(--r8);margin-bottom:.75rem;padding:.5rem}
+  .log td{border:none;padding:.35rem}
+  .log td[data-l]::before{content:attr(data-l);display:block;font-weight:800;font-size:.85rem}
+}
+
+.resources{list-style:none;padding:0;display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));margin:1rem 0 1.5rem}
+.resources li{margin:0}
+.resources a{display:flex;flex-direction:column;gap:.35rem;height:100%;padding:1rem 1.15rem;border:1.5px solid var(--outline);border-radius:var(--r12);background:var(--surface);color:var(--ink);text-decoration:none;min-height:48px}
+.resources a:hover{border-color:var(--primary);box-shadow:inset 0 0 0 100vmax rgba(107,62,38,.08)}
+.resources .r-title{font-weight:800;color:var(--primary);text-decoration:underline;text-underline-offset:3px}
+.resources .r-meta{font-size:.88rem;color:var(--muted);font-weight:700;display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.resources .r-meta .pill{background:var(--container);color:var(--on-container);border-radius:999px;padding:.1rem .6rem}
+.resources .r-desc{font-size:.95rem}
+
+/* ---------- Brew bench (simulator) ---------- */
+.tour{background:var(--container);color:var(--on-container);border-radius:var(--r12);padding:1rem 1.25rem;margin:0 0 1rem}
+.tour ol{margin:.5rem 0 0}
+.tour .btn-row{margin-top:.5rem}
+.lvl-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem;padding:0;list-style:none}
+.lvl-tabs li{margin:0}
+.lvl-tab{font:inherit;font-weight:800;font-size:.9rem;min-height:48px;padding:0 1rem;border-radius:999px;border:1.5px solid var(--outline-strong);background:var(--surface);color:var(--primary);cursor:pointer;display:inline-flex;align-items:center;gap:.4rem}
+.lvl-tab[aria-current="step"]{background:var(--primary);color:#fff;border-color:var(--primary)}
+.lvl-tab.done:not([aria-current]){background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.lvl-tab[aria-disabled="true"]{opacity:.38;cursor:not-allowed}
+.goal{border:2px solid var(--primary);border-radius:var(--r12);padding:1rem 1.25rem;margin-bottom:1rem;background:var(--surface)}
+.goal h3{margin:0 0 .4rem;color:var(--primary);font-size:1.15rem}
+.goal p{margin-bottom:.5rem}
+.bench{display:grid;gap:.75rem}
+.ctl{border:1.5px solid var(--outline);border-radius:var(--r12);padding:.75rem 1rem;margin:0;background:var(--surface)}
+.ctl legend,.ctl .lab{font-weight:800;padding:0 .25rem;font-size:.98rem}
+.ctl.locked{background:var(--surface-2)}
+.ctl.locked .ctl-body{opacity:.38}
+.ctl .fixed{font-size:.8rem;font-weight:800;color:var(--muted);margin-left:.4rem}
+.ctl-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem}
+.stepper{display:inline-flex;align-items:center;border:1.5px solid var(--outline-strong);border-radius:999px;overflow:hidden;background:var(--surface)}
+.step-btn{font:inherit;font-weight:800;font-size:1.2rem;width:48px;height:48px;border:none;background:none;color:var(--primary);cursor:pointer}
+.step-btn:disabled{cursor:not-allowed}
+.stepper input{width:4.5rem;height:48px;border:none;border-left:1px solid var(--outline);border-right:1px solid var(--outline);border-radius:0;text-align:center;font-weight:800;font-size:1.05rem;-moz-appearance:textfield}
+.stepper input::-webkit-inner-spin-button{-webkit-appearance:none}
+.ctl .unit{font-weight:700;color:var(--muted)}
+.ctl .derived{font-size:.9rem;color:var(--muted);font-weight:700}
+input[type=range]{width:100%;height:48px;accent-color:var(--primary);cursor:pointer;margin:0}
+.range-ends{display:flex;justify-content:space-between;font-size:.82rem;font-weight:700;color:var(--muted)}
+.grind-out{font-weight:800;color:var(--primary)}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip-opt{position:relative;display:inline-flex}
+.chip-opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip-opt span{display:inline-flex;align-items:center;min-height:48px;padding:0 .9rem;border:1.5px solid var(--outline-strong);border-radius:999px;font-weight:800;font-size:.92rem;background:var(--surface)}
+.chip-opt:hover span{box-shadow:inset 0 0 0 100vmax rgba(107,62,38,.08)}
+.chip-opt input:checked+span{background:var(--primary);color:#fff;border-color:var(--primary)}
+.chip-opt input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+.chip-opt input:disabled{cursor:not-allowed}
+.check-line{display:flex;align-items:center;gap:.6rem;min-height:48px;cursor:pointer;font-weight:700}
+.check-line input{width:1.4rem;height:1.4rem;accent-color:var(--primary)}
+.panel{border:1.5px solid var(--outline);border-radius:var(--r12);background:var(--surface-2);padding:1rem 1.25rem}
+.panel h3{margin:0 0 .75rem;font-size:1.1rem;color:var(--primary)}
+.readouts{display:grid;gap:.9rem}
+.ro-label{font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);display:block;margin-bottom:.2rem}
+.ro-value{font-family:Fraunces,Georgia,serif;font-size:1.5rem;font-weight:700;color:var(--primary);font-variant-numeric:tabular-nums}
+.ro-sub{font-weight:700;font-size:.95rem}
+.track{position:relative;height:18px;border-radius:999px;background:#EADCC8;margin:.35rem 0 .2rem;overflow:visible}
+.track .zone{position:absolute;top:0;bottom:0;background:var(--ok);opacity:.85;border-radius:3px}
+.track .pin{position:absolute;top:-6px;width:6px;height:30px;margin-left:-3px;background:var(--ink);border-radius:3px;transition:left .35s var(--enter)}
+.track-scale{display:flex;justify-content:space-between;font-size:.78rem;font-weight:700;color:var(--muted)}
+.meter{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin:.35rem 0 .2rem}
+.meter span{height:18px;border-radius:3px;background:#EADCC8}
+.meter span.on{outline:3px solid var(--ink);outline-offset:1px}
+.meter span:nth-child(1){background:#E9C46A}.meter span:nth-child(2){background:#F1DDA0}.meter span:nth-child(3){background:#9CC59A}.meter span:nth-child(4){background:#D9A48F}.meter span:nth-child(5){background:#B9654F}
+.meter-scale{display:grid;grid-template-columns:repeat(5,1fr);font-size:.74rem;font-weight:700;color:var(--muted);text-align:center}
+.ro-cup{display:flex;gap:1rem;align-items:center}
+.ro-cup svg{width:84px;height:auto;flex:0 0 auto}
+.brew-notes{margin:.25rem 0 0;padding-left:1.1rem}
+.brew-notes li{margin-bottom:.25rem}
+.empty{color:var(--muted);font-style:italic}
+.timeline-ro{font-size:.9rem;margin:0;padding-left:1.1rem}
+.coach{border-left:4px solid var(--secondary);background:var(--surface);border-radius:0 var(--r8) var(--r8) 0;padding:.6rem .9rem;margin-top:.75rem;font-size:.95rem}
+details.toolbox{border:1.5px solid var(--outline);border-radius:var(--r12);background:var(--surface);margin-top:1rem}
+details.toolbox>summary{cursor:pointer;padding:.75rem 1rem;font-weight:800;min-height:48px;display:flex;align-items:center;color:var(--primary)}
+details.toolbox[open]>summary{border-bottom:1px solid var(--outline)}
+details.toolbox .inner{padding:.75rem 1rem}
+details.toolbox ul{margin:0}
+.sim-done{margin-top:1rem}
+
+/* ---------- Footer nav ---------- */
+nav.pager{position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--outline);z-index:20;box-shadow:0 -2px 10px rgba(43,29,20,.08)}
+.pager-row{max-width:54rem;margin:0 auto;padding:6px 16px 8px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.pager-info{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:.6rem;row-gap:0;text-align:center;line-height:1.3}
+.pager-info .count{font-size:.85rem;color:var(--muted);font-weight:700}
+.pager-info .gate{margin:0}
+.pager-info .gate:not(:empty)::before{content:"·";color:var(--muted);margin-right:.6rem;font-weight:700}
+.pager-btns{display:flex;justify-content:center;gap:.75rem}
+nav.pager .btn{min-height:48px;min-width:8.5rem;padding:0 1.5rem;line-height:1.2;font-size:1rem;display:inline-flex;align-items:center;justify-content:center;gap:.4rem}
+nav.pager .btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#btn-back:disabled{opacity:.38}
+.gate{font-size:.85rem;font-weight:800;margin-top:.15rem}
+.gate:empty{display:none}
+.gate.warn{color:var(--no)}
+.gate.gate-hint{color:var(--muted);font-weight:700}
+.gate.ok{color:var(--ok)}
+
+/* Flat brand icons (masks, inherit currentColor) */
+:root{
+  --i-lock:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 10V7a4 4 0 0 1 8 0v3' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'/%3E%3Crect x='4' y='10' width='16' height='12' rx='2.5'/%3E%3C/svg%3E");
+  --i-check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12.5l5 5L20 6.5' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --i-ext:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --i-drop:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5C9 7 6 10.2 6 14a6 6 0 0 0 12 0c0-3.8-3-7-6-11.5z'/%3E%3C/svg%3E");
+}
+.ico{display:inline-block;width:1em;height:1em;vertical-align:-.14em;background:currentColor;-webkit-mask:var(--i-lock) center/contain no-repeat;mask:var(--i-lock) center/contain no-repeat}
+.ico.check{-webkit-mask-image:var(--i-check);mask-image:var(--i-check);color:var(--ok)}
+.ico.lock{color:var(--secondary)}
+.ico.ext{-webkit-mask-image:var(--i-ext);mask-image:var(--i-ext);color:var(--primary);margin-left:.3rem}
+.ico.drop{-webkit-mask-image:var(--i-drop);mask-image:var(--i-drop);color:var(--secondary)}
+#btn-next.locked{background:#EFE5D8;border-color:#D6C4AE;color:#4A3B30;cursor:not-allowed;box-shadow:none}
+#btn-next.locked::after{content:"";display:inline-block;width:1em;height:1em;margin-left:.3em;vertical-align:-.14em;background:var(--secondary);-webkit-mask:var(--i-lock) center/contain no-repeat;mask:var(--i-lock) center/contain no-repeat}
+
+/* ---------- Drawers ---------- */
+dialog{border:none;padding:0;margin:0;position:fixed;inset:0 0 0 auto;width:min(440px,92vw);max-width:100%;height:100%;max-height:100%;border-radius:var(--r28) 0 0 var(--r28);box-shadow:-8px 0 32px rgba(43,29,20,.28);overflow:hidden;flex-direction:column;background:var(--surface);color:inherit}
+dialog[open]{display:flex;animation:drawer-in .32s var(--enter)}
+dialog::backdrop{background:rgba(43,29,20,.55);animation:dim-in .25s var(--enter)}
+@keyframes drawer-in{from{transform:translateX(100%)}to{transform:none}}
+@keyframes dim-in{from{opacity:0}to{opacity:1}}
+.dlg-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.25rem;border-bottom:1px solid var(--outline);background:var(--surface);position:relative;z-index:2}
+.dlg-head h2{margin:0;font-size:1.35rem}
+.dlg-body{flex:1 1 auto;min-height:0;padding:1rem 1.25rem 1.5rem;overflow:auto;overscroll-behavior:contain}
+.outline{list-style:none;padding:0;margin:0}
+.outline .sec{font-weight:800;color:var(--secondary);margin:1rem 0 .35rem;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em}
+.outline button{font:inherit;color:inherit;width:100%;text-align:left;background:none;border:none;padding:.55rem .75rem;border-radius:var(--r8);cursor:pointer;display:flex;gap:.6rem;min-height:48px;align-items:center}
+.outline button[aria-current="step"]{background:var(--container);color:var(--on-container);font-weight:800}
+.outline button.locked{color:var(--muted);cursor:not-allowed}
+.outline .dot{width:1.1rem;flex:0 0 1.1rem;text-align:center}
+.gloss dt{font-weight:800;color:var(--primary);margin-top:1rem}
+.gloss dd{margin:.25rem 0 0}
+.gloss dt.hl,.gloss dt.hl + dd{background:var(--container)}
+.settings fieldset{border:1px solid var(--outline);border-radius:var(--r12);margin:0 0 1rem;padding:.75rem 1rem}
+.settings legend{font-weight:800;padding:0 .25rem}
+.settings input{accent-color:var(--primary);width:1.2rem;height:1.2rem}
+.settings label{display:inline-flex;gap:.4rem;align-items:center;margin-right:1rem;min-height:44px;cursor:pointer}
+
+/* ---------- Two panes from 1200px ---------- */
+@media (min-width:1200px){
+  .split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2rem;align-items:start}
+  .split-r.sticky{position:sticky;top:calc(var(--hh,70px) + 1rem);max-height:calc(100vh - var(--hh,70px) - var(--fh,80px) - 2rem);overflow:auto}
+  .split fieldset.q{margin-top:0}
+}
+@media (max-width:1199px){ .split-r{margin-top:1rem} }
+@media (max-height:820px){ main{margin-top:1rem} .screen{padding:1.5rem 2rem} }
+@media (max-width:599px){
+  .screen{padding:1.25rem 1rem}
+  h2{font-size:1.5rem}
+  .hero{padding:1.25rem}
+  .hero h2{font-size:1.65rem}
+  .course-name{display:none}
+  .brand{flex:1}
+  .pager-info .gate:not(:empty)::before{content:none}
+  .pager-info{flex-direction:column;align-items:center}
+  .sec-name{display:none}
+  nav.pager .btn{min-width:7.5rem}
+  .icon-btn{padding:0 .8rem}
+  .lvl-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.4rem}
+  .lvl-tab{width:100%;justify-content:center;padding:0 .25rem}
+  .lv-word{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+body.reduce-motion *,body.reduce-motion dialog[open],body.reduce-motion dialog::backdrop{transition:none!important;animation:none!important}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to course content</a>
+
+<header class="top">
+  <div class="top-row">
+    <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#6B3E26"/><path d="M13 15h22l-6 12h-10z" fill="#F3E3CC"/><rect x="18" y="27" width="12" height="2.5" rx="1" fill="#F3E3CC"/><path d="M15 31h18v3a6 6 0 0 1-6 6h-6a6 6 0 0 1-6-6z" fill="#F3E3CC"/><path d="M33 32.5h2a2.5 2.5 0 0 1 0 5h-2" fill="none" stroke="#F3E3CC" stroke-width="2"/><path d="M24 7c-1.6 2.4-3 4-3 5.6a3 3 0 0 0 6 0c0-1.6-1.4-3.2-3-5.6z" fill="#E0A46A"/></svg><span>Slow Pour</span></div>
+    <div class="course-name">Pour Over Basics</div>
+    <button class="icon-btn" id="btn-menu" type="button" aria-haspopup="dialog">Menu</button>
+    <button class="icon-btn" id="btn-gloss" type="button" aria-haspopup="dialog">Glossary</button>
+  </div>
+  <div class="progress-wrap" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><div class="progress-bar" id="progress-bar"></div></div>
+</header>
+
+<main id="main" tabindex="-1"><div class="screen" id="screen"></div></main>
+
+<footer>
+<nav class="pager" aria-label="Course navigation">
+  <div class="pager-row">
+    <div class="pager-info">
+      <div class="count" id="count" aria-live="polite"></div>
+      <div id="gate" class="gate" role="status" aria-live="assertive"></div>
+    </div>
+    <div class="pager-btns">
+      <button class="btn secondary" id="btn-back" type="button" aria-label="Back to the previous page"><span aria-hidden="true">←</span> Back</button>
+      <button class="btn primary" id="btn-next" type="button" aria-describedby="gate">Next <span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+</nav>
+</footer>
+
+<dialog id="dlg-menu" aria-labelledby="menu-title">
+  <div class="dlg-head"><h2 id="menu-title">Course menu</h2><button class="icon-btn" type="button" data-close>Close</button></div>
+  <div class="dlg-body">
+    <div class="settings">
+      <fieldset><legend>Text size</legend>
+        <label><input type="radio" name="fs" value="100"> Standard</label>
+        <label><input type="radio" name="fs" value="112.5"> Large</label>
+        <label><input type="radio" name="fs" value="125"> Larger</label>
+      </fieldset>
+      <fieldset><legend>Reading comfort</legend>
+        <label><input type="checkbox" id="opt-spacing"> Extra line and letter spacing</label>
+        <label><input type="checkbox" id="opt-motion"> Reduce motion</label>
+      </fieldset>
+    </div>
+    <p class="small muted">Go back to any page you've reached. A <span class="ico check" aria-hidden="true"></span> marks pages you've visited, and a <span class="ico lock" aria-hidden="true"></span> marks pages that unlock as you finish each activity. Your progress saves in this browser.</p>
+    <nav aria-label="Course pages"><ul class="outline" id="outline"></ul></nav>
+    <div class="btn-row"><button class="btn ghost" type="button" id="btn-reset">Start over (clears saved progress)</button></div>
+  </div>
+</dialog>
+
+<dialog id="dlg-gloss" aria-labelledby="gloss-title">
+  <div class="dlg-head"><h2 id="gloss-title">Glossary</h2><button class="icon-btn" type="button" data-close>Close</button></div>
+  <div class="dlg-body"><dl class="gloss" id="gloss-list"></dl></div>
+</dialog>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------------- Glossary ---------------- */
+const GLOSSARY = {
+  dripper:{term:"Dripper",def:"The cone or flat-bottomed holder that sits on your mug and holds the paper filter and grounds. The Kalita Wave, Hario V60 and Chemex are all drippers."},
+  extraction:{term:"Extraction",def:"Hot water dissolving flavor out of the coffee grounds. Grind size, water temperature and contact time control how much comes out."},
+  under:{term:"Under-extraction",def:"Too little flavor pulled out. The cup tastes sour, thin and weak. Usual causes: grind too coarse, water too cool, or pouring too fast."},
+  over:{term:"Over-extraction",def:"Too much pulled out, including the harsh compounds. The cup tastes bitter, harsh and dry. Usual causes: grind too fine, water at a full boil, or a brew that runs too long."},
+  ratio:{term:"Ratio",def:"How much water you use for each gram of coffee, by weight. At 1:15, every 1 g of coffee gets 15 g of water. Ratio controls strength, not extraction."},
+  bloom:{term:"Bloom",def:"The first small pour, 2× the coffee's weight, followed by a 30-second wait. Fresh coffee releases CO2 gas and swells. Letting the gas out first lets the water reach the coffee evenly."},
+  burr:{term:"Burr grinder",def:"A grinder that crushes beans between two rough plates (burrs) set a fixed distance apart, so the pieces come out an even size. It's the most important tool for pour over."},
+  blade:{term:"Blade grinder",def:"A grinder with a spinning blade that chops beans unevenly. It makes lots of fines, which clog the filter and make the cup bitter."},
+  fines:{term:"Fines",def:"Tiny dust-like coffee particles. They slow the water down, can clog the filter, and over-extract into bitterness."},
+  channeling:{term:"Channeling",def:"Water cutting a path through one spot of the coffee bed instead of flowing through all of it evenly. Some grounds over-extract and others barely get wet."},
+  tare:{term:"Tare",def:"Resetting the scale to zero with the dripper and grounds on it, so the display shows only the water you pour."},
+  gooseneck:{term:"Gooseneck kettle",def:"A kettle with a long, thin, curved spout. It lets you pour slowly and aim exactly where the water goes."},
+  rinse:{term:"Filter rinse",def:"Pouring hot water through the empty paper filter before adding coffee. It removes the papery taste and warms the dripper and mug. Pour that water away."}
+};
+function t(key,label){ return `<button type="button" class="term" data-term="${key}" aria-haspopup="dialog">${label}</button>`; }
+
+/* ---------------- Illustrations (inline SVG) ---------------- */
+const ART = {
+  hero:`<svg viewBox="0 0 300 220" role="img" aria-label="A gooseneck kettle pouring a thin stream of water into a dripper that sits on a mug">
+    <ellipse cx="150" cy="206" rx="120" ry="8" fill="#4E2C1B"/>
+    <path d="M28 70h86a12 12 0 0 1 12 12v58a12 12 0 0 1-12 12H28a12 12 0 0 1-12-12V82a12 12 0 0 1 12-12z" fill="#F3E3CC"/>
+    <rect x="44" y="56" width="54" height="16" rx="6" fill="#E0C7A6"/>
+    <rect x="62" y="46" width="18" height="12" rx="4" fill="#4E2C1B"/>
+    <path d="M18 92c-14 4-14 40 0 44" fill="none" stroke="#E0C7A6" stroke-width="9" stroke-linecap="round"/>
+    <path d="M124 128c20-8 30-40 44-58 6-8 12-10 18-8" fill="none" stroke="#F3E3CC" stroke-width="9" stroke-linecap="round"/>
+    <path d="M190 66c2 10 2 26 1 44" stroke="#9FD0E8" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 5"/>
+    <path d="M150 110h86l-14 34h-58z" fill="#F3E3CC"/>
+    <path d="M160 116h66" stroke="#C99A6B" stroke-width="3"/>
+    <path d="M158 112c8 6 62 6 70 0" fill="#7A4A2E"/>
+    <rect x="172" y="144" width="42" height="6" rx="2" fill="#E0C7A6"/>
+    <path d="M156 150h74v30a22 22 0 0 1-22 22h-30a22 22 0 0 1-22-22z" fill="#E0A46A"/>
+    <path d="M230 160h8a12 12 0 0 1 0 24h-9" fill="none" stroke="#E0A46A" stroke-width="7"/>
+    <path d="M193 152v10" stroke="#4E2C1B" stroke-width="4" stroke-linecap="round"/>
+  </svg>`,
+  kalita:`<svg viewBox="0 0 140 110" role="img" aria-label="Kalita Wave: a short, flat-bottomed dripper with a wavy filter"><path d="M18 18h104l-18 54H36z" fill="#F3E3CC" stroke="#6B3E26" stroke-width="4" stroke-linejoin="round"/><path d="M30 26c6 8 6 30 12 40M50 26c4 10 4 30 8 40M70 26v40M90 26c-4 10-4 30-8 40M110 26c-6 8-6 30-12 40" fill="none" stroke="#A8622A" stroke-width="2.5"/><rect x="34" y="72" width="72" height="8" rx="3" fill="#6B3E26"/><circle cx="58" cy="76" r="2" fill="#F3E3CC"/><circle cx="70" cy="76" r="2" fill="#F3E3CC"/><circle cx="82" cy="76" r="2" fill="#F3E3CC"/><path d="M30 80h80v14a10 10 0 0 1-10 10H40a10 10 0 0 1-10-10z" fill="#E0C7A6"/></svg>`,
+  v60:`<svg viewBox="0 0 140 110" role="img" aria-label="Hario V60: a cone-shaped dripper with spiral ribs and one large hole"><path d="M20 14h100l-42 62h-16z" fill="#F3E3CC" stroke="#6B3E26" stroke-width="4" stroke-linejoin="round"/><path d="M36 22c14 10 22 28 30 46M56 20c10 12 14 30 16 48M84 20c-2 14-4 32-6 48M104 22c-10 12-18 30-24 46" fill="none" stroke="#A8622A" stroke-width="2.5"/><circle cx="70" cy="76" r="4" fill="#6B3E26"/><rect x="40" y="78" width="60" height="6" rx="3" fill="#6B3E26"/><path d="M34 84h72v12a8 8 0 0 1-8 8H42a8 8 0 0 1-8-8z" fill="#E0C7A6"/></svg>`,
+  chemex:`<svg viewBox="0 0 140 110" role="img" aria-label="Chemex: a tall glass hourglass brewer with a wooden collar tied at the waist"><path d="M40 6h60L76 50h-12z" fill="#F3E3CC" stroke="#6B3E26" stroke-width="4" stroke-linejoin="round"/><path d="M64 50h12l28 46a6 6 0 0 1-5 9H41a6 6 0 0 1-5-9z" fill="#F3E3CC" stroke="#6B3E26" stroke-width="4" stroke-linejoin="round"/><path d="M44 88h52l6 10a4 4 0 0 1-3 5H41a4 4 0 0 1-3-5z" fill="#7A4A2E"/><path d="M58 40h24l-4 20H62z" fill="#C9935F" stroke="#6B3E26" stroke-width="2"/><path d="M70 60c-6 4-10 8-8 12M70 60c6 4 10 8 8 12" stroke="#6B3E26" stroke-width="2" fill="none"/></svg>`,
+  meter:`<svg viewBox="0 0 640 120" role="img" aria-label="Extraction scale. Left: under-extracted, sour and thin. Middle: balanced and sweet. Right: over-extracted, bitter and harsh.">
+    <defs><linearGradient id="ex" x1="0" x2="1"><stop offset="0" stop-color="#E9C46A"/><stop offset=".5" stop-color="#9CC59A"/><stop offset="1" stop-color="#B9654F"/></linearGradient></defs>
+    <rect x="10" y="40" width="620" height="26" rx="13" fill="url(#ex)"/>
+    <rect x="262" y="34" width="116" height="38" rx="10" fill="none" stroke="#2E6A3A" stroke-width="4"/>
+    <text x="14" y="26" font-family="Nunito Sans, Arial" font-size="17" font-weight="800" fill="#2B1D14">Too little out</text>
+    <text x="320" y="26" font-family="Nunito Sans, Arial" font-size="17" font-weight="800" fill="#2E6A3A" text-anchor="middle">Balanced</text>
+    <text x="626" y="26" font-family="Nunito Sans, Arial" font-size="17" font-weight="800" fill="#2B1D14" text-anchor="end">Too much out</text>
+    <text x="14" y="96" font-family="Nunito Sans, Arial" font-size="16" fill="#2B1D14">Sour, thin, weak</text>
+    <text x="320" y="96" font-family="Nunito Sans, Arial" font-size="16" fill="#2B1D14" text-anchor="middle">Sweet, clear, round</text>
+    <text x="626" y="96" font-family="Nunito Sans, Arial" font-size="16" fill="#2B1D14" text-anchor="end">Bitter, harsh, dry</text>
+    <text x="14" y="116" font-family="Nunito Sans, Arial" font-size="14" fill="#65554A">Under-extracted</text>
+    <text x="626" y="116" font-family="Nunito Sans, Arial" font-size="14" fill="#65554A" text-anchor="end">Over-extracted</text>
+  </svg>`,
+  timeline:`<svg viewBox="0 0 680 150" role="img" aria-label="Brew timeline. 0:00 to 0:30 bloom with 40 grams. Pour to 150 grams by 1:15, to 225 grams by 2:00, and to 300 grams by 2:30. The drain finishes between 3:30 and 4:00.">
+    <rect x="20" y="62" width="640" height="14" rx="7" fill="#EADCC8"/>
+    <rect x="20" y="62" width="27" height="14" rx="7" fill="#E0A46A"/>
+    <rect x="47" y="62" width="173" height="14" fill="#C9935F"/>
+    <rect x="507" y="56" width="80" height="26" rx="6" fill="#2E6A3A" opacity=".9"/>
+    <g font-family="Nunito Sans, Arial" font-size="14" fill="#2B1D14" font-weight="700">
+      <g><line x1="20" y1="50" x2="20" y2="88" stroke="#2B1D14" stroke-width="2"/><text x="20" y="104" text-anchor="middle">0:00</text><text x="20" y="40" text-anchor="start">Bloom 40 g</text></g>
+      <g><line x1="84" y1="50" x2="84" y2="88" stroke="#2B1D14" stroke-width="2"/><text x="84" y="104" text-anchor="middle">0:30</text></g>
+      <g><line x1="180" y1="50" x2="180" y2="88" stroke="#2B1D14" stroke-width="2"/><text x="180" y="104" text-anchor="middle">1:15</text><text x="180" y="122" text-anchor="middle" fill="#6B3E26">150 g</text></g>
+      <g><line x1="276" y1="50" x2="276" y2="88" stroke="#2B1D14" stroke-width="2"/><text x="276" y="104" text-anchor="middle">2:00</text><text x="276" y="122" text-anchor="middle" fill="#6B3E26">225 g</text></g>
+      <g><line x1="340" y1="50" x2="340" y2="88" stroke="#2B1D14" stroke-width="2"/><text x="340" y="104" text-anchor="middle">2:30</text><text x="340" y="122" text-anchor="middle" fill="#6B3E26">300 g</text><text x="212" y="40" text-anchor="middle">Three spiral pours</text></g>
+      <text x="420" y="40" text-anchor="middle">Drain</text>
+      <text x="547" y="40" text-anchor="middle" fill="#2E6A3A">Done: 3:30–4:00</text>
+      <text x="507" y="104" text-anchor="middle">3:30</text><text x="587" y="104" text-anchor="middle">4:00</text>
+    </g>
+  </svg>`,
+  grind:(size,count,label)=>{ let d=""; const pts=[[22,30],[44,22],[64,34],[30,52],[54,56],[76,48],[18,74],[42,78],[66,74],[86,70],[36,96],[60,96],[82,92],[12,100],[90,26]]; for(let i=0;i<count;i++){ const [x,y]=pts[i%pts.length]; d+=`<rect x="${x-size/2+(i>14?6:0)}" y="${y-size/2+(i>14?5:0)}" width="${size}" height="${size*.85}" rx="${size/3}" fill="#7A4A2E" transform="rotate(${(i*37)%60-30} ${x} ${y})"/>`; } return `<svg viewBox="0 0 100 110" role="img" aria-label="${label}">${d}</svg>`; },
+  cup:(fill)=>`<svg viewBox="0 0 90 80" aria-hidden="true"><path d="M8 14h62v34a24 24 0 0 1-24 24H32A24 24 0 0 1 8 48z" fill="#F3E3CC" stroke="#6B3E26" stroke-width="4"/><path d="M70 24h6a11 11 0 0 1 0 22h-7" fill="none" stroke="#6B3E26" stroke-width="4"/><ellipse cx="39" cy="20" rx="27" ry="5" fill="${fill}"/></svg>`
+};
+
+/* ---------------- Questions ---------------- */
+const Q = {
+  g1:{stem:"You're brewing a light-roast Ethiopian on a Kalita Wave. Which setup gives it the best start?",mode:"prompt",guide:"Two things to match: the brewer (which sets the grind) and the roast (which sets where you land in the temperature range).",options:[
+    {t:"Medium-fine grind, with water straight off the boil (212°F)",fb:"Medium-fine is right, but boiling water is too hot and pulls out bitter compounds. Let the kettle sit about 30 seconds after it boils."},
+    {t:"Medium-fine, like table salt, with water at 200–205°F",c:true,fb:"Medium-fine suits the Kalita and V60. Light roasts need more energy to extract, so they do best at the hot end of the 195–205°F range."},
+    {t:"Coarse, like sea salt, at 205°F",fb:"Coarse suits a French press. In a pour over, water rushes through coarse grounds and leaves a sour, weak cup."},
+    {t:"Medium-fine at 195°F",fb:"195°F is in range, but it's the cool end, which suits dark roasts. A light roast can taste a little sour there."}
+  ]},
+  g2:{stem:"A friend brews on a Chemex. Why should their grind be a bit coarser than yours for the Kalita?",mode:"prompt",guide:"Think about what the water has to pass through on its way to the cup.",options:[
+    {t:"Its filters are thicker, so water drains more slowly.",c:true,fb:"Thicker filters slow the drain, so a slightly coarser grind (like kosher salt) keeps the brew time on track."},
+    {t:"The Chemex makes more coffee, and big batches always need a much coarser grind.",fb:"Batch size isn't the reason. The difference comes from the filter."},
+    {t:"Coarser grounds make the cup stronger in a Chemex.",fb:"Strength comes from the ratio. Coarser grounds actually pull out less flavor."},
+    {t:"The glass holds heat, so coarser grounds keep the coffee from scorching.",fb:"Grind size isn't about heat. It controls how fast water flows through the bed, and the Chemex's thick filter is what slows that down."}
+  ]},
+  r1:{stem:"You're brewing 450 g of water for two mugs at 1:15. How much coffee do you need, and how much water goes into the bloom?",mode:"prompt",guide:"First divide the water by 15. Then remember the bloom is based on the coffee, not the water.",options:[
+    {t:"30 g coffee, 40 g bloom",fb:"The coffee's right, but the bloom scales too: 2× the coffee weight, so 60 g."},
+    {t:"28 g coffee, 56 g bloom",fb:"That's 1:16 (450 ÷ 16 ≈ 28). This course's recipe is 1:15: 450 ÷ 15 = 30 g."},
+    {t:"45 g coffee, 90 g bloom",fb:"That's 450 ÷ 10. At 1:15 you divide by 15, which gives 30 g. With 45 g the cup comes out very strong."},
+    {t:"30 g coffee, 60 g bloom",c:true,fb:"450 ÷ 15 = 30 g of coffee, and the bloom is 2× the coffee, so 60 g."}
+  ]},
+  d1:{stem:"Riley's cup finished draining at 2:20. It tastes sour and thin. They used 20 g of coffee and 300 g of water at 200°F, with three slow spiral pours. What's the one change to try next?",mode:"hint",guide:"Which number in that story is outside its sweet spot? Start there.",options:[
+    {t:"Pour faster, so the water spends less time on the grounds.",fb:"Pouring faster cuts contact time even more. The cup is already under-extracted, so it would get more sour."},
+    {t:"Use boiling water, 212°F.",fb:"Boiling water pulls out bitter compounds. And 200°F is already in the sweet spot, so temperature isn't the problem. The 2:20 time points to the grind."},
+    {t:"Grind one or two clicks finer.",c:true,fb:"Under 2:30 means the water rushed through a grind that's too coarse. Finer grounds slow the flow and pull out more flavor. Change only the grind, then brew again with everything else the same."},
+    {t:"Add more coffee, about 25 g, to make it stronger and cover the sourness.",fb:"More coffee changes strength, not extraction. The cup would be stronger and still sour, because the water still rushed through in 2:20."}
+  ]},
+  d2:{stem:"Sam's brew stalled: water sat on top of the grounds, and the drain finished at 5:15. It tastes bitter and dry. Sam's burr grinder is set near its fine end. What should Sam change first?",mode:"hint",guide:"Over 5:00 tells you the water couldn't get through. What controls how easily water flows?",options:[
+    {t:"Grind noticeably coarser, back into the medium-fine range.",c:true,fb:"Over 5:00 means over-extraction, and a stalled bed means the grind is too fine. Go coarser in steps, aiming for 3:30–4:00."},
+    {t:"Lower the water to 185°F.",fb:"Below 195°F under-extracts, so the cup turns sour, and the water still stalls. The brew time points to the grind, so start there."},
+    {t:"Pour all the water in at once so it pushes through faster.",fb:"Dumping the water in tends to cut channels through the bed, so some grounds over-extract and others barely get wet. It doesn't fix a grind that's too fine."},
+    {t:"Switch to 1:18 so the cup is weaker and the bitterness is less noticeable.",fb:"The bitterness comes from over-extraction, not strength. More water per gram makes a weaker cup that's still bitter and still stalls."}
+  ]},
+  d3:{stem:"Jess's brew finished at 3:45, and the flavor is balanced, but there's a dull, cardboard-like taste. Which step did Jess most likely skip?",mode:"hint",guide:"Time and balance both look right, so the grind and temperature are fine. What else touches the coffee on its way to the cup?",options:[
+    {t:"Grinding finer",fb:"3:45 is the sweet spot, so the grind is fine. Grinding finer would slow the brew and add bitterness."},
+    {t:"Waiting 30 seconds during the bloom",fb:"Skipping the bloom traps gas, which makes the cup sour and uneven, not papery. Jess's flavor is balanced, so the bloom went fine."},
+    {t:"Heating the water to at least 205°F",fb:"Anywhere from 195 to 205°F works, and the balanced flavor says the temperature was fine. Heat doesn't cause a papery taste."},
+    {t:"Rinsing the filter",c:true,fb:"An unrinsed paper filter leaves a papery taste. Rinsing it with hot water removes that and warms the dripper and mug too. Pour that water away before you add coffee."}
+  ]},
+  d4:{stem:"Your brew finished at 3:40 and tastes balanced: sweet, not sour or bitter. But it's stronger than you like. What do you change?",mode:"hint",guide:"Extraction is already right. Which dial changes strength without touching extraction?",options:[
+    {t:"Grind coarser so less flavor comes out.",fb:"Coarser grounds drain faster and under-extract, so you'd swap strength for sourness. Extraction is already right."},
+    {t:"Use more water for the same coffee: 1:16 or 1:17 (320–340 g for 20 g).",c:true,fb:"Ratio controls strength. The taste and the time say extraction is balanced, so keep the grind and temperature and change only the ratio."},
+    {t:"Use cooler water, 185°F.",fb:"Below 195°F under-extracts and turns the cup sour. Temperature changes extraction, not strength."},
+    {t:"Cut the bloom to 10 seconds.",fb:"A short bloom leaves gas trapped in the grounds, so the cup brews unevenly and tastes sour. It doesn't make it lighter."}
+  ]}
+};
+const DIAG_Q=["d1","d2","d3","d4"];
+
+function mcq(id){
+  const q=Q[id];
+  const opts=q.options.map((o,i)=>`<label class="opt" data-i="${i}"><input type="radio" name="q-${id}" value="${i}"><span><span class="letter">${"ABCD"[i]}.</span> ${o.t}</span></label>`).join("");
+  let guide="";
+  if(q.mode==="prompt") guide=`<p class="prompt">${q.guide}</p>`;
+  if(q.mode==="hint") guide=`<div class="btn-row" style="margin-top:0"><button type="button" class="btn ghost" data-hint="${id}" aria-expanded="false" aria-controls="hint-${id}">Need a hint?</button></div><p class="hint" id="hint-${id}" hidden>${q.guide}</p>`;
+  return `<div class="mcq" data-mcq="${id}"><fieldset class="q"><legend>${q.stem}</legend>${guide}${opts}</fieldset>
+    <div class="btn-row"><button type="button" class="btn primary" data-check="${id}">Check my answer</button></div>
+    <div class="fb" id="fb-${id}" role="status" aria-live="polite" tabindex="-1"></div></div>`;
+}
+
+/* ---------------- Opening guess ---------------- */
+const GUESS=[
+  {t:"Use hotter water, straight off the boil",fb:"Heat does pull out more flavor, so that's a reasonable instinct. But boiling water also pulls out bitter compounds, and the clue in this story is the 2:10 time."},
+  {t:"Add more coffee",fb:"More coffee makes a stronger cup, but it doesn't fix sourness. Sour means too little flavor came out, and strength is a different dial."},
+  {t:"Grind finer",fb:"That's the fix. A 2:10 brew means the water rushed through grounds that were too coarse, so too little flavor came out. Finer grounds slow the water down."},
+  {t:"Let the bloom sit longer",fb:"The bloom matters, but 30 seconds is enough. The 2:10 time says the water ran through too fast, and that's a grind problem."},
+  {t:"I'm not sure yet",fb:"Fair enough. That's what this course is for. The answer was to grind finer: a 2:10 brew means the water rushed through grounds that were too coarse."}
+];
+
+/* ---------------- Classify: read the clock ---------------- */
+const CLS={clock:{cats:["Grind finer","Grind coarser","Not a grind problem"],why:"Check the time first. Under 3:30 and sour points one way, over 4:00 and bitter points the other. If the time is in the 3:30–4:00 window, look at something other than the grind.",items:[
+  {s:"Done at 2:20. Thin and sour.",a:0,fb:"Grind finer. It drained far too fast, so the water rushed past grounds that were too coarse."},
+  {s:"Done at 5:10. Bitter, and the water sat on top of the grounds for a long time.",a:1,fb:"Grind coarser. A stalled, slow brew means the grind is too fine, and the long contact pulled out bitterness."},
+  {s:"Done at 3:45. Balanced, but it tastes like paper.",a:2,fb:"Not the grind. The time is perfect. A papery taste means the filter wasn't rinsed."},
+  {s:"Done at 4:30. A little harsh and dry.",a:1,fb:"Grind a touch coarser. 4:00–5:00 is slightly slow and slightly over-extracted."},
+  {s:"Done at 3:40. A light roast brewed at 190°F tastes a little sour.",a:2,fb:"Not the grind. The time is in the window, so the water was too cool. Light roasts like 200–205°F."}
+]}};
+function classify(id){
+  const c=CLS[id];
+  return c.items.map((it,i)=>`<div class="cls-item" data-cls="${id}" data-i="${i}"><p class="stmt">${it.s}</p>
+    <div class="btn-row" role="group" aria-label="What's the fix for: ${it.s.replace(/"/g,"")}">${c.cats.map((cat,j)=>`<button type="button" class="btn secondary" data-pick="${j}" aria-pressed="false">${cat}</button>`).join("")}</div>
+    <div class="mini-fb" role="status" aria-live="polite"></div></div>`).join("");
+}
+
+/* ---------------- Spot the mistakes ---------------- */
+const SPOT=[
+  {v:"Ground 20 g of beans in my blade grinder.",err:true,fb:"A blade grinder chops unevenly and makes lots of fines. They clog the filter and make the cup bitter. A burr grinder is the biggest upgrade Jordan can make."},
+  {v:"Weighed out 300 g of filtered water.",err:false,fb:"300 g for 20 g of coffee is exactly 1:15."},
+  {v:"Poured the water straight off the boil, at 212°F.",err:true,fb:"Boiling water is too hot and pulls out bitter compounds. Boil it, then wait about 30 seconds to land at 195–205°F."},
+  {v:"Put a dry filter in the dripper and added the grounds.",err:true,fb:"The filter needed a rinse first. Skipping it leaves a papery taste, and the dripper and mug start cold."},
+  {v:"Tapped the dripper to level the bed, then tared the scale.",err:false,fb:"A flat bed helps the water flow evenly, and taring means the scale shows only the water."},
+  {v:"Bloomed with 40 g and waited 30 seconds.",err:false,fb:"2× the 20 g of coffee, with the full 30-second wait."},
+  {v:"Poured in slow spirals, from the center out and back, in three pours.",err:false,fb:"That's the technique that keeps the bed even."}
+];
+function spot(){
+  return `<div class="notes-card" role="group" aria-labelledby="notes-head"><div class="notes-head" id="notes-head">Jordan's brew notes, Saturday morning</div>
+  ${SPOT.map((r,i)=>`<div class="note-row"><label class="note-line"><input type="checkbox" id="sp-${i}" data-spot="${i}"><span>${r.v}</span></label><div class="row-fb" id="spfb-${i}"></div></div>`).join("")}
+  </div><div class="btn-row"><button type="button" class="btn primary" id="spot-check">Check my review</button></div>
+  <div class="fb" id="spot-fb" role="status" aria-live="polite" tabindex="-1"></div>`;
+}
+
+/* ---------------- Confidence ---------------- */
+const TOPICS=[
+  ["ratio","Working out how much coffee and water to use"],
+  ["grindtemp","Choosing a grind size and water temperature"],
+  ["steps","Brewing in the right order, on time"],
+  ["fix","Fixing a cup that tastes sour, bitter or papery"]
+];
+const LEVELS=["Not yet","A little","Mostly","Totally"];
+function confidence(set,compare){
+  const head=`<thead><tr><th scope="col">Topic</th>${LEVELS.map(l=>`<th scope="col">${l}</th>`).join("")}${compare?'<th scope="col">At the start</th>':""}</tr></thead>`;
+  const rows=TOPICS.map(([k,label])=>{
+    const cur=(store[set]||{})[k];
+    const cells=LEVELS.map((l,i)=>`<td><label><input type="radio" name="${set}-${k}" value="${i}" data-conf="${set}" data-topic="${k}" ${cur===i?"checked":""}><span class="lvl">${l}</span></label></td>`).join("");
+    const start=compare?`<td class="compare">${store.conf[k]!=null?LEVELS[store.conf[k]]:"—"}</td>`:"";
+    return `<tr><th scope="row">${label}</th>${cells}${start}</tr>`;
+  }).join("");
+  return `<div class="table-scroll"><table class="conf${compare?" compare":""}"><caption class="small muted">How confident are you? Choose one rating per row.</caption><colgroup><col class="c-topic">${LEVELS.map(()=>"<col>").join("")}${compare?"<col>":""}</colgroup>${head}<tbody>${rows}</tbody></table></div>`;
+}
+
+/* ---------------- Reflection ---------------- */
+function reflect(id,label,model){
+  const v=(store.refl[id]||"").replace(/</g,"&lt;");
+  return `<label for="r-${id}" style="font-weight:800;display:block;margin-bottom:.5rem">${label}</label>
+  <textarea id="r-${id}" data-refl="${id}">${v}</textarea>
+  ${model?`<div class="btn-row"><button type="button" class="btn secondary" data-model="${id}" aria-expanded="false" aria-controls="m-${id}">Compare with a sample answer</button></div>
+  <div class="model callout crema" id="m-${id}"><strong>Sample answer</strong>${model}</div>`:""}`;
+}
+
+/* ---------------- Dials ---------------- */
+const DIALS=[
+  {k:"grind",n:"Grind size",s:"How fast the water gets through",h:`<p>Finer grounds have more surface and slow the water down, so more flavor comes out. Coarser grounds let water race through, so less comes out.</p><div class="ex"><div class="under"><b>Too coarse</b>Drains fast, under 3:00. Sour and thin.</div><div class="over"><b>Too fine</b>Drags past 4:00 or stalls. Bitter and harsh.</div></div><p class="small muted" style="margin-top:.75rem">For a Kalita Wave or V60, aim for medium-fine, about like table salt.</p>`},
+  {k:"temp",n:"Water temperature",s:"How hard the water pulls",h:`<p>Hotter water pulls flavor out faster. The sweet spot is <b>195–205°F</b> (90–96°C).</p><div class="ex"><div class="under"><b>Too cool</b>Below 195°F: sour, even when the time is right.</div><div class="over"><b>Too hot</b>A full boil, 212°F: pulls out bitter compounds.</div></div><p class="small muted" style="margin-top:.75rem">No thermometer? Boil the kettle, then wait about 30 seconds.</p>`},
+  {k:"time",n:"Contact time",s:"How long water and coffee touch",h:`<p>The longer water sits with the grounds, the more comes out. You don't set the time directly. The grind and how you pour set it, which makes the clock your best clue.</p><div class="ex"><div class="under"><b>Under 3:00</b>Under-extracted: sour.</div><div class="over"><b>Over 4:00</b>Over-extracted: bitter.</div></div><p class="small muted" style="margin-top:.75rem">Target: the last drip falls between <b>3:30 and 4:00</b>.</p>`},
+  {k:"ratio",n:"Ratio",s:"How strong the cup is",h:`<p>Ratio is the odd one out. It sets <b>strength</b>, not extraction. More coffee per gram of water makes a stronger cup. Less makes a lighter one.</p><div class="ex"><div class="under"><b>What it fixes</b>A balanced cup that's too strong or too weak for you.</div><div class="over"><b>What it won't fix</b>Sour or bitter. A sour cup with more coffee is a stronger sour cup.</div></div><p class="small muted" style="margin-top:.75rem">This course uses <b>1:15</b>: 1 g of coffee for every 15 g of water.</p>`}
+];
+
+/* ---------------- Worked example ---------------- */
+const STEPS=[
+  {c:"Prep",h:"Heat the water and grind",b:"Ana fills the kettle with more than 300 g, since some goes to the rinse, and brings it to a boil. While it heats, she grinds 20 g of beans on a burr grinder at medium-fine, about like table salt.",th:"The grinder matters more than the dripper. Even pieces extract evenly."},
+  {c:"Prep",h:"Rinse the filter",b:"She sets the Kalita Wave on her mug, puts in the paper filter, and pours hot water through it. Then she pours that water out of the mug.",th:"The rinse washes out the paper taste and warms the dripper and the mug, so the coffee doesn't cool too fast."},
+  {c:"Prep",h:"Add grounds, level, tare",b:"In go the 20 g of grounds. A gentle tap levels the bed. She puts everything on the scale, presses tare to zero it, and lets the kettle sit about 30 seconds off the boil.",th:"A flat bed means water reaches every part evenly, with no channels. 30 seconds off the boil lands the water at about 195–205°F."},
+  {c:"0:00",h:"Bloom",b:"She starts the timer and pours 40 g, twice the coffee's weight, making sure every bit of coffee is wet. The bed swells and bubbles. She waits until 0:30.",th:"Those bubbles are CO2 escaping. If it stays trapped, it blocks the water and the cup turns sour and uneven."},
+  {c:"0:30",h:"First pour: to 150 g by 1:15",b:"She pours slowly in a spiral, from the center outward and back to the center, until the scale reads 150 g.",th:"Slow and steady. Dumping water in cuts channels through the bed."},
+  {c:"1:15",h:"Second pour: to 225 g by 2:00",b:"She uses the same spiral and stops at 225 g.",th:"Each pour adds about a quarter of the water. I'm watching the clock as much as the scale."},
+  {c:"2:00",h:"Final pour: to 300 g by 2:30",b:"She adds the last 75 g. All 300 g are in by 2:30.",th:"That's 300 ÷ 20 = 15, so 1:15 exactly."},
+  {c:"Drain",h:"Read the clock, then taste",b:"The last drip falls at <b>3:40</b>, inside the 3:30–4:00 window. She removes the dripper and tastes: sweet, clear, not sour, not bitter.",th:"If it had finished at 2:40, I'd grind one or two clicks finer next time and change nothing else. One dial at a time."}
+];
+function steps(){
+  const n=store.steps||1;
+  return `<ol class="steps" id="steps">${STEPS.map((s,i)=>`<li class="step" id="step-${i}" ${i>=n?"hidden":""} tabindex="-1"><h3><span class="clock">${s.c}</span>${s.h}</h3><div>${s.b}</div><div class="think"><b>Ana's thinking:</b> ${s.th}</div></li>`).join("")}</ol>
+  <div class="btn-row"><button type="button" class="btn primary" id="step-next" ${n>=STEPS.length?"hidden":""}>Show Ana's next step</button><button type="button" class="btn ghost" id="step-all" ${n>=STEPS.length?"hidden":""}>Show all steps</button></div>`;
+}
+
+/* ---------------- Brew bench (simulator) ---------------- */
+const TEMPS=[185,190,195,200,205,212];
+const ROAST={light:"Light roast",medium:"Medium roast",dark:"Dark roast"};
+const SIM=[
+  {title:"Scale the recipe",bean:"Medium-roast Colombian",roast:"medium",offset:0,
+   goal:"You're brewing two mugs with <b>450 g</b> of water. Set the coffee dose for 1:15, then brew. Everything else is already dialed in, and the bloom follows your dose automatically.",
+   open:["dose"],bloomAuto:true,start:{dose:20,water:450,grind:6,temp:200,rinse:true,bloom:40,pour:"spiral"},
+   hints:["1:15 means 1 gram of coffee for every 15 grams of water.","Divide the water by 15: 450 ÷ 15 = ?"],
+   solution:"450 ÷ 15 = 30, so set the dose to <b>30 g</b>. The bloom follows at 2× (60 g). Strength reads Full, and the brew lands inside 3:30–4:00.",
+   check(s){ return s.dose===30; },
+   miss(s,r){ return `Your ratio is 1:${fmtRatio(r.ratio)}. ${s.dose>30?"That's more coffee than 1:15 calls for, so the cup comes out stronger than the recipe.":"That's less coffee than 1:15 calls for, so the cup comes out lighter than the recipe."} Work out water ÷ 15.`; }},
+  {title:"Rinse and bloom",bean:"Medium-roast Colombian",roast:"medium",offset:0,
+   goal:"Back to one big mug: 20 g of coffee and 300 g of water. Someone set up this brew with a dry filter and no bloom. Fix the prep so the cup comes out clean and even.",
+   open:["rinse","bloom"],start:{dose:20,water:300,grind:6,temp:200,rinse:false,bloom:0,pour:"spiral"},
+   hints:["Two prep steps happen before the main pours. One is about the paper, and one is about gas in the coffee.","Rinse the filter, and bloom with 2× the coffee's weight."],
+   solution:"Check <b>Rinse the filter</b>, and set the bloom to <b>40 g</b> (2 × 20 g of coffee). The papery note and the uneven, sour edge both disappear.",
+   check(s){ return s.rinse && Math.abs(s.bloom-2*s.dose)<=2; },
+   miss(s){ const m=[]; if(!s.rinse) m.push("The filter wasn't rinsed, so there's a papery taste."); if(s.bloom===0) m.push("No bloom, so trapped gas made the extraction uneven and sour."); else if(s.bloom<2*s.dose-2) m.push(`A ${s.bloom} g bloom doesn't wet all ${s.dose} g of coffee, so some stayed dry.`); else if(s.bloom>2*s.dose+2) m.push(`${s.bloom} g is more than this recipe's bloom. It uses 2× the coffee, so the pour targets line up.`); return m.join(" "); }},
+  {title:"Hit the time window",bean:"Medium-roast Colombian",roast:"medium",offset:0,
+   goal:"Your new grinder is set to its coarsest click. Change only the grind until the drain finishes between <b>3:30 and 4:00</b> and the cup tastes balanced.",
+   open:["grind"],start:{dose:20,water:300,grind:12,temp:200,rinse:true,bloom:40,pour:"spiral"},
+   hints:["Brew once and read the clock. Is it fast or slow?","Fast and sour means the water got through too easily. Move toward the fine end (lower click numbers), a few clicks at a time."],
+   solution:"Clicks <b>5–7</b> land in the window (click 6 finishes at 3:45). Click 12 drains at 2:15, and every click finer adds about 15 seconds.",
+   check(s,r){ return r.inWindow && r.ext===0; },
+   miss(s,r){ return r.time<210?"Still too fast. Go finer: lower click numbers slow the water down.":"Now it's too slow. Back off toward coarser by a click or two."; }},
+  {title:"Fix the temperature",bean:"Light-roast Ethiopian",roast:"light",offset:0,
+   goal:"This light-roast Ethiopian drains right on time, but it tastes sour. Brew it once, read both readouts, and find the <b>one</b> change that fixes it.",
+   open:["grind","temp"],start:{dose:20,water:300,grind:6,temp:190,rinse:true,bloom:40,pour:"spiral"},
+   hints:["The clock says 3:45, so the grind is doing its job. Which other dial controls extraction?","Light roasts need more energy to extract. Where in the 195–205°F range should they sit?"],
+   solution:"Leave the grind alone and set the water to <b>200 or 205°F</b>. At 190°F the water is too cool, so a light roast under-extracts even with a perfect brew time.",
+   check(s,r){ return r.ext===0 && r.inWindow; },
+   miss(s,r){ if(s.grind!==6&&!r.inWindow) return "Changing the grind moved the time out of the window. The time was already right, so the grind wasn't the problem."; if(s.temp===195) return "Closer, but 195°F is the cool end of the range, which suits dark roasts. This light roast is still a little sour."; if(s.temp===212) return "Boiling water swung the cup over to bitter."; return "Still sour. The water is below 195°F, too cool to pull enough flavor out of a light roast."; }},
+  {title:"Dial in a mystery bag",bean:"Dark-roast house blend (new bag)",roast:"dark",offset:45,
+   goal:"New beans, and every dial is open. Use what you've learned: brew, read the clock and the taste, and change one thing at a time. Get a <b>balanced</b>, <b>Full</b>-strength cup that finishes in 3:30–4:00, with all the prep done right.",
+   open:["dose","grind","temp","rinse","bloom","pour"],start:{dose:20,water:300,grind:6,temp:212,rinse:true,bloom:40,pour:"spiral"},
+   hints:["This one has two problems. Read the clock first, then think about what a dark roast wants from the water.","These beans drain slower than the last bag, so go a couple of clicks coarser. Dark roasts extract fast, so use the cooler end: 195–200°F."],
+   solution:"Grind at clicks <b>8–10</b> (click 9 finishes at 3:45) and water at <b>195 or 200°F</b>, with 20 g to 300 g, the filter rinsed, a 40 g bloom and spiral pours. Boiling water plus a slow drain made it doubly bitter.",
+   check(s,r){ return r.ext===0 && r.inWindow && r.strengthKey==="full" && s.rinse && Math.abs(s.bloom-2*s.dose)<=2 && s.pour==="spiral"; },
+   miss(s,r){ const m=[]; if(!r.inWindow) m.push(r.time<210?"The drain is too fast now, so go a click finer.":"The drain is still slow, so go coarser."); if(s.temp===212) m.push("Boiling water is making this dark roast bitter."); else if(s.temp===205) m.push("205°F is the hot end. Dark roasts extract fast, so try the cooler end."); else if(s.temp<195) m.push("Below 195°F, the cup turns sour."); if(r.strengthKey!=="full") m.push("The strength isn't Full. Keep 20 g to 300 g (1:15)."); if(!s.rinse) m.push("Rinse the filter."); if(Math.abs(s.bloom-2*s.dose)>2) m.push("The bloom should be 2× the dose."); if(s.pour!=="spiral") m.push("Pouring everything at once channels the bed."); return m.join(" "); }}
+];
+const GRIND_LABEL=g=> g<=2?"Fine, like powdered sugar":g<=9?"Medium-fine, like table salt":g<=11?"Medium-coarse, like kosher salt":"Coarse, like sea salt";
+function fmtTime(s){ s=Math.round(s); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+function fmtRatio(r){ return (Math.round(r*10)/10).toString(); }
+function brew(s,L){
+  const notes=[];
+  let time=225+(6-s.grind)*15+(s.dose-20)+L.offset+(s.pour==="dump"?-45:0);
+  let ext= time<150?-2: time<210?-1: time<=240?0: time<=300?1:2;
+  const tmap={light:{185:-2,190:-2,195:-1,200:0,205:0,212:1},medium:{185:-1,190:-1,195:0,200:0,205:0,212:1},dark:{185:-1,190:-1,195:0,200:0,205:1,212:2}};
+  const te=tmap[L.roast][s.temp]; ext+=te;
+  if(te<0) notes.push(`${s.temp}°F is too cool for this ${ROAST[L.roast].toLowerCase()}, so less flavor comes out.`);
+  if(te>0) notes.push(s.temp===212?"Boiling water pulled out bitter compounds.":`${s.temp}°F is hot for a ${ROAST[L.roast].toLowerCase()}, which extracts fast.`);
+  if(s.bloom===0){ ext-=1; notes.push("No bloom: trapped gas pushed the water away, so the brew was uneven and sour."); }
+  else if(s.bloom<2*s.dose-2){ ext-=1; notes.push("A small bloom left some grounds dry, so the brew was uneven."); }
+  if(s.pour==="dump"){ ext-=1; notes.push("All-at-once pouring channeled the bed. The water rushed through a few paths."); }
+  if(!s.rinse) notes.push("Papery, cardboard note from the unrinsed filter.");
+  ext=Math.max(-3,Math.min(3,ext));
+  const taste= ext<=-2?["Sour and thin",0]: ext===-1?["A little sour",1]: ext===0?["Balanced and sweet",2]: ext===1?["A little bitter",3]:["Bitter and harsh",4];
+  const ratio=s.water/s.dose;
+  const strength= ratio<13.5?["Very strong","vstrong","#2A140A"]: ratio<14.5?["Strong","strong","#3A1D0E"]: ratio<=15.5?["Full (your recipe)","full","#4E2C1B"]: ratio<=17.5?["Lighter","light","#7A4A2E"]:["Weak and watery","weak","#A9764E"];
+  const zone= time<150?"Way too fast": time<210?"A bit fast": time<=240?"Sweet spot": time<=300?"A bit slow":"Too slow";
+  return {time,ext,taste:taste[0],tasteIdx:taste[1],ratio,strength:strength[0],strengthKey:strength[1],cupFill:strength[2],zone,inWindow:time>=210&&time<=240,notes};
+}
+
+function simState(){ if(!store.sim) store.sim={lvl:0,solved:{},tries:{},first:{},s:{},last:{},res:{},tour:true,hint:{}}; return store.sim; }
+function simSettings(i){ const sm=simState(); if(!sm.s[i]) sm.s[i]=Object.assign({},SIM[i].start); return sm.s[i]; }
+function simUnlocked(i){ const sm=simState(); return i===0||!!sm.solved[i-1]; }
+
+function sim(){
+  const sm=simState(), i=sm.lvl, L=SIM[i], s=simSettings(i), open=k=>L.open.includes(k);
+  if(L.bloomAuto) s.bloom=2*s.dose;
+  const tabs=SIM.map((x,j)=>{ const un=simUnlocked(j); return `<li><button type="button" class="lvl-tab ${sm.solved[j]?"done":""}" data-lvl="${j}" ${j===i?'aria-current="step"':""} ${un?"":'aria-disabled="true"'}>${sm.solved[j]?'<span class="ico check" aria-hidden="true" style="color:inherit"></span>':(un?"":'<span class="ico lock" aria-hidden="true"></span>')}<span class="lv-word">Level </span>${j+1}<span class="sr">: ${x.title}${sm.solved[j]?" (solved)":un?"":" (locked: solve the previous level first)"}</span></button></li>`; }).join("");
+  const fixed=k=>open(k)?"":'<span class="fixed">Fixed for this level</span>';
+  const lockAttr=k=>open(k)?"":"disabled";
+  const stepper=(k,min,max,step,unit)=>`<div class="stepper"><button type="button" class="step-btn" data-dec="${k}" aria-label="Less ${k}" ${lockAttr(k)}>−</button><input type="number" id="in-${k}" data-num="${k}" min="${min}" max="${max}" step="${step}" value="${s[k]}" inputmode="numeric" ${lockAttr(k)} aria-describedby="d-${k}"><button type="button" class="step-btn" data-inc="${k}" aria-label="More ${k}" ${lockAttr(k)}>+</button></div><span class="unit">${unit}</span>`;
+  const hintN=(sm.hint[i]||0);
+  const tries=sm.tries[i]||0;
+  return `
+  ${sm.tour?`<div class="tour" id="tour"><strong>How the brew bench works</strong><ol><li>Read the level's goal. Each level adds one new idea.</li><li>Set the dials. Dials marked "Fixed for this level" are already right.</li><li>Select <b>Brew it</b>, then read the clock, the taste and the strength on the right.</li><li>Stuck? Hints are under the goal. A worked solution appears after two tries.</li></ol><div class="btn-row"><button type="button" class="btn secondary" id="tour-ok">Got it</button></div></div>`:""}
+  <nav aria-label="Brew bench levels"><ul class="lvl-tabs">${tabs}</ul></nav>
+  <div class="split">
+   <div class="split-l">
+    <div class="goal"><h3>Level ${i+1}: ${L.title}</h3><p class="small muted" style="margin-bottom:.35rem"><span class="ico drop" aria-hidden="true"></span> Beans: ${L.bean} · Brewer: Kalita Wave</p><p>${L.goal}</p>
+      <div class="btn-row" style="margin-top:.25rem">${hintN<L.hints.length?`<button type="button" class="btn ghost" id="sim-hint">${hintN===0?"Need a hint?":"Show another hint"}</button>`:""}${tries>=2&&!sm.solved[i]?`<button type="button" class="btn ghost" id="sim-sol" aria-expanded="${sm.showSol===i}" aria-controls="sim-sol-box">${sm.showSol===i?"Hide the worked solution":"Show a worked solution"}</button>`:""}</div>
+      ${L.hints.slice(0,hintN).map((h,k)=>`<p class="hint">${hintN>1?`(${k+1}) `:""}${h}</p>`).join("")}
+      <div id="sim-sol-box" ${sm.showSol===i&&tries>=2?"":"hidden"} class="callout crema"><strong>Worked solution</strong><p>${L.solution}</p></div>
+    </div>
+    <form class="bench" id="bench" onsubmit="return false">
+      <fieldset class="ctl ${open("dose")||open("water")?"":"locked"}"><legend>Coffee and water</legend><div class="ctl-body">
+        <div class="ctl-row" style="margin-bottom:.5rem"><label for="in-dose" style="font-weight:700;min-width:5.5rem">Coffee</label>${stepper("dose",10,40,1,"g")}${fixed("dose")}</div>
+        <div class="ctl-row"><label for="in-water" style="font-weight:700;min-width:5.5rem">Water</label>${stepper("water",200,700,10,"g")}${fixed("water")}</div>
+        <p class="derived" id="d-dose" style="margin:.5rem 0 0">Ratio 1:<span id="ratio-out">${fmtRatio(s.water/s.dose)}</span></p><span id="d-water" class="sr">Water in grams</span>
+      </div></fieldset>
+      <fieldset class="ctl ${open("grind")?"":"locked"}"><legend>Grind ${fixed("grind")}</legend><div class="ctl-body">
+        <label for="in-grind" class="sr">Grinder click, 1 finest to 12 coarsest</label>
+        <input type="range" id="in-grind" min="1" max="12" step="1" value="${s.grind}" ${lockAttr("grind")} aria-valuetext="Click ${s.grind}: ${GRIND_LABEL(s.grind)}">
+        <div class="range-ends" aria-hidden="true"><span>← Finer (1)</span><span>Coarser (12) →</span></div>
+        <p style="margin:.25rem 0 0">Click <span class="grind-out" id="grind-out">${s.grind}: ${GRIND_LABEL(s.grind)}</span></p>
+      </div></fieldset>
+      <fieldset class="ctl ${open("temp")?"":"locked"}"><legend>Water temperature ${fixed("temp")}</legend><div class="ctl-body chips">
+        ${TEMPS.map(tp=>`<label class="chip-opt"><input type="radio" name="temp" value="${tp}" ${s.temp===tp?"checked":""} ${lockAttr("temp")}><span>${tp}°F${tp===212?" (boiling)":""}</span></label>`).join("")}
+      </div></fieldset>
+      <fieldset class="ctl ${open("rinse")||open("bloom")?"":"locked"}"><legend>Prep and bloom</legend><div class="ctl-body">
+        <label class="check-line"><input type="checkbox" id="in-rinse" ${s.rinse?"checked":""} ${lockAttr("rinse")}> Rinse the filter first ${fixed("rinse")}</label>
+        <div class="ctl-row"><label for="in-bloom" style="font-weight:700;min-width:5.5rem">Bloom</label>${L.bloomAuto?`<span class="ro-sub">${s.bloom} g (2× your dose, set automatically)</span>`:stepper("bloom",0,100,5,"g, then wait 30 s")}${L.bloomAuto?"":fixed("bloom")}</div>
+        <p class="derived" id="d-bloom" style="margin:.35rem 0 0">${s.bloom===0?"Skipping the bloom":"That's "+fmtRatio(s.bloom/s.dose)+"× your coffee's weight"}</p>
+      </div></fieldset>
+      <fieldset class="ctl ${open("pour")?"":"locked"}"><legend>Pouring ${fixed("pour")}</legend><div class="ctl-body chips">
+        <label class="chip-opt"><input type="radio" name="pour" value="spiral" ${s.pour==="spiral"?"checked":""} ${lockAttr("pour")}><span>Three slow spiral pours</span></label>
+        <label class="chip-opt"><input type="radio" name="pour" value="dump" ${s.pour==="dump"?"checked":""} ${lockAttr("pour")}><span>All the water at once</span></label>
+      </div></fieldset>
+      <div class="btn-row" style="margin-top:.25rem"><button type="button" class="btn primary" id="brew-btn">Brew it</button><span class="small muted" id="tries-out">${tries?`Brews on this level: ${tries}`:""}</span></div>
+    </form>
+   </div>
+   <div class="split-r sticky">
+    <section class="panel" aria-labelledby="ro-h"><h3 id="ro-h">Your cup</h3><div id="readouts" class="readouts"></div></section>
+    <div class="fb" id="sim-fb" role="status" aria-live="polite" tabindex="-1"></div>
+    <details class="toolbox"><summary>Toolbox: the key rules</summary><div class="inner"><ul>
+      <li><b>Ratio 1:15:</b> coffee = water ÷ 15. Ratio sets strength only.</li>
+      <li><b>Bloom:</b> 2× the coffee's weight, then wait 30 s. Rinse the filter first.</li>
+      <li><b>Grind:</b> medium-fine (table salt). Finer = slower and more extraction; coarser = faster and less.</li>
+      <li><b>Water:</b> 195–205°F. Light roasts 200–205°F, dark roasts 195–200°F. 212°F = bitter.</li>
+      <li><b>Clock:</b> done in 3:30–4:00. Under it and sour → finer. Over it and bitter → coarser.</li>
+      <li><b>One dial at a time,</b> so you know what worked.</li>
+    </ul></div></details>
+   </div>
+  </div>`;
+}
+function readouts(r,s){
+  if(!r) return `<p class="empty">Select <b>Brew it</b> to see the clock, the taste and the strength.</p>`;
+  const pct=x=>Math.max(0,Math.min(100,x/360*100));
+  const vol=s.water, tl=[Math.round(2*s.dose),Math.round(vol*.5/5)*5,Math.round(vol*.75/5)*5,vol];
+  return `
+  <div><span class="ro-label">Brew time</span><span class="ro-value">${fmtTime(r.time)}</span> <span class="ro-sub" style="color:${r.inWindow?"var(--ok)":"var(--no)"}">${r.zone}</span>
+    <div class="track" aria-hidden="true"><span class="zone" style="left:${pct(210)}%;width:${pct(240)-pct(210)}%"></span><span class="pin" style="left:${pct(r.time)}%"></span></div>
+    <div class="track-scale" aria-hidden="true"><span>0:00</span><span>2:00</span><span>3:30–4:00</span><span>6:00</span></div></div>
+  <div><span class="ro-label">Taste</span><span class="ro-value" style="font-size:1.25rem">${r.taste}</span>
+    <div class="meter" aria-hidden="true">${[0,1,2,3,4].map(k=>`<span class="${k===r.tasteIdx?"on":""}"></span>`).join("")}</div>
+    <div class="meter-scale" aria-hidden="true"><span>Sour</span><span></span><span>Balanced</span><span></span><span>Bitter</span></div></div>
+  <div class="ro-cup">${ART.cup(r.cupFill)}<div><span class="ro-label">Strength</span><span class="ro-value" style="font-size:1.25rem">${r.strength}</span><div class="ro-sub">Ratio 1:${fmtRatio(r.ratio)}</div></div></div>
+  <div><span class="ro-label">What happened</span>${r.notes.length?`<ul class="brew-notes">${r.notes.map(n=>`<li>${n}</li>`).join("")}</ul>`:`<p style="margin:0">Clean, even brew. No problems in the prep or pour.</p>`}</div>
+  <div><span class="ro-label">Your pour targets</span><ol class="timeline-ro"><li>0:00 bloom ${tl[0]} g, wait to 0:30</li><li>To ${tl[1]} g by 1:15</li><li>To ${tl[2]} g by 2:00</li><li>To ${tl[3]} g by 2:30</li></ol></div>`;
+}
+function simResults(){
+  const sm=simState(); const first=SIM.filter((x,i)=>sm.first[i]===true).length; const solved=SIM.filter((x,i)=>sm.solved[i]).length;
+  return {first,solved};
+}
+
+/* ---------------- Learn more ---------------- */
+const RES=[
+  {u:"https://brewingcoffees.com/how-to-make-pour-over-coffee/",t:"How to Make Pour Over Coffee: A Complete Step-by-Step Guide",m:"About 13 min read",d:"The full guide this course is based on, including a comparison with French press and cold brew."},
+  {u:"https://brewingcoffees.com/coffee-to-water-ratio/",t:"Coffee to Water Ratio: The Complete Guide for Every Brew Method",m:"About 12 min read",d:"Ratios for other methods, and how to adjust strength."},
+  {u:"https://brewingcoffees.com/best-coffee-grinder/",t:"The 6 Best Coffee Grinders: Burr, Manual & Electric Picks",m:"About 14 min read",d:"If you're still on a blade grinder, start here."},
+  {u:"https://brewingcoffees.com/how-to-tell-if-coffee-beans-are-fresh/",t:"How to Tell if Coffee Beans are Fresh?",m:"About 7 min read",d:"Pour over shows off fresh beans. Here's how to check yours."}
+];
+
+/* ---------------- Pages ---------------- */
+const SECTIONS={start:"Start here",activate:"What you already know",show:"See how it works",apply:"Your turn",integrate:"Make it yours"};
+const S=[
+{sec:"start",title:"Welcome",html:()=>`
+<div class="hero"><div><span class="eyebrow">Slow Pour · Coffee at home</span>
+<h2 tabindex="-1">Pour Over Basics</h2>
+<p>Learn to brew a sweet, clear cup by hand, and to fix it when it isn't.</p>
+<div class="meta"><span class="chip">About 20 minutes</span><span class="chip">A hands-on brew simulator</span><span class="chip">Progress saves automatically</span></div></div>
+${ART.hero}</div>
+<p class="lead">Pour over is just hot water poured slowly over ground coffee in a paper filter. It's simple, but every variable is yours to control, and that's why it can taste so much better than a drip machine.</p>
+<h3>By the end, you'll be able to:</h3>
+<ol class="objectives">
+<li>Work out the coffee and bloom water for any amount of water at a 1:15 ratio.</li>
+<li>Choose a grind size and water temperature for your brewer and your beans.</li>
+<li>Brew in the right order and on time: rinse, bloom, three pours, done by 3:30–4:00.</li>
+<li>Taste a cup, read the clock, and choose the one change that fixes it.</li>
+</ol>
+<div class="callout"><strong>What you'll want for real brewing (not needed for this course)</strong>
+<p>A dripper and matching paper filters, a kettle (a ${t("gooseneck","gooseneck")} is easiest), a digital scale, a ${t("burr","burr grinder")}, filtered water and a timer. Your phone works as the timer.</p></div>`},
+
+{sec:"start",title:"Your first cup",req:[{t:"guess"}],html:()=>`
+<span class="eyebrow">The problem</span>
+<h2 tabindex="-1">Your first cup</h2>
+<div class="scene"><span class="tag">Picture this</span>
+<p>You've just bought a Kalita Wave dripper. You follow a video, guess at the grind, and pour. The last drip falls at <b>2:10</b>. You take a sip, and it's <b>sour and thin</b>, nothing like the café cup that got you interested.</p></div>
+<fieldset class="q" id="guess"><legend>Before you learn anything else: what would you change first?</legend>
+<p class="small muted">There's no wrong answer here. Make your best guess, and we'll come back to it at the end.</p>
+${GUESS.map((g,i)=>`<label class="opt ${store.guess===i?"sel":""}"><input type="radio" name="guess" value="${i}" ${store.guess===i?"checked":""}><span>${g.t}</span></label>`).join("")}
+</fieldset>
+<div class="fb neutral ${store.guess!=null?"show":""}" id="guess-fb" role="status" aria-live="polite"><div class="fb-title">Guess saved.</div><p>Hold that thought. By the end of the course, you'll know exactly what that 2:10 is telling you.</p></div>`},
+
+{sec:"activate",title:"Where you're starting",req:[{t:"conf",id:"conf"},{t:"refl",id:"now"}],html:()=>`
+<span class="eyebrow">What you already know</span>
+<h2 tabindex="-1">Where you're starting</h2>
+<p>You probably know more about coffee than you think, even if it's only what you like and what you don't. Rate yourself honestly. You'll see these ratings again at the end.</p>
+${confidence("conf")}
+<h3>How do you make coffee now?</h3>
+${reflect("now","Describe your usual coffee: the method, the beans, and what you like or don't like about the cup.")}`},
+
+{sec:"show",title:"The four dials",req:[{t:"dials"}],html:()=>`
+<span class="eyebrow">The big idea</span>
+<h2 tabindex="-1">Brewing is ${t("extraction","extraction")}</h2>
+<p>Hot water pulls flavor out of the grounds. Pull out too little and the cup tastes sour. Pull out too much and it tastes bitter. Everything you do in pour over is aiming for the middle.</p>
+<figure class="figure">${ART.meter}<figcaption>Sour and bitter are opposite problems, so their fixes go in opposite directions.</figcaption></figure>
+<p>You control it with four dials. Open each one.</p>
+<div class="dials">${DIALS.map(d=>{ const v=(store.dials||{})[d.k]; return `<button type="button" class="dial-btn ${v?"viewed":""}" data-dial="${d.k}" aria-expanded="false" aria-controls="dial-detail"><span class="dname">${d.n}</span><span class="dshort">${d.s}</span><span class="sr">${v?" (viewed)":""}</span></button>`; }).join("")}</div>
+<div id="dial-detail" class="dial-detail" hidden tabindex="-1"></div>
+<div class="callout crema"><strong>The rule that saves the most coffee</strong><p>Grind, temperature and time change <em>extraction</em>, which is how sour or bitter the cup is. Ratio changes <em>strength</em>, which is how strong or weak it is. Don't fix a sour cup by adding coffee.</p></div>`},
+
+{sec:"show",title:"Your gear",html:()=>`
+<span class="eyebrow">Gear and beans</span>
+<h2 tabindex="-1">Pick your ${t("dripper","dripper")}</h2>
+<p>Three drippers cover almost everyone. They all brew the same way, and they all beat a drip machine. They differ in how forgiving they are.</p>
+<div class="grid three">
+<div class="card">${ART.kalita}<span class="pill">Best for beginners</span><h3>Kalita Wave</h3><p class="small">A flat bottom and three small holes even out the flow, even if your pour wobbles. That's the brewer this course uses.</p></div>
+<div class="card">${ART.v60}<span class="pill">Most to master</span><h3>Hario V60</h3><p class="small">A cone with spiral ribs and one big hole. It rewards a steady pour with the brightest cup, and it punishes a sloppy one. Move up to it later.</p></div>
+<div class="card">${ART.chemex}<span class="pill">Brewing for two</span><h3>Chemex</h3><p class="small">A glass hourglass with extra-thick filters, which make a very clean cup. It takes a slightly coarser grind.</p></div>
+</div>
+<h3>The two things that matter more than the dripper</h3>
+<div class="grid two">
+<div class="card"><h3>A burr grinder</h3><p class="small">A ${t("blade","blade grinder")} chops beans unevenly and makes ${t("fines","fines")}, a dust that clogs the filter and turns the cup bitter. A ${t("burr","burr grinder")} makes even pieces. If you buy one thing, buy this.</p></div>
+<div class="card"><h3>Fresh beans</h3><p class="small">Light and medium roasts, especially single origins, show off what pour over does best. Beans 2–4 weeks from their roast date beat a fancy bag that's sat on a shelf for months. Check the roast date on the bag.</p></div>
+</div>`},
+
+{sec:"show",title:"Grind and water",req:[{t:"mcq",id:"g1"},{t:"mcq",id:"g2"}],html:()=>`
+<span class="eyebrow">Two dials you set before you pour</span>
+<h2 tabindex="-1">Grind and water</h2>
+<div class="grid two">
+<div><h3 style="margin-top:0">Grind: match the brewer</h3>
+<div class="table-scroll"><table aria-label="Grind size by brewer" style="margin-top:0"><thead><tr><th scope="col">Brewer</th><th scope="col">Grind</th><th scope="col">Feels like</th></tr></thead><tbody>
+<tr class="hl"><th scope="row">Kalita Wave, V60</th><td>Medium-fine</td><td>Table salt</td></tr>
+<tr><th scope="row">Chemex</th><td>Medium-coarse</td><td>Kosher salt</td></tr>
+<tr><th scope="row">French press (for contrast)</th><td>Coarse</td><td>Sea salt</td></tr>
+</tbody></table></div>
+<div class="grid three" style="grid-template-columns:repeat(3,1fr);gap:.5rem">
+<figure class="figure" style="margin:0;text-align:center">${ART.grind(7,15,"Medium-fine: many small, even grains")}<figcaption>Medium-fine</figcaption></figure>
+<figure class="figure" style="margin:0;text-align:center">${ART.grind(11,11,"Medium-coarse: fewer, bigger grains")}<figcaption>Medium-coarse</figcaption></figure>
+<figure class="figure" style="margin:0;text-align:center">${ART.grind(16,8,"Coarse: a few large chunks")}<figcaption>Coarse</figcaption></figure>
+</div>
+<p class="small">The Chemex's thicker filter drains slowly, so it gets a coarser grind to keep the time on track.</p></div>
+<div><h3 style="margin-top:0">Water: 195–205°F</h3>
+<p>That's 90–96°C. A full boil (212°F) is too hot and pulls out bitter compounds. Below 195°F, the cup tastes sour.</p>
+<div class="callout"><strong>No thermometer?</strong><p>Bring the kettle to a boil, take it off the heat, and count 30 seconds. That lands you in the range.</p></div>
+<p><b>Fine-tune for the roast:</b></p>
+<ul><li><b>Light roasts</b> are dense and need more energy, so use the hot end: <b>200–205°F</b>.</li><li><b>Dark roasts</b> extract quickly and turn bitter easily, so use the cool end: <b>195–200°F</b>.</li></ul></div>
+</div>
+<h3>Check yourself</h3>
+${mcq("g1")}${mcq("g2")}`},
+
+{sec:"show",title:"The 1:15 recipe",req:[{t:"mcq",id:"r1"}],html:()=>`
+<span class="eyebrow">Ratio</span>
+<h2 tabindex="-1">The 1:15 recipe</h2>
+<p>A ${t("ratio","ratio")} of <b>1:15</b> means 1 gram of coffee for every 15 grams of water. Weigh both: scoops and tablespoons vary a lot. Water is easy because <b>1 g = 1 ml</b>.</p>
+<div class="grid two">
+<div class="table-scroll"><table><caption>Common amounts at 1:15</caption><thead><tr><th scope="col">Making</th><th scope="col">Water</th><th scope="col">Coffee</th><th scope="col">Bloom</th></tr></thead><tbody>
+<tr><th scope="row">Small mug</th><td>240 g</td><td>16 g</td><td>32 g</td></tr>
+<tr class="hl"><th scope="row">Large mug (our recipe)</th><td>300 g</td><td>20 g</td><td>40 g</td></tr>
+<tr><th scope="row">Two mugs</th><td>450 g</td><td>30 g</td><td>60 g</td></tr>
+<tr><th scope="row">Chemex for two</th><td>600 g</td><td>40 g</td><td>80 g</td></tr>
+</tbody></table></div>
+<div><p><b>Two rules cover every size:</b></p>
+<ul><li>Coffee = water ÷ 15</li><li>${t("bloom","Bloom")} = coffee × 2</li></ul>
+<p class="small muted">Want a lighter cup once the flavor is balanced? Move to 1:16 or 1:17 (more water for the same coffee). Strength is a taste preference. Sour and bitter aren't.</p></div>
+</div>
+<h3>Try the math</h3>
+<div class="calc" role="group" aria-labelledby="calc-h"><span id="calc-h" class="sr">Ratio calculator</span>
+<div><label for="calc-water">Water (g)</label><input type="number" id="calc-water" min="100" max="1500" step="10" value="${store.calcWater||300}" inputmode="numeric"></div>
+<div class="out" aria-live="polite"><span>Coffee</span><b id="calc-coffee"></b></div>
+<div class="out" aria-live="polite"><span>Bloom</span><b id="calc-bloom"></b></div>
+</div>
+${mcq("r1")}`},
+
+{sec:"show",title:"Watch a brew",req:[{t:"steps"}],html:()=>`
+<span class="eyebrow">Worked example</span>
+<h2 tabindex="-1">Watch Ana brew a cup</h2>
+<p>Ana has brewed pour over every morning for years. Follow along step by step, and read her thinking. It's the part videos usually skip.</p>
+<figure class="figure">${ART.timeline}<figcaption>The whole brew at a glance, for 20 g of coffee and 300 g of water.</figcaption></figure>
+${steps()}`},
+
+{sec:"show",title:"Read the clock",req:[{t:"cls",id:"clock"}],html:()=>`
+<span class="eyebrow">Diagnosing a cup</span>
+<h2 tabindex="-1">The clock is your best clue</h2>
+<p>Taste tells you something's wrong. The total brew time usually tells you why. If the time is off, the grind is almost always the cause. Change it by one or two clicks, and keep everything else the same.</p>
+<div class="table-scroll"><table><caption>Total time, from the first pour to the last drip</caption><thead><tr><th scope="col">Time</th><th scope="col">What it means</th><th scope="col">Next time</th></tr></thead><tbody>
+<tr><th scope="row">Under 2:30</th><td>Way too fast. The grind is too coarse, or the water channeled.</td><td>Grind finer and level the bed</td></tr>
+<tr><th scope="row">2:30–3:30</th><td>A bit fast and a bit sour</td><td>Grind a touch finer</td></tr>
+<tr class="hl"><th scope="row">3:30–4:00</th><td>The sweet spot</td><td>Enjoy it</td></tr>
+<tr><th scope="row">4:00–5:00</th><td>A bit slow and a bit bitter</td><td>Grind a touch coarser</td></tr>
+<tr><th scope="row">Over 5:00</th><td>Too slow and bitter, maybe clogged</td><td>Grind much coarser, and check your grinder</td></tr>
+</tbody></table></div>
+<div class="callout"><strong>When the time is right but the taste isn't</strong><p>Look past the grind. Too cool for the roast tastes sour, a full boil tastes bitter, and a papery taste means the filter wasn't rinsed.</p></div>
+<h3>Sort these cups: what's the fix?</h3>
+<p class="prompt">${CLS.clock.why}</p>
+${classify("clock")}`},
+
+{sec:"apply",title:"The brew bench",wide:true,req:[{t:"sim"}],html:()=>`
+<span class="eyebrow">Your turn · Practice</span>
+<h2 tabindex="-1">The brew bench</h2>
+<p>Here, a bad cup costs nothing. Work through five levels, from scaling a recipe to dialing in a mystery bag of beans. Each level unlocks the next.</p>
+<div id="sim-root">${sim()}</div>`, init:root=>initSim(root)},
+
+{sec:"apply",title:"Spot the mistakes",req:[{t:"spot"}],html:()=>`
+<span class="eyebrow">Your turn · Spot the mistakes</span>
+<h2 tabindex="-1">What went wrong for Jordan?</h2>
+<div class="scene"><span class="tag">The situation</span><p>Your friend Jordan brewed 20 g of coffee and texts you: <span class="quote">"It took over five minutes and it's bitter, and weirdly papery. Here's exactly what I did."</span></p></div>
+<p>Check every line that's a mistake, then check your review. Leave the lines that are fine unchecked.</p>
+${spot()}`},
+
+{sec:"apply",title:"Diagnose the cup",req:DIAG_Q.map(id=>({t:"mcq",id})),html:()=>`
+<span class="eyebrow">Your turn · Diagnose</span>
+<h2 tabindex="-1">Diagnose the cup</h2>
+<p>Four friends, four cups. For each one, pick the <b>single</b> change that fixes it. Hints are there if you need them.</p>
+${DIAG_Q.map(mcq).join("")}`},
+
+{sec:"integrate",title:"Back to your first cup",req:[{t:"conf",id:"conf2"}],html:()=>{
+  const g=store.guess!=null?GUESS[store.guess]:null; const r=simResults();
+  return `<span class="eyebrow">Make it yours</span>
+<h2 tabindex="-1">Back to your first cup</h2>
+<div class="scene"><span class="tag">Remember</span><p>Your Kalita Wave finished at 2:10, and the cup was sour and thin.</p></div>
+${g?`<div class="callout ${store.guess===2?"green":""}"><strong>You guessed: "${g.t}"</strong><p>${g.fb}</p></div>`:""}
+<p>Now you can see the whole picture. A 2:10 drain means the water raced through grounds that were too coarse, so too little flavor came out. That's under-extraction, which tastes sour. Grind one or two clicks finer, keep everything else the same, and brew again.</p>
+<div class="score"><div class="stat"><span class="num">${r.solved}/5</span>brew bench levels solved</div><div class="stat"><span class="num">${r.first}/5</span>solved on the first brew</div></div>
+<h3>How confident are you now?</h3>
+${confidence("conf2",true)}`; }},
+
+{sec:"integrate",title:"Your recipe card",req:[{t:"refl",id:"plan"}],html:()=>`
+<span class="eyebrow">Make it yours · Take it to the kitchen</span>
+<h2 tabindex="-1">Your recipe card</h2>
+<p>Keep this next to your kettle. Take a screenshot, or copy it into your notes.</p>
+<div class="jobaid" id="card"><h3>Slow Pour recipe: one large mug</h3>
+<div class="cols"><div><h4>You need</h4><ul><li><b>20 g</b> coffee, medium-fine (table salt)</li><li><b>300 g</b> filtered water at 195–205°F (boil, then wait 30 s)</li><li>Light roast: 200–205°F. Dark roast: 195–200°F.</li></ul>
+<h4>Brew</h4><ol><li>Rinse the filter. Pour the water away.</li><li>Add grounds, level the bed, tare, start the timer.</li><li><b>0:00</b> Bloom with 40 g. Wait until 0:30.</li><li>Spiral to <b>150 g</b> by 1:15.</li><li>Spiral to <b>225 g</b> by 2:00.</li><li>Spiral to <b>300 g</b> by 2:30.</li><li>The last drip falls at <b>3:30–4:00</b>.</li></ol></div>
+<div><h4>Fix it (one change at a time)</h4><ul><li>Fast and sour → grind finer</li><li>Slow and bitter → grind coarser</li><li>On time but sour → hotter water</li><li>On time but bitter → cooler water</li><li>Papery → rinse the filter</li><li>Balanced but too strong → 1:16 or 1:17</li></ul>
+<h4>Any size</h4><ul><li>Coffee = water ÷ 15</li><li>Bloom = coffee × 2</li></ul></div></div></div>
+<div class="btn-row"><button type="button" class="btn secondary" id="copy-card">Copy the recipe as text</button><span class="small" id="copy-status" role="status" aria-live="polite"></span></div>
+<h3>Your first week: three brews</h3>
+<p>Brewing again after a gap is what makes this stick. Brew on day 1, day 3 and day 7, and log each one here. Your log saves in this browser, so you can come back to this page anytime.</p>
+<div class="table-scroll"><table class="log"><caption class="sr">Brew log</caption><thead><tr><th scope="col">Brew</th><th scope="col">Total time</th><th scope="col">Taste</th><th scope="col">Next time I'll change…</th></tr></thead><tbody>
+${["Day 1","Day 3","Day 7"].map((d,i)=>{ const l=(store.log||{})[i]||{}; return `<tr><th scope="row">${d}</th><td data-l="Total time"><input type="text" data-log="${i}" data-f="time" value="${(l.time||"").replace(/"/g,"&quot;")}" placeholder="e.g. 3:45" aria-label="${d} total time"></td><td data-l="Taste"><select data-log="${i}" data-f="taste" aria-label="${d} taste">${["","Sour","A little sour","Balanced","A little bitter","Bitter","Papery"].map(o=>`<option ${l.taste===o?"selected":""} value="${o}">${o||"Choose…"}</option>`).join("")}</select></td><td data-l="Next time I'll change…"><input type="text" data-log="${i}" data-f="next" value="${(l.next||"").replace(/"/g,"&quot;")}" aria-label="${d}: next time I'll change"></td></tr>`; }).join("")}
+</tbody></table></div>
+<h3>Plan your first real brew</h3>
+${reflect("plan","What could get in your way at home (gear, time, beans), and how will you handle it?","<p>\"I only have a blade grinder right now, so I'll ask the shop to grind my beans for pour over until I can buy a burr grinder. I'll brew on Saturday, when I'm not rushing, and use my phone as the timer. The thing I'll watch most closely is the clock: if it's under 3:30, I'll go finer next time and change nothing else.\"</p>")}`},
+
+{sec:"integrate",title:"Learn more and finish",html:()=>`
+<span class="eyebrow">Make it yours · Keep going</span>
+<h2 tabindex="-1">Learn more</h2>
+<p>Once your cup is reliably balanced, try different beans, try a V60, or experiment with other pour patterns. These guides from Brewing Coffees, the source this course is adapted from, go deeper.</p>
+<ul class="resources">${RES.map(r=>`<li><a href="${r.u}" target="_blank" rel="noopener"><span class="r-title">${r.t}<span class="ico ext" aria-hidden="true"></span><span class="sr"> (opens in a new tab)</span></span><span class="r-meta"><span class="pill">Brewing Coffees</span>${r.m}</span><span class="r-desc">${r.d}</span></a></li>`).join("")}</ul>
+<div class="callout crema"><strong>One last step</strong><p>Select <b>Finish course</b> below to record your completion. Then go brew a cup.</p></div>
+<p class="small muted">Content adapted from Brewing Coffees' "How to Make Pour Over Coffee" guide, with the recipe adjusted to 1:15. Illustrations made for this course.</p>`}
+];
+
+/* ---------------- State ---------------- */
+const KEY="slowpour-pourover-v1";
+let store;
+function fresh(){ return {i:0,visited:{},q:{},conf:{},conf2:{},refl:{},cls:{},spot:null,steps:1,dials:{},guess:null,log:{},sim:null,settings:{fs:"100",spacing:false,motion:false}}; }
+try{ store=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||"{}")); }catch(e){ store=fresh(); }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(store)); }catch(e){} if(typeof refreshGate==="function") refreshGate(); }
+
+/* ---------------- Completion gating ---------------- */
+const MSG={mcq:"answer each question and land on the correct choice",cls:"sort every cup correctly",spot:"find all the mistakes and check your review",dials:"open all four dials",steps:"reveal all of Ana's steps",conf:"rate yourself on every topic",refl:"write a short response in the text box",guess:"make your guess",sim:"solve all five brew bench levels"};
+function reqDone(r){
+  switch(r.t){
+    case "mcq": return !!(store.q[r.id]&&store.q[r.id].solved);
+    case "cls": return CLS[r.id].items.every((it,i)=>store.cls[r.id+i]===it.a);
+    case "spot": return !!(store.spot&&store.spot.pass);
+    case "dials": return DIALS.every(d=>(store.dials||{})[d.k]);
+    case "steps": return (store.steps||1)>=STEPS.length;
+    case "conf": return TOPICS.every(([k])=>(store[r.id]||{})[k]!=null);
+    case "refl": return ((store.refl[r.id]||"").trim().length>=10);
+    case "guess": return store.guess!=null;
+    case "sim": return SIM.every((x,i)=>store.sim&&store.sim.solved[i]);
+  }
+  return true;
+}
+function unmet(i){ return (S[i].req||[]).filter(r=>!reqDone(r)); }
+function reachable(){ for(let k=0;k<S.length;k++){ if(unmet(k).length) return k; } return S.length-1; }
+function gateTarget(r){
+  const sc=document.getElementById("screen");
+  if(r.t==="mcq"){ return sc.querySelector(`[data-mcq="${r.id}"] input`); }
+  if(r.t==="dials"){ const b=[...sc.querySelectorAll("[data-dial]")].find(b=>!(store.dials||{})[b.dataset.dial]); if(b) return b; }
+  if(r.t==="conf"){ const k=TOPICS.find(([k])=>(store[r.id]||{})[k]==null); if(k) return sc.querySelector(`[name="${r.id}-${k[0]}"]`); }
+  if(r.t==="cls"){ const row=[...sc.querySelectorAll("[data-cls]")].find(x=>store.cls[r.id+x.dataset.i]!==CLS[r.id].items[+x.dataset.i].a); if(row) return row.querySelector(".btn"); }
+  const sel={spot:"#sp-0",steps:"#step-next",refl:`[data-refl="${r.id}"]`,guess:'input[name="guess"]',sim:"#brew-btn"}[r.t];
+  return sel?sc.querySelector(sel):null;
+}
+let gateWasLocked=false;
+function gateMsg(left){ return "To unlock Next, "+left.map(r=>MSG[r.t]).filter((m,i,a)=>a.indexOf(m)===i).join(", then ")+"."; }
+function refreshGate(){
+  const nb=document.getElementById("btn-next"); if(!nb||store.i==null) return;
+  const left=unmet(store.i), locked=left.length>0;
+  nb.setAttribute("aria-disabled",String(locked));
+  nb.classList.toggle("locked",locked);
+  const g=document.getElementById("gate");
+  if(locked){
+    if(g.classList.contains("warn")) g.textContent=gateMsg(left);
+    else { g.className="gate gate-hint"; g.textContent="Finish the activity on this page to unlock Next."; }
+  } else if(gateWasLocked){ g.className="gate ok"; g.textContent="✓ Activity complete. Select Next to continue."; }
+  gateWasLocked=locked;
+  if(typeof setChrome==="function") setChrome();
+}
+
+/* ---------------- Rendering ---------------- */
+const $screen=document.getElementById("screen"), $count=document.getElementById("count");
+const $back=document.getElementById("btn-back"), $next=document.getElementById("btn-next");
+function go(i,focus){
+  i=Math.max(0,Math.min(S.length-1,i,reachable())); store.i=i; store.visited[i]=true; save();
+  const s=S[i];
+  document.body.classList.toggle("wide",!!s.wide);
+  $screen.innerHTML=s.html();
+  setChrome();
+  bind($screen); if(s.init) s.init($screen);
+  const pct=Math.round(((i+1)/S.length)*100);
+  document.getElementById("progress-bar").style.width=pct+"%";
+  const pb=document.getElementById("progress"); pb.setAttribute("aria-valuenow",pct); pb.setAttribute("aria-valuetext",`Page ${i+1} of ${S.length}, ${SECTIONS[s.sec]}`);
+  $count.innerHTML=`<span class="sec-name">${SECTIONS[s.sec]} · </span>${i+1} of ${S.length}`;
+  $back.disabled=i===0;
+  $next.innerHTML=i===S.length-1?'Finish course <span aria-hidden="true">✓</span>':'Next <span aria-hidden="true">→</span>';
+  $next.setAttribute("aria-label",i===S.length-1?"Finish the course":"Next page");
+  document.title=`${s.title} | Pour Over Basics | Slow Pour`;
+  window.scrollTo(0,0);
+  const g=document.getElementById("gate"); g.className="gate"; g.textContent=""; gateWasLocked=unmet(i).length>0; refreshGate();
+  if(store.done&&i===S.length-1){ g.className="gate ok"; g.textContent="✓ Course complete. Your completion is recorded."; }
+  if(focus!==false){ const h=$screen.querySelector("h2"); if(h){ h.setAttribute("tabindex","-1"); h.focus(); } }
+}
+$back.addEventListener("click",()=>go(store.i-1));
+$next.addEventListener("click",()=>{
+  const left=unmet(store.i);
+  if(left.length){
+    const g=document.getElementById("gate"); g.className="gate warn"; g.textContent=gateMsg(left);
+    const tgt=gateTarget(left[0]); if(tgt){ tgt.scrollIntoView({block:"center",behavior:reduceMotion()?"auto":"smooth"}); tgt.focus({preventScroll:true}); }
+    return;
+  }
+  if(store.i<S.length-1) go(store.i+1); else finishCourse();
+});
+function reduceMotion(){ return document.body.classList.contains("reduce-motion")||matchMedia("(prefers-reduced-motion: reduce)").matches; }
+
+/* ---------------- Completion (harmless outside a SCORM player) ---------------- */
+function allDone(){ return S.every((s,k)=>unmet(k).length===0); }
+function findScorm(){ let w=window; for(let n=0;n<10&&w;n++){ try{ if(w.API_1484_11) return w.API_1484_11; }catch(e){} let p=null; try{ p=w.parent; }catch(e){} if(!p||p===w) break; w=p; } return null; }
+function reportComplete(){
+  const api=findScorm();
+  if(api){ try{ api.Initialize(""); }catch(e){} try{ api.SetValue("cmi.completion_status","completed"); api.SetValue("cmi.success_status","passed"); api.Commit(""); }catch(e){} }
+  try{ if(window.parent&&window.parent!==window) window.parent.postMessage({type:"complete"},"*"); }catch(e){}
+  setTimeout(releasePartaBlock,300);
+}
+function releasePartaBlock(){
+  try{
+    let w=window,frame=null;
+    for(let n=0;n<4;n++){ const f=w.frameElement; if(!f) break; frame=f; w=f.ownerDocument.defaultView; if(w.document.querySelector("[data-element-id]")) break; }
+    if(!frame) return;
+    const doc=frame.ownerDocument, view=doc.defaultView; let el=frame, prev=null;
+    while(el&&el!==doc.body){ if(view.getComputedStyle(el).position==="fixed"){ el.style.setProperty("position","relative","important"); el.style.setProperty("flex-grow","1"); el.style.setProperty("flex-direction","column"); if(prev) prev.style.setProperty("flex-grow","1"); return; } prev=el; el=el.parentElement; }
+  }catch(e){}
+}
+function openExternal(url){ let w=window; for(let n=0;n<10&&w;n++){ try{ const tb=w.open(url,"_blank"); if(tb){ try{ tb.opener=null; }catch(e){} return true; } }catch(e){} let p=null; try{ p=w.parent; }catch(e){} if(!p||p===w) break; w=p; } return false; }
+let passLink=false;
+document.addEventListener("click",e=>{
+  const a=e.target.closest&&e.target.closest('a[target="_blank"]');
+  if(passLink){ passLink=false; return; }
+  if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey) return;
+  e.preventDefault();
+  if(openExternal(a.href)) return;
+  let st=a.closest("ul").nextElementSibling;
+  if(!st||!st.classList.contains("link-status")){ st=document.createElement("p"); st.className="link-status small"; st.setAttribute("role","status"); a.closest("ul").after(st); }
+  st.textContent="If the page didn't open, copy this address into your browser: "+a.href;
+  passLink=true; a.click();
+});
+function finishCourse(){
+  const g=document.getElementById("gate");
+  if(!allDone()){ const k=reachable(); g.className="gate warn"; g.textContent="A few activities are still open. Taking you to the first one."; go(k); return; }
+  store.done=true; save(); reportComplete();
+  g.className="gate ok"; g.textContent="✓ Course complete. Your completion is recorded. Happy brewing!";
+}
+function setChrome(){ const r=document.documentElement.style; r.setProperty("--hh",document.querySelector("header.top").offsetHeight+"px"); r.setProperty("--fh",document.querySelector("nav.pager").offsetHeight+"px"); }
+window.addEventListener("resize",setChrome);
+
+/* ---------------- Simulator wiring ---------------- */
+function initSim(root){
+  const host=root.querySelector("#sim-root"); if(!host) return;
+  const sm=simState(), i=sm.lvl, L=SIM[i], s=simSettings(i);
+  const ro=host.querySelector("#readouts"); ro.innerHTML=readouts(sm.res[i],s);
+  const fb=host.querySelector("#sim-fb");
+  if(sm.res[i]) showSimFb(sm.res[i],false);
+  function rerender(focusSel){ host.innerHTML=sim(); initSim(root); if(focusSel){ const el=host.querySelector(focusSel); if(el) el.focus(); } }
+  function upd(){
+    if(L.bloomAuto) s.bloom=2*s.dose;
+    host.querySelector("#ratio-out").textContent=fmtRatio(s.water/s.dose);
+    host.querySelector("#d-bloom").textContent=s.bloom===0?"Skipping the bloom":"That's "+fmtRatio(s.bloom/s.dose)+"× your coffee's weight";
+    const go=host.querySelector("#grind-out"); go.textContent=s.grind+": "+GRIND_LABEL(s.grind);
+    host.querySelector("#in-grind").setAttribute("aria-valuetext",`Click ${s.grind}: ${GRIND_LABEL(s.grind)}`);
+    const ab=host.querySelector(".ctl-row .ro-sub"); if(ab&&L.bloomAuto) ab.textContent=`${s.bloom} g (2× your dose, set automatically)`;
+    save();
+  }
+  const lim={dose:[10,40,1],water:[200,700,10],bloom:[0,100,5]};
+  host.querySelectorAll("[data-num]").forEach(inp=>{ const k=inp.dataset.num; inp.addEventListener("change",()=>{ let v=Math.round(+inp.value); if(isNaN(v)) v=s[k]; v=Math.max(lim[k][0],Math.min(lim[k][1],v)); s[k]=v; inp.value=v; upd(); }); });
+  host.querySelectorAll("[data-inc],[data-dec]").forEach(b=>b.addEventListener("click",()=>{ const k=b.dataset.inc||b.dataset.dec, d=b.dataset.inc?1:-1; s[k]=Math.max(lim[k][0],Math.min(lim[k][1],s[k]+d*lim[k][2])); host.querySelector("#in-"+k).value=s[k]; upd(); }));
+  host.querySelector("#in-grind").addEventListener("input",e=>{ s.grind=+e.target.value; upd(); });
+  host.querySelectorAll('input[name="temp"]').forEach(r=>r.addEventListener("change",()=>{ s.temp=+r.value; upd(); }));
+  host.querySelectorAll('input[name="pour"]').forEach(r=>r.addEventListener("change",()=>{ s.pour=r.value; upd(); }));
+  host.querySelector("#in-rinse").addEventListener("change",e=>{ s.rinse=e.target.checked; upd(); });
+  const tour=host.querySelector("#tour-ok"); if(tour) tour.addEventListener("click",()=>{ sm.tour=false; save(); rerender("#brew-btn"); });
+  host.querySelectorAll("[data-lvl]").forEach(b=>b.addEventListener("click",()=>{ const j=+b.dataset.lvl; if(!simUnlocked(j)){ fb.className="fb show neutral"; fb.innerHTML=`<p>Solve Level ${j} first to unlock Level ${j+1}.</p>`; return; } sm.lvl=j; save(); rerender(`[data-lvl="${j}"]`); }));
+  const hb=host.querySelector("#sim-hint"); if(hb) hb.addEventListener("click",()=>{ sm.hint[i]=(sm.hint[i]||0)+1; save(); rerender(sm.hint[i]<L.hints.length?"#sim-hint":".goal .hint:last-of-type"); const h=host.querySelectorAll(".goal .hint"); const last=h[h.length-1]; if(last){ last.setAttribute("tabindex","-1"); last.focus(); } });
+  const sb=host.querySelector("#sim-sol"); if(sb) sb.addEventListener("click",()=>{ sm.showSol=sm.showSol===i?null:i; save(); rerender("#sim-sol"); });
+  host.querySelector("#brew-btn").addEventListener("click",()=>{
+    const r=brew(s,L), ok=L.check(s,r), prev=sm.last[i];
+    sm.tries[i]=(sm.tries[i]||0)+1;
+    if(sm.first[i]===undefined) sm.first[i]=ok;
+    let changed=0; if(prev) ["dose","water","grind","temp","rinse","bloom","pour"].forEach(k=>{ if(prev[k]!==s[k]) changed++; });
+    r.changed=changed; r.ok=ok;
+    sm.last[i]=Object.assign({},s); sm.res[i]=r;
+    if(ok) sm.solved[i]=true;
+    save();
+    rerender();
+    const f=host.querySelector("#sim-fb"); f.focus();
+  });
+  function showSimFb(r,announce){
+    const st=simSettings(i);
+    let coach="";
+    if(!r.ok&&r.changed>1&&i>=2) coach=`<p class="coach"><b>Coach:</b> You changed ${r.changed} things at once, so it's hard to tell which one mattered. Try changing one dial per brew.</p>`;
+    if(r.ok){
+      const nextBtn=i<SIM.length-1?`<div class="btn-row"><button type="button" class="btn primary" id="sim-next">Go to Level ${i+2}</button></div>`:`<p><b>All five levels solved.</b> Select Next to keep going.</p>`;
+      fb.className="fb show right"; fb.innerHTML=`<div class="fb-title">Correct. Level ${i+1} solved.</div><p>${r.taste}, ${r.strengthKey==="full"?"full strength":r.strength.toLowerCase()}, finished at ${fmtTime(r.time)}. ${["The bloom scaled with the dose, and so did every pour target.","A clean cup with no papery note, and an even extraction.","That's the grind doing its job: the clock is your gauge.","The time was fine all along. The water temperature was the dial to change.","That's dialing in: you read the clock and the taste, then fixed one problem at a time."][i]}</p>${nextBtn}`;
+      const nb=fb.querySelector("#sim-next"); if(nb) nb.addEventListener("click",()=>{ sm.lvl=i+1; save(); rerender(`[data-lvl="${i+1}"]`); host.querySelector(".goal h3").setAttribute("tabindex","-1"); host.querySelector(".goal h3").focus(); });
+    } else {
+      fb.className="fb show wrong"; fb.innerHTML=`<div class="fb-title">Try again.</div><p>${L.miss(st,r)}</p>${coach}${(sm.tries[i]||0)>=2?'<p class="small">A worked solution is now available under the goal.</p>':""}`;
+    }
+  }
+}
+
+/* ---------------- Bindings ---------------- */
+function bind(el){
+  el.querySelectorAll("[data-term]").forEach(b=>b.addEventListener("click",()=>openGloss(b.dataset.term,b)));
+
+  el.querySelectorAll("[data-mcq]").forEach(box=>{
+    const id=box.dataset.mcq, q=Q[id], fb=box.querySelector("#fb-"+id);
+    const labels=[...box.querySelectorAll(".opt")];
+    labels.forEach(l=>l.querySelector("input").addEventListener("change",()=>{ labels.forEach(x=>x.classList.remove("sel","is-right","is-wrong")); l.classList.add("sel"); }));
+    const hb=box.querySelector("[data-hint]");
+    if(hb) hb.addEventListener("click",()=>{ const h=box.querySelector("#hint-"+id); const open=h.hidden; h.hidden=!open; hb.setAttribute("aria-expanded",String(open)); hb.textContent=open?"Hide hint":"Need a hint?"; });
+    function show(i,announce){
+      const o=q.options[i], st=store.q[id];
+      labels.forEach(x=>x.classList.remove("sel","is-right","is-wrong"));
+      labels[i].classList.add(o.c?"is-right":"is-wrong");
+      labels[i].querySelector("input").checked=true;
+      if(o.c){
+        const others=q.options.map((x,j)=>j===i?"":`<li><b>${"ABCD"[j]}.</b> ${x.fb}</li>`).join("");
+        fb.className="fb show right";
+        fb.innerHTML=`<div class="fb-title">Correct.</div><p>${o.fb}</p><details><summary>Why the other choices don't work</summary><ul>${others}</ul></details>`;
+      } else {
+        fb.className="fb show wrong";
+        fb.innerHTML=`<div class="fb-title">Try again.</div><p>${o.fb}</p>`;
+      }
+      if(announce) fb.focus();
+    }
+    box.querySelector("[data-check]").addEventListener("click",()=>{
+      const sel=box.querySelector("input:checked");
+      if(!sel){ fb.className="fb show neutral"; fb.innerHTML=`<p>Choose an answer first, then check it.</p>`; fb.focus(); return; }
+      const i=+sel.value, ok=!!q.options[i].c;
+      const st=store.q[id]||(store.q[id]={attempts:0});
+      st.attempts++; if(st.first===undefined) st.first=ok; if(ok) st.solved=true; st.last=i; save();
+      show(i,true);
+    });
+    const st=store.q[id]; if(st&&st.solved&&st.last!=null) show(st.last,false);
+  });
+
+  // Opening guess
+  el.querySelectorAll('input[name="guess"]').forEach(r=>r.addEventListener("change",()=>{
+    store.guess=+r.value; save();
+    el.querySelectorAll("#guess .opt").forEach(l=>l.classList.toggle("sel",l.contains(r)));
+    el.querySelector("#guess-fb").classList.add("show");
+  }));
+
+  // Dials
+  el.querySelectorAll("[data-dial]").forEach(b=>b.addEventListener("click",()=>{
+    const d=DIALS.find(x=>x.k===b.dataset.dial), box=el.querySelector("#dial-detail");
+    const was=b.getAttribute("aria-expanded")==="true";
+    el.querySelectorAll("[data-dial]").forEach(x=>x.setAttribute("aria-expanded","false"));
+    if(was){ box.hidden=true; return; }
+    b.setAttribute("aria-expanded","true");
+    store.dials=store.dials||{}; store.dials[d.k]=true; save();
+    b.classList.add("viewed"); b.querySelector(".sr").textContent=" (viewed)";
+    box.innerHTML=`<h3>${d.n}</h3>${d.h}`; box.hidden=false; box.focus();
+  }));
+
+  // Classify
+  el.querySelectorAll("[data-cls]").forEach(row=>{
+    const id=row.dataset.cls, i=+row.dataset.i, it=CLS[id].items[i], mf=row.querySelector(".mini-fb");
+    const btns=[...row.querySelectorAll("[data-pick]")];
+    function show(j){
+      btns.forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.pick===j)));
+      const ok=j===it.a; mf.className="mini-fb show "+(ok?"right":"wrong");
+      mf.innerHTML=ok?`<b>Correct.</b> ${it.fb}`:`<b>Try again.</b> ${CLS[id].why}`;
+    }
+    btns.forEach(b=>b.addEventListener("click",()=>{ const j=+b.dataset.pick; store.cls[id+i]=j; save(); show(j); }));
+    if(store.cls[id+i]!=null) show(store.cls[id+i]);
+  });
+
+  // Spot the mistakes
+  const sc=el.querySelector("#spot-check");
+  if(sc){
+    const boxes=[...el.querySelectorAll("[data-spot]")];
+    if(store.spot) boxes.forEach((b,i)=>b.checked=!!store.spot.sel[i]);
+    function grade(announce){
+      let caught=0,false_=0;
+      SPOT.forEach((r,i)=>{
+        const c=boxes[i].checked, f=el.querySelector("#spfb-"+i);
+        if(r.err&&c){caught++; f.className="row-fb show right"; f.innerHTML=`<b>Good catch: that's a mistake.</b> ${r.fb}`;}
+        else if(r.err&&!c){f.className="row-fb show wrong"; f.innerHTML=`<b>You missed this one.</b> ${r.fb}`;}
+        else if(!r.err&&c){false_++; f.className="row-fb show wrong"; f.innerHTML=`<b>This line is fine.</b> ${r.fb}`;}
+        else { f.className="row-fb show right"; f.innerHTML=`<b>Fine as written.</b> ${r.fb}`; }
+      });
+      const total=SPOT.filter(r=>r.err).length, out=el.querySelector("#spot-fb"), perfect=caught===total&&false_===0;
+      if(announce){ store.spot.pass=perfect; save(); }
+      out.className="fb show "+(perfect?"right":"wrong");
+      out.innerHTML=`<div class="fb-title">${perfect?`You found all ${total} mistakes.`:`You found ${caught} of ${total} mistakes${false_?`, and flagged ${false_} line${false_>1?"s":""} that ${false_>1?"were":"was"} fine`:""}.`}</div>
+        <p>${perfect?"Jordan's slow, bitter brew came from the blade grinder's fines and the boiling water, and the papery taste came from the dry filter.":"Read the note under each line, change your checks, and check again."}</p>`;
+      if(announce) out.focus();
+    }
+    sc.addEventListener("click",()=>{ store.spot={sel:boxes.map(b=>b.checked)}; save(); grade(true); });
+    if(store.spot&&store.spot.sel) grade(false);
+  }
+
+  // Worked example steps
+  const sn=el.querySelector("#step-next"), sa=el.querySelector("#step-all");
+  function showSteps(n,focusIdx){ store.steps=n; save(); STEPS.forEach((x,k)=>{ el.querySelector("#step-"+k).hidden=k>=n; }); if(n>=STEPS.length){ sn.hidden=true; sa.hidden=true; } if(focusIdx!=null){ const st=el.querySelector("#step-"+focusIdx); st.focus(); } }
+  if(sn){ sn.addEventListener("click",()=>{ const n=Math.min(STEPS.length,(store.steps||1)+1); showSteps(n,n-1); if(n>=STEPS.length) el.querySelector("#step-"+(n-1)).focus(); }); sa.addEventListener("click",()=>showSteps(STEPS.length,(store.steps||1))); }
+
+  // Ratio calculator
+  const cw=el.querySelector("#calc-water");
+  if(cw){ const calc=()=>{ const w=Math.max(0,+cw.value||0); store.calcWater=w; save(); const c=w/15; el.querySelector("#calc-coffee").textContent=(Math.round(c*10)/10)+" g"; el.querySelector("#calc-bloom").textContent=(Math.round(c*2*10)/10)+" g"; }; cw.addEventListener("input",calc); calc(); }
+
+  // Confidence
+  el.querySelectorAll("[data-conf]").forEach(r=>r.addEventListener("change",()=>{ store[r.dataset.conf][r.dataset.topic]=+r.value; save(); }));
+
+  // Reflection
+  el.querySelectorAll("[data-refl]").forEach(ta=>ta.addEventListener("input",()=>{ store.refl[ta.dataset.refl]=ta.value; save(); }));
+  el.querySelectorAll("[data-model]").forEach(b=>b.addEventListener("click",()=>{
+    const m=el.querySelector("#m-"+b.dataset.model); const open=!m.classList.contains("show");
+    m.classList.toggle("show",open); b.setAttribute("aria-expanded",String(open)); b.textContent=open?"Hide sample answer":"Compare with a sample answer";
+  }));
+
+  // Brew log
+  el.querySelectorAll("[data-log]").forEach(f=>f.addEventListener(f.tagName==="SELECT"?"change":"input",()=>{ store.log=store.log||{}; const r=store.log[f.dataset.log]=store.log[f.dataset.log]||{}; r[f.dataset.f]=f.value; save(); }));
+
+  // Copy recipe
+  const cc=el.querySelector("#copy-card");
+  if(cc) cc.addEventListener("click",async()=>{
+    const text=el.querySelector("#card").innerText, st=el.querySelector("#copy-status");
+    let ok=false;
+    try{ await navigator.clipboard.writeText(text); ok=true; }catch(e){
+      try{ const ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); ok=document.execCommand("copy"); ta.remove(); }catch(e2){}
+    }
+    if(ok){ st.textContent="Copied. Paste it into your notes app."; }
+    else { const r=document.createRange(); r.selectNodeContents(el.querySelector("#card")); const s=getSelection(); s.removeAllRanges(); s.addRange(r); st.textContent="Your browser blocked copying, so the card is selected. Press Ctrl+C (or Cmd+C) to copy it."; }
+  });
+}
+
+/* ---------------- Dialogs ---------------- */
+const dMenu=document.getElementById("dlg-menu"), dGloss=document.getElementById("dlg-gloss");
+let returnFocus=null;
+function openDlg(d,from){ returnFocus=from||document.activeElement; d.showModal(); }
+[dMenu,dGloss].forEach(d=>{
+  d.querySelector("[data-close]").addEventListener("click",()=>d.close());
+  d.addEventListener("close",()=>{ if(returnFocus&&document.contains(returnFocus)) returnFocus.focus(); });
+  d.addEventListener("click",e=>{ if(e.target===d) d.close(); });
+});
+document.getElementById("btn-menu").addEventListener("click",e=>{ buildOutline(); openDlg(dMenu,e.currentTarget); const cur=dMenu.querySelector('[aria-current="step"]'); if(cur) cur.scrollIntoView({block:"center"}); });
+document.getElementById("btn-gloss").addEventListener("click",e=>openGloss(null,e.currentTarget));
+function buildOutline(){
+  let html="", last=null; const reach=reachable();
+  S.forEach((s,i)=>{
+    if(s.sec!==last){ html+=`<li class="sec" aria-hidden="true">${SECTIONS[s.sec]}</li>`; last=s.sec; }
+    const lock=i>reach;
+    html+=`<li><button type="button" data-go="${i}" ${i===store.i?'aria-current="step"':""} ${lock?'aria-disabled="true" class="locked"':""}><span class="dot" aria-hidden="true">${lock?'<span class="ico lock"></span>':(store.visited[i]?'<span class="ico check"></span>':"")}</span><span>${s.title}<span class="sr">${lock?" (locked: finish earlier pages first)":store.visited[i]?" (visited)":""}, ${SECTIONS[s.sec]}</span></span></button></li>`;
+  });
+  const ol=document.getElementById("outline"); ol.innerHTML=html;
+  ol.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{ if(b.getAttribute("aria-disabled")==="true") return; returnFocus=null; dMenu.close(); go(+b.dataset.go); }));
+}
+function openGloss(key,from){
+  const list=document.getElementById("gloss-list");
+  list.innerHTML=Object.entries(GLOSSARY).sort((a,b)=>a[1].term.localeCompare(b[1].term)).map(([k,g])=>`<dt id="g-${k}" class="${k===key?"hl":""}" tabindex="-1">${g.term}</dt><dd>${g.def}</dd>`).join("");
+  openDlg(dGloss,from);
+  if(key){ const dt=document.getElementById("g-"+key); dt.scrollIntoView({block:"center"}); dt.focus(); }
+}
+
+/* ---------------- Settings ---------------- */
+function applySettings(){
+  const st=store.settings;
+  document.documentElement.style.setProperty("--fsm",(+st.fs/100)||1); setChrome();
+  document.body.classList.toggle("spacious",!!st.spacing);
+  document.body.classList.toggle("reduce-motion",!!st.motion);
+  document.querySelectorAll('input[name="fs"]').forEach(r=>r.checked=(r.value===st.fs));
+  document.getElementById("opt-spacing").checked=!!st.spacing;
+  document.getElementById("opt-motion").checked=!!st.motion;
+}
+document.querySelectorAll('input[name="fs"]').forEach(r=>r.addEventListener("change",()=>{ store.settings.fs=r.value; save(); applySettings(); }));
+document.getElementById("opt-spacing").addEventListener("change",e=>{ store.settings.spacing=e.target.checked; save(); applySettings(); });
+document.getElementById("opt-motion").addEventListener("change",e=>{ store.settings.motion=e.target.checked; save(); applySettings(); });
+const $reset=document.getElementById("btn-reset");
+$reset.addEventListener("click",()=>{
+  if($reset.dataset.armed!=="1"){ $reset.dataset.armed="1"; $reset.textContent="Select again to confirm: clear all answers, ratings and notes"; return; }
+  const st=store.settings; store=fresh(); store.settings=st; save(); dMenu.close(); go(0);
+});
+dMenu.addEventListener("close",()=>{ $reset.dataset.armed=""; $reset.textContent="Start over (clears saved progress)"; });
+
+applySettings();
+go(store.i||0,false);
+})();
+</script>
+</body>
+</html>
