@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Build an eCourse with Claude</title>
-<meta name="claude:search" content="An interactive eCourse for instructional designers on building an eLearning course with Claude in sprints: kickoff, intake, prototype, alpha, beta and gold. Learners follow a designer whose course needed two redos, then read a client's message and write their own kickoff message to Claude. It is rated on whether Claude could build a quality course from it, with the reply Claude would send. Clean cobalt-and-highlighter studio styling with a route map of the build stages.">
+<meta name="claude:search" content="An interactive eCourse for instructional designers on building an eLearning course with Claude in sprints: kickoff, intake, prototype, alpha, beta and gold. Learners follow a designer whose course needed two redos, then read a client's message and their own notes and write a kickoff message to Claude. It is rated on whether Claude could build a quality course from it, with the reply Claude would send. Clean cobalt-and-highlighter studio styling with a route map of the build stages.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -236,13 +236,16 @@ dl.gloss dd{margin:.1rem 0 0}
 .model dl{margin:.4rem 0 0}
 .model dt{font-weight:700;margin-top:.5rem}
 .model dd{margin:.1rem 0 0}
-textarea#prompt{width:100%;font:inherit;font-size:1rem;line-height:1.5;color:var(--ink);background:var(--surface-2);border:1px solid var(--outline-strong);border-radius:var(--r12);padding:.7rem .85rem;margin:.5rem 0 .3rem;resize:vertical;min-height:14rem}
+textarea#prompt{width:100%;font:inherit;font-size:1rem;line-height:1.5;color:var(--ink);background:var(--surface-2);border:1px solid var(--outline-strong);border-radius:var(--r12);padding:.7rem .85rem;margin:.5rem 0 .3rem;resize:vertical;min-height:11rem}
 textarea#prompt:focus-visible{outline:3px solid var(--primary);outline-offset:1px}
 .pmsg{background:var(--surface-2);border:1px solid var(--outline);border-radius:var(--r4) var(--r12) var(--r12) var(--r12);padding:.75rem .9rem;font-size:.98rem}
 .pmsg p{margin:0 0 .6rem}
 .pmsg p:last-child{margin:0}
 .av.pri{background:var(--accent);color:var(--ink)}
 .rgrid .who{margin-top:0}
+.dn{background:var(--container);color:var(--on-container);border-radius:var(--r16);padding:.9rem 1.1rem}
+.dnotes{margin:0;padding-left:1.2rem;font-size:.98rem}
+.dnotes li{margin:.3rem 0}
 .facts{margin:0}
 .facts dt{font-weight:700;margin-top:.7rem;font-size:.95rem}
 .facts dt:first-child{margin-top:0}
@@ -467,43 +470,49 @@ const RULES=[
  {id:"lean",n:"Stays lean",q:"Does it leave out what the workspace already does, and anything that skips intake or the sprints?"}
 ];
 const PRIYA=[
- "Hi! Thanks so much for helping with this. Quick background: we're Harbor Lane Bikes, three shops, and I run service across all of them. No Parta account or anything, this one's just ours.",
- "Here's my headache. Our new techs keep skipping the 10-minute safety check (brakes, tires, quick releases, headset, chain) whenever a customer says “just do the gears.” Last spring a bike went out with the brake pads worn to the metal, and the rider came back after a near miss. I can't have that again.",
- "The new folks are in their first month. Most of them have wrenched on their own bikes, but never on a customer's.",
- "I'm picturing a short online course, 15 minutes tops. Plain HTML is fine. Let's call it “new-tech safety check.” I've attached our checklist and Marco's walkthrough notes.",
- "Could we have the whole thing done and polished by Friday? Oh, and maybe a click-to-reveal card for each of the 12 checklist items? And please make sure it's accessible. Our last vendor forgot."
+ "Hi! Thanks for taking this on.",
+ "Here's what's going on. Our new mechanics keep skipping the safety check when a customer says “just do the gears.” Last spring a bike went out with the brake pads worn down to the metal, and the rider came back after a near miss. That can't happen again.",
+ "The new folks are in their first month. Most of them have fixed their own bikes, but never a customer's.",
+ "The check takes about 10 minutes: brakes, tires, the wheels clamped on tight, steering and chain. Marco, our head mechanic, wrote up how he walks new people through it. I've attached that and our checklist.",
+ "Could we have it all done by Friday? And maybe something they click through, one card for each item on the checklist? Oh, and please make sure it works for everyone. The last training company we used forgot."
 ];
-const CONTEXT=PRIYA.join("\n\n");
+const NOTES=[
+ "Client: Harbor Lane Bikes, three bike shops. Priya Shah runs service. They're not set up in Parta, so there's no brand to pull.",
+ "Format: you and Priya agreed on a single-file HTML eCourse, about 15 minutes.",
+ "Project name: new-tech safety check.",
+ "Priya isn't a designer. Her ideas are worth hearing, but you decide what Claude needs."
+];
+const CONTEXT="Message from the client, Priya Shah:\n"+PRIYA.join("\n")+"\n\nThe designer's own notes:\n"+NOTES.join("\n");
 const HEUR={
  client:/harbor lane/i,
  name:/new-tech safety check|project name/i,
  type:/(html|e-?course|online course|e-?learning)[\s\S]{0,80}\d+\s*min|\d+\s*min[\s\S]{0,80}(html|e-?course|online course|e-?learning)/i,
  topic:/(10|ten)-minute|brakes|safety check (on|for|of)/i,
- audience:/new (service )?techs|first month/i,
+ audience:/new (service )?(techs|mechanics)|first month/i,
  source:/checklist|marco|attached|source/i,
  problem:/skip|near miss|worn|came back|comeback/i
 };
-const LEAN_BAD=/wcag|accessib|merrill|polished|whole (thing|course)|in one go|all at once|click[- ]to[- ]reveal/i;
+const LEAN_BAD=/wcag|accessib|works for everyone|merrill|polished|whole (thing|course)|all done|in one go|all at once|click[- ]?(to[- ]reveal|through)|card for each/i;
 const HINT2={
- client:"Who is the course for, as a client? And is there a Parta company Claude should pull branding from? Priya answers both in her first line.",
- name:"What will the project folder be called? Priya suggested a name.",
- type:"What kind of course is it, and how long? Priya says what she's picturing.",
- topic:"What exactly does the course teach? Name the check and what it covers.",
- audience:"Who takes the course, and what do they already know how to do?",
- source:"What should every fact in the course trace back to? Priya attached two things.",
- problem:"What goes wrong today, and what did it cost last spring? That's what lets Claude check whether a course is the right fix and build realistic practice.",
- lean:"Some of Priya's asks are things the workspace does anyway, and one skips the sprints. Which lines would Claude push back on or ignore?"
+ client:"Who's the client, and is there a Parta brand to pull? Your notes answer both.",
+ name:"What will the project be called? It's in your notes.",
+ type:"What kind of course, and how long? Your notes say what you agreed with Priya.",
+ topic:"What exactly does the course teach? Priya lists what the check covers.",
+ audience:"Who takes the course, and what can they already do? Priya says both.",
+ source:"What should every fact in the course come from? Priya attached two things.",
+ problem:"What goes wrong today, and what did it cost last spring? It lets Claude check whether a course is the right fix and build realistic practice.",
+ lean:"Two of Priya's ideas would make Claude push back, and one is something every course already does. Which lines are they?"
 };
 const MODEL=`Hi Claude, I'd like to start a new project.
 
-Client: Harbor Lane Bikes, a three-shop bike chain. It's a personal project, so there's no Parta company.
+Client: Harbor Lane Bikes, three bike shops. There's no Parta company, so no brand to pull.
 Project name: new-tech safety check.
-A single-file HTML eCourse, about 15 minutes. The client would like it soon (she mentioned Friday).
+A single-file HTML eCourse, about 15 minutes. Priya would like it soon (she mentioned Friday).
 
-Topic: the 10-minute safety check on every bike that comes in for service: brakes, tires, quick releases, headset and chain.
-Audience: new service techs in their first month. Most have worked on their own bikes, but never a customer's.
+Topic: the 10-minute safety check on every bike that comes in for service: brakes, tires, wheel quick releases, steering and chain.
+Audience: new mechanics in their first month. Most have fixed their own bikes, but never a customer's.
 
-The problem: when a customer says "just do the gears," new techs skip the check. Last spring a bike went out with the brake pads worn to the metal, and the rider came back after a near miss.
+The problem: when a customer says "just do the gears," new mechanics skip the check. Last spring a bike went out with the brake pads worn to the metal, and the rider came back after a near miss.
 
 Source: the attached safety-check checklist and Marco's walkthrough notes.`;
 const LEVELS=["Kickoff","Intake","Prototype review","Feedback","Ship it"];
@@ -519,14 +528,15 @@ function getSample(){
 function evalPrompt(txt){
   return `You build single-file HTML eCourses with instructional designers in a workspace that already sets the design defaults: Merrill's First Principles, the Serious eLearning Manifesto, scenario practice, WCAG 2.2 AA, an intake proposal before any design, sprints (prototype, alpha, beta, gold) with a private test link after each build, and layout checks. A kickoff message only needs what's different about the project.
 
-A learner (an instructional designer) read this message from their client, Priya:
+A learner (an instructional designer) has this context:
 """
 ${CONTEXT}
 """
 
 They then wrote the kickoff message below to you. Rate it on one question: could you build a quality course from it, starting intake with nothing to ask? Grade each criterion "met", "partly" or "missing":
 ${RULES.map(r=>`- ${r.id}: ${r.n}. ${r.q}`).join("\n")}
-Notes on "lean": mentioning a deadline is fine. It is "missing" if the message asks for a finished or polished course in one pass, requires click-to-reveal content, or asks for things the workspace already does (accessibility, Merrill, test links); "partly" if it only passes Priya's ideas along as open questions.
+Be generous: most reasonable kickoffs should pass. Mark a criterion "met" whenever the fact is there, in any words, even briefly. Use "partly" only when something Claude needs is clearly incomplete (for example, an audience with no hint of what they already know).
+Notes on "lean": mentioning the Friday deadline is fine. It is "missing" if the message asks for the whole course finished in one pass, requires click-through cards, or asks for things the workspace already does (accessibility or "works for everyone", Merrill, test links); "partly" if it only passes one of Priya's ideas along as an open question.
 
 Each note is one or two short sentences, in second person, quoting the learner's words where useful. For a criterion that isn't met, ask a guiding question; never write the missing text for them.
 
@@ -589,7 +599,7 @@ function studio(){
   }).join("")}</ol>
   <div class="goal" id="goal">
     <div class="gt">
-      <p><b>Level 1: Kickoff.</b> Priya Shah runs service at Harbor Lane Bikes. She needs a course for her new techs and has just sent you this message. Write your kickoff message to Claude.</p>
+      <p><b>Level 1: Kickoff.</b> Priya Shah runs service at Harbor Lane Bikes. She needs a course for her new mechanics and has just sent you this message. Use it and your own notes to write your kickoff message to Claude.</p>
       <p><b>Goal:</b> Claude can build a quality course from your message and start intake with nothing to ask, and nothing to push back on.</p>
     </div>
     <button class="btn secondary" type="button" id="tour-btn">How the studio works</button>
@@ -600,9 +610,14 @@ function studio(){
       <div class="who"><span class="av pri" aria-hidden="true">P</span>Priya Shah, service manager</div>
       <div class="pmsg">${PRIYA.map(x=>`<p>${esc(x)}</p>`).join("")}</div>
     </section>
+    <div class="chat">
+    <section class="dn" id="dn" aria-labelledby="dn-h">
+      <h3 id="dn-h">Your notes</h3>
+      <ul class="dnotes">${NOTES.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+    </section>
     <section class="compose" id="compose" aria-labelledby="compose-h">
       <div class="compose-head"><h3 id="compose-h"><label for="prompt">Your kickoff message to Claude</label></h3><span class="wc" id="wc"></span></div>
-      <textarea id="prompt" rows="11" ${solved?"readonly":""} aria-describedby="prompt-help">${esc(sm.text)}</textarea>
+      <textarea id="prompt" rows="9" ${solved?"readonly":""} aria-describedby="prompt-help">${esc(sm.text)}</textarea>
       <p class="small muted" id="prompt-help">Write it in your own words, as you'd send it.</p>
       <div class="btn-row">
         <button class="btn primary" type="button" id="send-btn" ${solved?"disabled":""}>Check my message</button>
@@ -610,6 +625,7 @@ function studio(){
       </div>
       <div id="hint-host" aria-live="polite">${sm.hint&&!solved?`<div class="hintbox"><b>Hint ${sm.hint}</b>${hintText(sm.result,sm.hint)}</div>`:""}</div>
     </section>
+    </div>
     <section class="reply" id="reply" aria-labelledby="reply-h">
       <h3 id="reply-h">How ready is your message?</h3>
       <div id="reply-body" aria-live="polite">${sm.result?resultHtml(sm.result):`<p class="muted" style="margin:0">Check your message to see whether Claude could build a quality course from it, and the reply Claude would send.</p>`}</div>
@@ -621,12 +637,12 @@ function modelBtn(){ return `<div class="model"><h3>Stuck? See a model kickoff</
 function modelBody(){
   return `<div class="msg">${MODEL.split("\n\n").map(p=>`<p>${esc(p)}</p>`).join("")}</div>
   <dl><dt>What it keeps</dt><dd>The six things a kickoff needs, plus the job problem in Priya's own words, so Claude can check the need at intake and build realistic practice. The deadline stays too: it's useful, not a demand.</dd>
-  <dt>What it leaves out</dt><dd>A polished course in one go (Claude starts with intake and a prototype), click-to-reveal cards (they ask for clicks, not thinking) and accessibility (every course already meets WCAG 2.2 AA).</dd></dl>
+  <dt>What it leaves out</dt><dd>"All done by Friday" as one finished build (Claude starts with intake and a prototype), click-through cards (they ask for clicks, not thinking) and "works for everyone" (every course already meets accessibility standards, WCAG 2.2 AA).</dd></dl>
   <p class="small muted" style="margin:.6rem 0 0">Write your own version. Copying it word for word skips the practice.</p>`;
 }
 
 const TOUR=[
- {sel:"#notes",t:"Priya's message",p:"This is what your client sent you. Some of it belongs in a kickoff and some of it doesn't."},
+ {sel:"#notes",t:"Priya's message",p:"Priya is your client. Most of what Claude needs is in her message and your notes beside it, but not everything Priya asks for belongs in a kickoff."},
  {sel:"#compose",t:"Your kickoff",p:"Write the message you'd send Claude, then select Check my message. You'll see what's ready, what's missing, and the reply Claude would send."},
  {sel:"#btn-tools",t:"The Toolbox",p:"The Kickoff tab in the Toolbox lists what a kickoff needs and what the workspace already does. Hints open after your first check."}
 ];

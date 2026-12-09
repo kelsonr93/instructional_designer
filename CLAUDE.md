@@ -92,6 +92,8 @@ tools/
   - **Have a clear purpose:** know the decision or skill it practices.
   - **The 3 C's:** a realistic **challenge**, a **choice** among plausible options, and a realistic **consequence** for each choice.
   - **Show, don't tell:** let people speak and act. Showing: "It takes too long to process TPS reports," Steve says. Telling: Steve says he's concerned about the delay in processing TPS reports. Give a client's or member's facts as their own words (a message, a quote), not a labeled summary.
+  - **Characters talk like real people:** a client, stakeholder or member uses plain, everyday words, never instructional design or tool jargon (no "HTML," "Parta," "click-to-reveal" or "accessible"). Give what the learner's own role would know (for example, the designer's project notes) separately, labeled as theirs.
+  - **Difficulty:** about 85% of a practice task should be easy to get right from the context given, leaving a few plausible slips that teach something through feedback.
 - When a client has brand settings in the Parta workspace (Instructional_Designer MCP), pull the branding from there.
 
 ## Course patterns (single-file HTML eCourses)
