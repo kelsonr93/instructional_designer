@@ -33,6 +33,7 @@
   5. Ship it: decide between artifact review, a Parta link embed and SCORM packaging.
 - **Other practice:** sort feedback into useful and vague.
 - **Look:** "Sprint Studio". Cobalt `#2145C9` (primary, white text), highlighter yellow `#FFD93D` (accent fill, dark text), pale cobalt `#E3E9FF` container with `#102266` text, studio grey `#F4F5F9` background, ink `#16181F`, green `#1E7A46` for correct, red `#B3261E` for errors. Space Grotesk for headings, Atkinson Hyperlegible for body text. The navigation is a vertical route rail on the left (from 840px), unlike the header stage map in Slow Pour.
+- **Toolbox (Dec 9 comments):** a flat, filled-tonal header button (no outline, 12px corners) that turns solid cobalt while open; the drawer has square corners at the owner's request, overriding the usual 16–28px drawer corners.
 - **Learner controls (Dec 9 feedback):** the header has one button, **Toolbox**, because the build studio sends learners to it. There is no Menu: the rail already lists the pages, so a collapsible **Reading options** section at the bottom of the rail holds text size, spacing, reduced motion and Start over.
 - **Voice:** friendly, conversational coach. Present tense, active voice.
 
