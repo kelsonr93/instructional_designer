@@ -78,7 +78,7 @@ tools/
 
 ## Course patterns (single-file HTML eCourses)
 
-Reference build: `projects/hawaiiusa-certification-of-trust/courses/cot-ecourse/index.html`. Start new courses from its structure.
+Reference build: `projects/hawaiiusa-certification-of-trust/courses/cot-ecourse/index.html`. Start new courses from its structure. It was built before the Manifesto, Material Design 3 and learning interactives standards (Dec 9), and is kept as is for now. Where it differs from "Design defaults" (for example, 44px rather than 48px touch targets, no levels or toolbox in practice), new courses follow the defaults.
 
 - **Structure:** Merrill sections (Start here, What you already know, See how it works, Your turn, Make it yours). Use a worked example with fading guidance: prompts shown first, then hints on request. Add confidence ratings before and after, plus reflections.
 - **Gated navigation:** Next stays locked (`aria-disabled`, with a status message saying what's left) until the page's activity is done: questions answered correctly, sorts complete, every rating given, reflections written. Learners can go back to any page they've reached. The menu shows locked and completed pages with flat, brand-colored icons (SVG masks, not emoji).
