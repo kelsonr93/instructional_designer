@@ -22,7 +22,8 @@ tools/
 
 ## Workflow
 
-- Before you design anything, propose intake options (audience, objectives, scope, tone) and wait for confirmation.
+- A new project can start from a short prompt: client, project name, course type and length, topic, audience and source material. Everything else comes from this file, so the prompt only needs what's different.
+- Before you design anything, propose intake options (audience, objectives, scope, tone) and wait for confirmation. At intake, also check the need (Serious eLearning Manifesto): is training the right fix, or would a job aid or process change do more? Tie the objectives to a performance goal, and propose follow-through after the course (job aid, manager check-in, spaced practice) and how results will be measured.
 - After each build, publish the course as a **private artifact page** so the user can test it quickly. Keep the same artifact across revisions, and record its link in the project README.
 - Check the layout at 1366×768, 1920×1080 and 2560×1440, plus a phone width.
 - **Two phases in Parta.** Use whatever is easiest and cheapest while the course is still changing. Package for the LMS only when the client is ready for final production and export.
@@ -47,7 +48,22 @@ tools/
 ## Design defaults
 
 - Use Merrill's First Principles: problem-centered, then activation, demonstration, application and integration.
-- Follow the UDL guidelines and the Laws of UX. Meet WCAG 2.2 AA: keyboard access, focus management, live-region feedback, and 44px tap targets.
+- Follow the [Serious eLearning Manifesto](https://elearningmanifesto.org/): performance-focused rather than content-focused, meaningful to learners, engagement-driven rather than attendance-driven. In practice:
+  - Practice is realistic decisions in authentic contexts, not fact recall. Feedback shows the real-world consequence of each choice.
+  - Teach a conceptual model (for example, who does what in a trust), link it to the steps of each example, and use it in feedback.
+  - Show examples and counterexamples with the thinking behind them. Let learners make mistakes safely, and model spotting and fixing errors.
+  - Use interactivity for reflection, application and rehearsal, not page-turning or click-to-reveal for its own sake.
+  - Respect what learners already know (activation, confidence ratings), and prepare them to apply the skill on the job, including obstacles they'll meet.
+  - Aim for long-term impact: spaced practice and follow-through after the course. Iterate: test with learners and SMEs, and refine.
+- Follow the UDL guidelines and the Laws of UX. Meet WCAG 2.2 AA: keyboard access, focus management, live-region feedback, and touch targets of at least 48×48px (44px is the floor for pointer-only controls).
+- Use [Material Design 3](https://m3.material.io/) for interface structure, with the client's brand for color and type:
+  - **Color roles:** map brand colors to roles (primary, secondary, surface, error, outline) and always pair each fill with its "on" color for text and icons. Container colors are fills, never text. Check contrast: 4.5:1 for body text, 3:1 for large text, icons and borders.
+  - **Breakpoints:** compact under 600px (phone), medium 600–839, expanded 840–1199, large 1200–1599, extra-large 1600+. Go from one pane to two as width grows (the document beside the question from 1200px).
+  - **States:** show hover, focus and pressed with a state layer in the content color (hover 8%, focus 10%, pressed 10% opacity; disabled content at 38%). Always keep a visible focus ring as well.
+  - **Shape:** use one corner scale: 4, 8, 12, 16 and 28px, plus fully rounded for pill buttons and chips. Dialogs and drawers use the 16–28px end.
+  - **Elevation:** use few levels. Shadows only for things that float above the page (drawers, dialogs, sticky bars).
+  - **Motion:** enter with emphasized decelerate `cubic-bezier(.05,.7,.1,1)`, exit with emphasized accelerate `cubic-bezier(.3,0,.8,.15)`, in about 200–350ms. Turn motion off under `prefers-reduced-motion`.
+  - **Dialogs:** 280–560px wide over a dimmed scrim. **Landmarks:** one banner (header), one main, one contentinfo (footer), and a labeled nav; headings in order.
 - Voice: present tense, active voice, conversational.
 - Scenarios align to the objectives. Distractors are plausible mistakes. Each option gets its own explanatory feedback.
 - When a client has brand settings in the Parta workspace (Instructional_Designer MCP), pull the branding from there.
@@ -75,4 +91,4 @@ Reference build: `projects/hawaiiusa-certification-of-trust/courses/cot-ecourse/
 
 ## Environment
 
-- The "instructional_designer" cloud environment allows `mcp.parta.io`, `app.parta.io`, the Parta S3 host and Google Fonts, so Block Builder preview links can be opened with Playwright.
+- The "instructional_designer" cloud environment allows `mcp.parta.io`, `app.parta.io`, the Parta S3 host and Google Fonts, so Block Builder preview links can be opened with Playwright. It also allows `elearningmanifesto.org` and `m3.material.io` for design reference. The Material site needs JavaScript, so read it with Playwright rather than curl.
