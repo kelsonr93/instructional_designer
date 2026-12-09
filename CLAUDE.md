@@ -98,6 +98,7 @@ Reference build: `projects/hawaiiusa-certification-of-trust/courses/cot-ecourse/
   - Include a glossary only when the topic has enough terminology to need one.
   - Add other learner tools when they help, for example a toolbox or cheat sheet, a progress or objectives view, a notes panel, or a replay of the intro tour.
   - Don't add controls that do nothing useful for this course.
+  - Add a button only when it's needed and its purpose isn't better served elsewhere in the course. For example, if a side rail lists the pages, don't also add a Menu that repeats it; put the remaining options in the rail.
   - Depart from any template, including the patterns below, whenever that helps learning.
 
 - **Structure:** Merrill sections (Start here, What you already know, See how it works, Your turn, Make it yours). Use a worked example with fading guidance: prompts shown first, then hints on request. Add confidence ratings before and after, plus reflections.

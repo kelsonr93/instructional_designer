@@ -66,10 +66,11 @@ header.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bot
 
 /* ---------- Shell: route rail + page ---------- */
 .shell{display:grid;grid-template-columns:minmax(0,1fr)}
-@media (min-width:1200px){.shell{grid-template-columns:var(--rail) minmax(0,1fr)}}
+@media (min-width:840px){.shell{grid-template-columns:var(--rail) minmax(0,1fr)}}
+@media (min-width:840px) and (max-width:1199px){:root{--rail:14.5rem}}
 .rail{display:none}
-@media (min-width:1200px){
-  .rail{display:block;position:sticky;top:var(--hh,60px);align-self:start;height:calc(100vh - var(--hh,60px) - var(--fh,90px));overflow:auto;background:var(--surface);border-right:1px solid var(--outline);padding:1.1rem .75rem 1.5rem}
+@media (min-width:840px){
+  .rail{display:flex;flex-direction:column;justify-content:space-between;gap:1rem;position:sticky;top:var(--hh,60px);align-self:start;height:calc(100vh - var(--hh,60px) - var(--fh,90px));overflow:auto;background:var(--surface);border-right:1px solid var(--outline);padding:1.1rem .75rem 1.5rem}
 }
 .route{list-style:none;margin:0;padding:0}
 .route .sec{font-family:"Space Grotesk",Arial,sans-serif;font-weight:700;font-size:.85rem;color:var(--muted);padding:.9rem .6rem .3rem}
@@ -139,7 +140,12 @@ dl.gloss dd{margin:.1rem 0 0}
 .settings legend{font-weight:700;padding:0 .3rem}
 .settings label{display:flex;align-items:center;gap:.6rem;min-height:44px;cursor:pointer}
 .settings input{width:1.25rem;height:1.25rem;accent-color:var(--primary)}
-#dlg-menu .route{margin:.5rem 0 1rem}
+.opts{border-top:1px solid var(--outline);padding-top:.5rem}
+.opts summary{font-weight:700;font-size:.92rem;min-height:44px;display:flex;align-items:center;padding:0 .6rem;border-radius:var(--r12);cursor:pointer;color:var(--muted)}
+.opts summary:hover{box-shadow:inset 0 0 0 100vmax rgba(22,24,31,.08)}
+.opts[open] summary{color:var(--ink)}
+.opts .settings{padding:.4rem .3rem 0;font-size:.92rem}
+.opts .btn{width:100%}
 
 /* ---------- Start here ---------- */
 .hero{display:grid;gap:1.25rem;margin-top:.4rem}
@@ -261,13 +267,30 @@ body.reduce-motion .loop{stroke-dashoffset:0}
   <div class="top-row">
     <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#2145C9"/><path d="M10 32h7l5-12h6l5 12h5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="32" r="3.6" fill="#fff"/><circle cx="38" cy="32" r="4.6" fill="#FFD93D" stroke="#16181F" stroke-width="1.6"/></svg><span class="brand-txt"><b>Build an eCourse with Claude</b><small>Sprint Studio</small></span></div>
     <button class="hbtn" id="btn-tools" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7h-4V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zM10 5h4v2h-4zm10 14H4v-5h5v2h6v-2h5zm0-7h-5v-1H9v1H4V9h16z"/></svg>Toolbox</button>
-    <button class="hbtn" id="btn-menu" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>Menu</button>
   </div>
   <div class="progress-wrap" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><div class="progress-bar" id="progress-bar"></div></div>
 </header>
 
 <div class="shell">
-  <nav class="rail" aria-label="Course route"><ul class="route" id="rail"></ul></nav>
+  <aside class="rail" aria-label="Course pages and reading options">
+    <nav aria-label="Course pages"><ul class="route" id="rail"></ul></nav>
+    <details class="opts">
+      <summary>Reading options</summary>
+      <div class="settings">
+        <fieldset><legend>Text size</legend>
+          <label><input type="radio" name="fs" value="100"> Standard</label>
+          <label><input type="radio" name="fs" value="112.5"> Large</label>
+          <label><input type="radio" name="fs" value="125"> Larger</label>
+        </fieldset>
+        <fieldset><legend>Reading comfort</legend>
+          <label><input type="checkbox" id="opt-spacing"> Extra line and letter spacing</label>
+          <label><input type="checkbox" id="opt-motion"> Reduce motion</label>
+        </fieldset>
+        <p class="small muted">Your progress saves in this browser.</p>
+        <button class="btn secondary" type="button" id="btn-reset">Start over</button>
+      </div>
+    </details>
+  </aside>
   <main id="main" tabindex="-1"><div class="screen" id="screen"></div></main>
 </div>
 
@@ -283,26 +306,6 @@ body.reduce-motion .loop{stroke-dashoffset:0}
     </div>
   </nav>
 </footer>
-
-<dialog id="dlg-menu" class="drawer" aria-labelledby="menu-title">
-  <div class="dlg-head"><h2 id="menu-title">Menu</h2><button class="hbtn" type="button" data-close>Close</button></div>
-  <div class="dlg-body">
-    <nav aria-label="Course pages"><ul class="route" id="outline"></ul></nav>
-    <div class="settings">
-      <fieldset><legend>Text size</legend>
-        <label><input type="radio" name="fs" value="100"> Standard</label>
-        <label><input type="radio" name="fs" value="112.5"> Large</label>
-        <label><input type="radio" name="fs" value="125"> Larger</label>
-      </fieldset>
-      <fieldset><legend>Reading comfort</legend>
-        <label><input type="checkbox" id="opt-spacing"> Extra line and letter spacing</label>
-        <label><input type="checkbox" id="opt-motion"> Reduce motion</label>
-      </fieldset>
-    </div>
-    <p class="small muted">Your progress saves in this browser.</p>
-    <button class="btn secondary" type="button" id="btn-reset">Start over (clears saved progress)</button>
-  </div>
-</dialog>
 
 <dialog id="dlg-tools" class="drawer" aria-labelledby="tools-title">
   <div class="dlg-head"><h2 id="tools-title">Toolbox</h2><button class="hbtn" type="button" data-close>Close</button></div>
@@ -656,11 +659,10 @@ function routeHtml(){
   return h;
 }
 function buildRoute(){
-  ["rail","outline"].forEach(id=>{
+  ["rail"].forEach(id=>{
     const ul=document.getElementById(id); ul.innerHTML=routeHtml();
     ul.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{
       if(b.getAttribute("aria-disabled")==="true"){ const g=document.getElementById("gate"); g.className="gate warn"; g.textContent="Finish the earlier pages to unlock this one."; return; }
-      if(id==="outline"){ returnFocus=null; dMenu.close(); }
       go(+b.dataset.go);
     }));
   });
@@ -720,18 +722,13 @@ function finishCourse(){
 }
 
 /* ---------------- Dialogs ---------------- */
-const dMenu=document.getElementById("dlg-menu"), dTools=document.getElementById("dlg-tools");
+const dTools=document.getElementById("dlg-tools");
 let returnFocus=null;
 function openDlg(d,from){ returnFocus=from||document.activeElement; d.showModal(); }
-[dMenu,dTools].forEach(d=>{
+[dTools].forEach(d=>{
   d.querySelector("[data-close]").addEventListener("click",()=>d.close());
   d.addEventListener("close",()=>{ if(returnFocus&&document.contains(returnFocus)) returnFocus.focus(); });
   d.addEventListener("click",e=>{ if(e.target===d) d.close(); });
-});
-document.getElementById("btn-menu").addEventListener("click",e=>{
-  buildRoute(); openDlg(dMenu,e.currentTarget);
-  const cur=dMenu.querySelector('[aria-current="step"]'), body=dMenu.querySelector(".dlg-body");
-  if(cur){ const b=body.getBoundingClientRect(), r=cur.getBoundingClientRect(); body.scrollTop+=r.top-b.top-(b.height-r.height)/2; }
 });
 document.getElementById("btn-tools").addEventListener("click",e=>{ openDlg(dTools,e.currentTarget); showTab(store.tab||"kickoff",true); });
 const TABS=["kickoff","sprints","feedback","words"];
@@ -762,10 +759,10 @@ document.getElementById("opt-spacing").addEventListener("change",e=>{ store.sett
 document.getElementById("opt-motion").addEventListener("change",e=>{ store.settings.motion=e.target.checked; save(); applySettings(); });
 const $reset=document.getElementById("btn-reset");
 $reset.addEventListener("click",()=>{
-  if($reset.dataset.armed!=="1"){ $reset.dataset.armed="1"; $reset.textContent="Select again to confirm: clear all progress"; return; }
-  const st=store.settings; store=fresh(); store.settings=st; save(); dMenu.close(); go(0);
+  if($reset.dataset.armed!=="1"){ $reset.dataset.armed="1"; $reset.textContent="Select again to clear all progress"; return; }
+  const st=store.settings; store=fresh(); store.settings=st; save(); $reset.dataset.armed=""; $reset.textContent="Start over"; go(0);
 });
-dMenu.addEventListener("close",()=>{ $reset.dataset.armed=""; $reset.textContent="Start over (clears saved progress)"; });
+$reset.addEventListener("blur",()=>{ $reset.dataset.armed=""; $reset.textContent="Start over"; });
 
 applySettings();
 go(store.i||0,false);
