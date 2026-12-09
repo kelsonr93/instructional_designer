@@ -57,9 +57,10 @@ header.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bot
 .brand-txt{display:flex;flex-direction:column;line-height:1.1}
 .brand-txt b{font-family:"Space Grotesk",Arial,sans-serif;font-size:1.1rem}
 .brand-txt small{font-size:.8rem;color:var(--muted);font-weight:700}
-.hbtn{font:inherit;font-weight:700;font-size:.95rem;min-height:48px;padding:0 1.1rem;border-radius:999px;border:1px solid var(--outline-strong);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:.45rem}
-.hbtn:hover{box-shadow:inset 0 0 0 100vmax rgba(22,24,31,.08)}
-.hbtn:active{box-shadow:inset 0 0 0 100vmax rgba(22,24,31,.10)}
+.hbtn{font:inherit;font-weight:700;font-size:.95rem;min-height:48px;padding:0 1.15rem 0 .95rem;border-radius:var(--r12);border:0;background:var(--container);color:var(--on-container);cursor:pointer;display:inline-flex;align-items:center;gap:.5rem;transition:background .2s}
+.hbtn:hover{box-shadow:inset 0 0 0 100vmax rgba(16,34,102,.08)}
+.hbtn:active{box-shadow:inset 0 0 0 100vmax rgba(16,34,102,.10)}
+.hbtn[aria-expanded="true"],.hbtn.open{background:var(--primary);color:var(--on-primary)}
 .hbtn svg{width:1.2rem;height:1.2rem;fill:currentColor}
 .progress-wrap{height:4px;background:var(--container)}
 .progress-bar{height:100%;width:0;background:var(--primary);transition:width .35s var(--enter)}
@@ -805,10 +806,10 @@ let returnFocus=null;
 function openDlg(d,from){ returnFocus=from||document.activeElement; d.showModal(); }
 [dTools].forEach(d=>{
   d.querySelector("[data-close]").addEventListener("click",()=>d.close());
-  d.addEventListener("close",()=>{ if(returnFocus&&document.contains(returnFocus)) returnFocus.focus(); });
+  d.addEventListener("close",()=>{ document.getElementById("btn-tools").classList.remove("open"); if(returnFocus&&document.contains(returnFocus)) returnFocus.focus(); });
   d.addEventListener("click",e=>{ if(e.target===d) d.close(); });
 });
-document.getElementById("btn-tools").addEventListener("click",e=>{ openDlg(dTools,e.currentTarget); showTab(TABS.includes(store.tab)?store.tab:"kickoff",true); });
+document.getElementById("btn-tools").addEventListener("click",e=>{ e.currentTarget.classList.add("open"); openDlg(dTools,e.currentTarget); showTab(TABS.includes(store.tab)?store.tab:"kickoff",true); });
 const TABS=["kickoff","sprints","feedback","words"];
 function showTab(name,focusTab){
   TABS.forEach(k=>{ const t=document.getElementById("tab-"+k), on=k===name; t.setAttribute("aria-selected",String(on)); t.tabIndex=on?0:-1; document.getElementById("pane-"+k).hidden=!on; });
