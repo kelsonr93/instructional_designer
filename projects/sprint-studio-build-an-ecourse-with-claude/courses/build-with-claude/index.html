@@ -247,6 +247,24 @@ textarea#prompt:focus-visible{outline:3px solid var(--primary);outline-offset:1p
 .dn{background:var(--container);color:var(--on-container);border-radius:var(--r16);padding:.9rem 1.1rem}
 .dnotes{margin:0;padding-left:1.2rem;font-size:.98rem}
 .dnotes li{margin:.3rem 0}
+.ko{display:grid;gap:1.25rem;margin-top:.4rem}
+@media (min-width:1200px){.ko{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}}
+.ko-msg{margin:0;background:var(--surface);border:1px solid var(--outline);border-radius:var(--r16);padding:1rem 1.15rem}
+.ko-msg figcaption{display:flex;align-items:center;gap:.55rem;font-weight:700;margin-bottom:.6rem}
+.ko-msg .av{background:var(--ink)}
+.ko-body{background:var(--surface-2);border:1px solid var(--outline);border-radius:var(--r4) var(--r12) var(--r12) var(--r12);padding:.8rem .95rem}
+.ko-body p{margin:0 0 .55rem}
+.ko-body p:last-child{margin:0}
+.ko-line{display:flex;gap:.6rem;align-items:flex-start}
+.num{flex:0 0 1.6rem;height:1.6rem;border-radius:50%;background:var(--primary);color:#fff;font-weight:700;font-size:.85rem;display:grid;place-items:center;margin-top:.1rem}
+.ko-list{background:var(--container);color:var(--on-container);border-radius:var(--r16);padding:1rem 1.2rem}
+.ko-list ol{margin:.2rem 0 0;padding-left:1.4rem}
+.ko-list li{margin:.5rem 0}
+.ko-list li::marker{font-weight:700}
+.ko-tips{display:grid;gap:1rem;margin-top:1.25rem}
+@media (min-width:1200px){.ko-tips{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+.ko-tips ul{margin:.2rem 0 0;padding-left:1.2rem}
+.ko-tips li{margin:.35rem 0}
 .facts{margin:0}
 .facts dt{font-weight:700;margin-top:.7rem;font-size:.95rem}
 .facts dt:first-child{margin-top:0}
@@ -359,7 +377,7 @@ body.reduce-motion .loop{stroke-dashoffset:0}
         <li>Sprints, with a private test link after each build</li>
         <li>Layout checks at laptop and desktop sizes</li>
       </ul>
-      <p class="note">Ask for something different only when this project needs it, and say why.</p>
+      <p class="note">Ask for something different only when this project needs it, and say why. For a worked example, see the "What Claude needs to start" page.</p>
     </div>
     <div role="tabpanel" id="pane-sprints" aria-labelledby="tab-sprints" tabindex="0" hidden>
       <h3>Prototype</h3><p>The look and feel, the outline, one representative page and the core activity. <b>Judge the direction</b>, not the polish.</p>
@@ -450,7 +468,8 @@ const S=[
  {sec:"know",title:"Rate yourself",html:()=>`<h2>Rate yourself</h2>${planned(["A confidence rating for each of the five objectives (not yet, somewhat, confident), shown again at the end beside your second rating."])}`},
  {sec:"know",title:"Which first message?",html:()=>`<h2>Which first message?</h2>${planned(["Two real-looking first messages for the same course. You predict which one gets a better first build and say why, before you see what each one produced."],1)}`},
  {sec:"see",title:"Who does what",html:()=>`<h2>Who does what</h2>${planned(["The model behind the whole course: <b>you bring what's different; the workspace brings the rest</b>.","An animated route from kickoff to gold. At each stop, it shows what you decide and what Claude does, and what it costs to change your mind there."],3)}`},
- {sec:"see",title:"Dev's kickoff and intake",html:()=>`<h2>Dev's kickoff and intake</h2>${planned(["A worked example: Dev, a designer at a dental group, starts a course on sterilizing instruments.","Dev's kickoff message, Claude's intake proposal, and Dev's reply, with Dev's thinking shown at each step: why the brief is short, and how Dev pushes back on a course when a checklist would do more."],"1 and 2")}`},
+ {sec:"see",title:"What Claude needs to start",html:()=>kickoffDemo()},
+ {sec:"see",title:"Dev's intake",html:()=>`<h2>Dev's intake</h2>${planned(["Claude's intake proposal for Dev's course, and Dev's reply, with Dev's thinking shown at each step: what Dev checks first, and how Dev pushes back when a checklist on the wall would do more than a course."],2)}`},
  {sec:"see",title:"Dev's sprint reviews",html:()=>`<h2>Dev's sprint reviews</h2>${planned(["Dev reviews the prototype, alpha and beta. The guidance fades: at the prototype you see Dev's thinking, at the alpha you get prompts, and at the beta you predict Dev's feedback before you see it."],"3 and 4")}`},
  {sec:"turn",title:"The build studio",wide:true,req:[{t:"lvl",n:0}],html:()=>studio(),init:el=>initStudio(el)},
  {sec:"turn",title:"Sharpen the feedback",html:()=>`<h2>Sharpen the feedback</h2>${planned(["Eight pieces of real-sounding feedback on a beta. You sort each one: useful as it is, or too vague to act on. For each vague one, you pick the rewrite that says where, what you saw, what you expected and why."],4)}`},
@@ -458,6 +477,42 @@ const S=[
  {sec:"yours",title:"Rate yourself again",html:()=>`<h2>Rate yourself again</h2>${planned(["Rate the five objectives again, side by side with your first rating."])}`},
  {sec:"yours",title:"Your next course",html:()=>`<h2>Your next course</h2>${planned(["A plan: which course you'll start with the template this week, and what you'll judge at its prototype.","A <b>One last step</b> callout: select <b>Finish course</b> to record completion."])}`}
 ];
+
+/* ---------------- Demonstration: a good kickoff ---------------- */
+const KO=[
+ {k:"Client",t:"Client: Bright Smile Dental, eight clinics. They have brand settings in Parta.",why:"Whose brand to use, and where to find it."},
+ {k:"Project name",t:"Project name: instrument sterilization.",why:"It names the project folder, so everything has one home."},
+ {k:"Course type and length",t:"A single-file HTML eCourse, about 20 minutes.",why:"Sets the size of the build and how many activities fit."},
+ {k:"Topic",t:"Topic: cleaning, packing and sterilizing instruments between patients, and reading the indicator strips.",why:"What the course teaches, and where it stops."},
+ {k:"Audience",t:"Audience: new dental assistants in their first two weeks. Most learned this in school, but not on our equipment.",why:"Who they are and what they already know, so the course skips the basics and practices what's new."},
+ {k:"The job problem",t:"The problem: new assistants overload the sterilizer, so some packs don't get hot enough. Two failed spore tests this year each closed a room for a day.",why:"What goes wrong and what it costs. It lets Claude check whether a course is the right fix, and build practice around the real mistake."},
+ {k:"Source material",t:"Source: the attached sterilization procedure and the sterilizer manual.",why:"Every fact in the course comes from here, not from memory."}
+];
+function kickoffDemo(){
+  return `<h2>What Claude needs to start</h2>
+  <p class="lead">Dev builds courses for a group of dental clinics. Here's the first message Dev sends Claude for a new one. It's short, and Claude starts intake without a single question back.</p>
+  <div class="ko">
+    <figure class="ko-msg">
+      <figcaption><span class="av" aria-hidden="true">D</span>Dev's kickoff message</figcaption>
+      <div class="ko-body"><p>Hi Claude, I'd like to start a new project.</p>${KO.map((x,i)=>`<p class="ko-line"><span class="num" aria-hidden="true">${i+1}</span><span><span class="sr">Part ${i+1}, ${x.k}: </span>${x.t}</span></p>`).join("")}</div>
+    </figure>
+    <section class="ko-list" aria-labelledby="ko-h">
+      <h3 id="ko-h">What each part gives Claude</h3>
+      <ol>${KO.map(x=>`<li><b>${x.k}.</b> ${x.why}</li>`).join("")}</ol>
+    </section>
+  </div>
+  <div class="ko-tips">
+    <section class="panel" aria-labelledby="lo-h"><h3 id="lo-h">Leave out</h3>
+      <ul><li>What every course already gets: accessibility, sound design principles, a test link after each build.</li>
+      <li>Design decisions: page counts, quiz types, "make it fun." Claude proposes those at intake, where you can shape them.</li>
+      <li>Asking for the finished course in one go. Claude builds in sprints, so you see the direction early.</li></ul>
+    </section>
+    <section class="panel" aria-labelledby="ns-h"><h3 id="ns-h">Not sure of something?</h3>
+      <p>Say so. "We haven't picked a length yet" is a fine line. Claude asks, or suggests something at intake.</p>
+      <p style="margin:0">Your client's own words are useful too. If they told you what goes wrong, pass it on as they said it.</p>
+    </section>
+  </div>`;
+}
 
 /* ---------------- Build studio, level 1: the kickoff ---------------- */
 const RULES=[
@@ -600,7 +655,7 @@ function studio(){
   }).join("")}</ol>
   <div class="goal" id="goal">
     <div class="gt">
-      <p><b>Level 1: Kickoff.</b> Priya Shah runs service at Harbor Lane Bikes. She needs a course for her new mechanics and has just sent you this message. Use it and your own notes to write your kickoff message to Claude.</p>
+      <p><b>Level 1: Kickoff.</b> Priya Shah runs service at Harbor Lane Bikes. She needs a course for her new mechanics and has just sent you this message. Use it and your own notes to write your kickoff message to Claude, the way Dev did.</p>
       <p><b>Goal:</b> Claude can build a quality course from your message and start intake with nothing to ask, and nothing to push back on.</p>
     </div>
     <button class="btn secondary" type="button" id="tour-btn">How the studio works</button>
@@ -698,7 +753,7 @@ function bindModel(el){
 }
 
 /* ---------------- State ---------------- */
-const KEY="sprintstudio-build-with-claude-v3";
+const KEY="sprintstudio-build-with-claude-v4";
 let store;
 function fresh(){ return {i:0,visited:{},sim:null,settings:{fs:"100",spacing:false,motion:false}}; }
 try{ store=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||"{}")); }catch(e){ store=fresh(); }
