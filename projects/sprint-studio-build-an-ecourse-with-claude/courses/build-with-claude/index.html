@@ -354,6 +354,9 @@ textarea#prompt:focus-visible{outline:3px solid var(--primary);outline-offset:1p
 .btn[aria-disabled="true"]{opacity:.38;cursor:not-allowed}
 .sec-h{margin:2rem 0 .3rem;font-size:1.35rem}
 .same{margin:.9rem 0 0;background:var(--container);color:var(--on-container);border-radius:var(--r12);padding:.7rem 1rem}
+.disclaimer{grid-column:1/-1;margin-top:0;border:1px solid var(--outline-strong);border-left:6px solid var(--primary);border-radius:var(--r12);background:var(--surface);padding:.9rem 1.15rem}
+.disclaimer h3{margin:0 0 .3rem;font-size:1.05rem}
+.disclaimer p{margin:.3rem 0 0}
 .ship{list-style:none;margin:.3rem 0 0;padding:0;display:grid;gap:.5rem}
 .ship li{background:var(--surface-2);border:1px solid var(--outline);border-radius:var(--r12);padding:.6rem .85rem}
 .ship b{display:block}
@@ -456,7 +459,7 @@ body.reduce-motion .loop{stroke-dashoffset:0}
         <li><b>Source material</b>: where the facts come from</li>
       </ul>
       <h3>Already in the workspace</h3>
-      <p>The workspace is the project you chat with Claude in. Its house rules, which Claude reads at the start of every chat, already cover these, so you don't need to ask for them:</p>
+      <p>The workspace is the project you chat with Claude in. In this course, its house rules live in a custom CLAUDE.md file that Claude reads at the start of every chat. They already cover these, so the examples don't ask for them:</p>
       <ul>
         <li>Proven design principles: practice built on real problems and decisions, not fact quizzes (Merrill's First Principles, the Serious eLearning Manifesto)</li>
         <li>Accessibility: works with a keyboard and screen readers (WCAG 2.2 AA)</li>
@@ -464,7 +467,7 @@ body.reduce-motion .loop{stroke-dashoffset:0}
         <li>Building in rounds, with a private test link after each build</li>
         <li>Layout checks at laptop and desktop sizes</li>
       </ul>
-      <p class="note">Ask for something different only when this project needs it, and say why. For a worked example, see the "What Claude needs to start" page.</p>
+      <p class="note">Starting from scratch, without that file? Claude doesn't know these yet, so mention the ones that matter for your project. Either way, ask for something different only when the project needs it, and say why. For a worked example, see the "What Claude needs to start" page.</p>
     </div>
     <div role="tabpanel" id="pane-sprints" aria-labelledby="tab-sprints" tabindex="0" hidden>
       <h3>How many builds?</h3><p>As many as the project needs, and no more. A small change can take one build. A new course often takes three: a first look, every page, then a version tried with learners.</p>
@@ -490,7 +493,8 @@ body.reduce-motion .loop{stroke-dashoffset:0}
     <div role="tabpanel" id="pane-words" aria-labelledby="tab-words" tabindex="0" hidden>
       <dl class="gloss">
         <dt>Kickoff</dt><dd>Your first message to Claude about a new course: the seven things in the Kickoff tab.</dd>
-        <dt>Workspace</dt><dd>The project you chat with Claude in. Its house rules tell Claude how every course is built, so your messages only need what's different.</dd>
+        <dt>CLAUDE.md</dt><dd>A file of instructions Claude reads at the start of every chat in a project. This course assumes one with instructional design context built in.</dd>
+        <dt>Workspace</dt><dd>The project you chat with Claude in. Its house rules (in CLAUDE.md) tell Claude how every course is built, so your messages only need what's different.</dd>
         <dt>Prototype, alpha, beta, gold</dt><dd>Names you may hear for builds: prototype (a first look), alpha (every page, rough), beta (ready to try with learners) and gold (final). Not every project needs all four.</dd>
         <dt>Learning objectives</dt><dd>What learners can do by the end, said as actions ("load the sterilizer to the chart"), not "understand."</dd>
         <dt>HTML eCourse</dt><dd>A course built as a web page. "Single-file" means one file holds everything, so it opens in any browser.</dd>
@@ -562,6 +566,9 @@ const S=[
         <li><span class="bul"><span class="ico" style="--m:var(--i-dot)" aria-hidden="true"></span></span><span>New words are in the Toolbox's <b>Words</b> tab. Your progress saves in this browser, so you can stop and come back.</span></li>
       </ul>
     </section>
+  <aside class="disclaimer" aria-labelledby="dis-h"><h3 id="dis-h">About this course</h3>
+    <p>The examples run on a custom <b>CLAUDE.md</b> file: instructions Claude reads at the start of every chat, with instructional design context built in. That includes design principles, accessibility, a plan before any building, and a private test link after each build. That's why the kickoff messages here are short.</p>
+    <p>Starting from scratch, Claude won't have that context. Add what matters for your project to your messages, and use your own judgment about the rest.</p></aside>
   </div>`},
  {sec:"know",title:"Which first message?",req:[{t:"dec",id:"first"}],html:()=>firstHtml(),init:el=>bindDecisions(el,{first:FIRST})},
  {sec:"see",title:"Working with Claude",html:()=>roundHtml()+whoHtml(),init:el=>{ initRound(el); initWho(el); }},
@@ -943,7 +950,7 @@ function nextHtml(){
   </div>
   <section class="panel first" aria-labelledby="fs-h" style="margin-top:1.25rem"><h3 id="fs-h">Your first session</h3>
    <ol class="checks">
-    <li>Open a new chat with Claude in your workspace, where the house rules are set up.</li>
+    <li>Open a new chat with Claude. If your team has a CLAUDE.md with design context, work in that project. If not, add what matters to you, such as accessibility or how you like to review, to your first message.</li>
     <li>Paste the kickoff message from your template and send it.</li>
     <li>Read Claude's plan closely. Say what's right and what to change. Nothing is built until you agree.</li>
     <li>After each build, open the test link, go through it as a learner would, and reply with where, what you saw, what you expected and why.</li>
@@ -976,7 +983,7 @@ function kickoffDemo(){
   </div>
   <div class="ko-tips">
     <section class="panel" aria-labelledby="lo-h"><h3 id="lo-h">Leave out</h3>
-      <ul><li>What every course already gets: accessibility, sound design principles, a test link after each build.</li>
+      <ul><li>What every course already gets from the workspace's CLAUDE.md: accessibility, sound design principles, a test link after each build. Starting from scratch? Mention the ones that matter to you.</li>
       <li>Design decisions: page counts, quiz types, "make it fun." Claude proposes those at intake, where you can shape them.</li>
       <li>Asking for the finished course in one go. Claude builds in rounds, so you see the direction early.</li></ul>
     </section>
