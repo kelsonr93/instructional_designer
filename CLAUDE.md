@@ -87,6 +87,11 @@ tools/
   - **Dialogs:** 280–560px wide over a dimmed scrim. **Landmarks:** one banner (header), one main, one contentinfo (footer), and a labeled nav; headings in order.
 - Voice: present tense, active voice, conversational.
 - Scenarios align to the objectives. Distractors are plausible mistakes. Each option gets its own explanatory feedback.
+- **Scenario-based branching:** build every scenario and practice case to these rules:
+  - **Begin with the end in mind:** know what learners should be able to do when they finish it.
+  - **Have a clear purpose:** know the decision or skill it practices.
+  - **The 3 C's:** a realistic **challenge**, a **choice** among plausible options, and a realistic **consequence** for each choice.
+  - **Show, don't tell:** let people speak and act. Showing: "It takes too long to process TPS reports," Steve says. Telling: Steve says he's concerned about the delay in processing TPS reports. Give a client's or member's facts as their own words (a message, a quote), not a labeled summary.
 - When a client has brand settings in the Parta workspace (Instructional_Designer MCP), pull the branding from there.
 
 ## Course patterns (single-file HTML eCourses)
