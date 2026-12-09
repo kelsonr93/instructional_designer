@@ -56,6 +56,11 @@ tools/
 ## Design defaults
 
 - Use Merrill's First Principles: problem-centered, then activation, demonstration, application and integration.
+- **Doing that demands thinking (Dewey):** "Give the pupils something to do, not something to learn; and the doing is of such a nature as to demand thinking, or the intentional noting of connections; learning naturally results."
+  - Every activity must make learners think, decide or notice a connection.
+  - Cut recall checks, click-to-reveal, required essays and practice that repeats another activity.
+  - Keep the activity load light enough that the course feels fun, not exhausting: a few rich activities beat many small ones.
+  - Animate demonstrations when motion shows the process, such as a sequence, timing or a change of state.
 - Follow the [Serious eLearning Manifesto](https://elearningmanifesto.org/): performance-focused rather than content-focused, meaningful to learners, engagement-driven rather than attendance-driven. In practice:
   - Practice is realistic decisions in authentic contexts, not fact recall. Feedback shows the real-world consequence of each choice.
   - Teach a conceptual model (for example, who does what in a trust), link it to the steps of each example, and use it in feedback.
