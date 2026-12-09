@@ -33,7 +33,7 @@ tools/
   - **Gold:** final polish, plus LMS packaging if it's needed.
   Record each sprint's scope and status in the project README.
 - After each build, publish the course as a **private artifact page** so the user can test it quickly. Keep the same artifact across revisions, and record its link in the project README.
-- Check the layout at 1366×768, 1920×1080 and 2560×1440, plus a phone width.
+- Check the layout at 1366×768, 1920×1080 and 2560×1440. Learners take courses on laptops and desktop computers, not phones, so don't test or optimize for phone widths unless the user asks.
 - **Two phases in Parta.** Use whatever is easiest and cheapest while the course is still changing. Package for the LMS only when the client is ready for final production and export.
   - **Development and iteration (default):** upload the plain HTML and embed it by link with `completion:"none"`. Don't zip, don't export SCORM, and don't run the mock-LMS test. Most review happens on the private artifact page anyway.
   - **Final production (only when the user says it's ready for the LMS):** switch to the zip embed, export SCORM and run the mock-LMS test, as described under "LMS completion" below.
@@ -42,7 +42,7 @@ tools/
   2. Assign a branding with no Parta navigation or padding (for HawaiiUSA: "Blank for HTML Creations"), because the HTML has its own header and navigation. Move the project to the In-Progress folder.
   3. Upload the HTML to the project library (S3 multipart: `create_s3_upload` with the exact byte size, PUT the part, then `complete_s3_upload` with its ETag).
   4. Add one landing section with one view block whose `embedded/0` slot is `{sourceType:"link", url:<file URL>, completion:"none"}`.
-     Then make the embed fill the screen. Edit the block with a Block Builder draft so the root node is `position: fixed` with top/left/right/bottom 0, one `1fr` row and `rowsGap` 0 (all devices), and the embed spans row 1–2, columns 1–15. Otherwise the iframe gets a fixed grid height (~790px). Check it with a block preview link at 1366/1920/2560 and phone widths.
+     Then make the embed fill the screen. Edit the block with a Block Builder draft so the root node is `position: fixed` with top/left/right/bottom 0, one `1fr` row and `rowsGap` 0 (all devices), and the embed spans row 1–2, columns 1–15. Otherwise the iframe gets a fixed grid height (~790px). Check it with a block preview link at 1366, 1920 and 2560 widths.
   5. Record the project link and IDs in the project README, and delete superseded files from the library.
 - **LMS completion (SCORM via Parta), for final production only:** the CoT project README is the working reference. Start from the reference course's code. The completion code stays in the course during development; it does nothing outside the SCORM player.
   - Upload a zip that holds only `index.html`, and set `embedded/0` to `{sourceType:"zip", zipFile:{id:<fileMetaId>, source:"file", url:null}, zipPath:"index.html", completion:"scormPassed"}`. The package then carries the HTML, so nothing loads from S3, which client firewalls may block. Zip embeds render only in the SCORM export.
@@ -61,6 +61,7 @@ tools/
   - Cut recall checks, click-to-reveal, required essays and practice that repeats another activity.
   - Keep the activity load light enough that the course feels fun, not exhausting: a few rich activities beat many small ones.
   - Animate demonstrations when motion shows the process, such as a sequence, timing or a change of state.
+  - Build animations, simulations and other rich interactivity whenever they fit the content and help learners see or do the skill. Don't add motion for decoration.
 - Follow the [Serious eLearning Manifesto](https://elearningmanifesto.org/): performance-focused rather than content-focused, meaningful to learners, engagement-driven rather than attendance-driven. In practice:
   - Practice is realistic decisions in authentic contexts, not fact recall. Feedback shows the real-world consequence of each choice.
   - Teach a conceptual model (for example, who does what in a trust), link it to the steps of each example, and use it in feedback.
@@ -77,7 +78,7 @@ tools/
   - If the topic is mostly memorization, use scenario decisions, sorting or error-spotting instead of a simulation.
 - Use [Material Design 3](https://m3.material.io/) for interface structure, with the client's brand for color and type:
   - **Color roles:** map brand colors to roles (primary, secondary, surface, error, outline) and always pair each fill with its "on" color for text and icons. Container colors are fills, never text. Check contrast: 4.5:1 for body text, 3:1 for large text, icons and borders.
-  - **Breakpoints:** compact under 600px (phone), medium 600–839, expanded 840–1199, large 1200–1599, extra-large 1600+. Go from one pane to two as width grows (the document beside the question from 1200px).
+  - **Breakpoints:** compact under 600px (phone), medium 600–839, expanded 840–1199, large 1200–1599, extra-large 1600+. Design for expanded and wider (laptops and desktops). Go from one pane to two as width grows (the document beside the question from 1200px).
   - **States:** show hover, focus and pressed with a state layer in the content color (hover 8%, focus 10%, pressed 10% opacity; disabled content at 38%). Always keep a visible focus ring as well.
   - **Shape:** use one corner scale: 4, 8, 12, 16 and 28px, plus fully rounded for pill buttons and chips. Dialogs and drawers use the 16–28px end.
   - **Elevation:** use few levels. Shadows only for things that float above the page (drawers, dialogs, sticky bars).
@@ -106,7 +107,7 @@ Reference build: `projects/hawaiiusa-certification-of-trust/courses/cot-ecourse/
 - **Scenario context:** every case gives learners all the facts the questions depend on. Use a "Who's who" list (full names and relationships) and an "In their words" list of what the member says, including each role, any changes, and signing rules. Don't ask about anything the case doesn't state.
 - **Frontline scope:** match the job. If employees guide a member through a form rather than interpret source documents, show what the member tells them, not document excerpts.
 - **Cover every tested point:** if a question tests a fact (for example, which products a form covers), teach it on a content page first.
-- **Rating tables:** keep the rating labels on one line with equal-width columns (`table-layout: fixed`). On phones, stack each row as its own box with equal-width choices and visible labels.
+- **Rating tables:** keep the rating labels on one line with equal-width columns (`table-layout: fixed`).
 - **Menu and glossary:** open as drawers from the right (`<dialog>` with `showModal()`, full height, about 440px wide) over a dimmed `::backdrop`. A backdrop click or Esc closes them and returns focus to the button that opened them. Keep the drawer heading out of the scroll area and scroll only the body, so icons in the list never paint over the heading. The menu scrolls to the current page when it opens.
 - **"Viewed" states:** show opened cards, tabs and similar items with a color and border change, not check marks, plus hidden "(viewed)" text for screen readers.
 - **Referrals:** use the client's exact referral wording (for HawaiiUSA loans: "a qualified NMLS loan officer").
@@ -115,7 +116,7 @@ Reference build: `projects/hawaiiusa-certification-of-trust/courses/cot-ecourse/
 - **Layout:** use a fluid root font size, put the document beside the question at 1200px and wider, and progress is saved in localStorage.
 - **Verify:** never ship the first build. Before publishing:
   - Script a full playthrough with Playwright: every gated page blocks until its activity is done, and every level can be solved with the intended answer.
-  - Measure the header and footer and check screenshots at all four widths.
+  - Measure the header and footer and check screenshots at the three desktop sizes.
   - Critique four areas, fixing and re-checking all of them until they pass: visual (no overflow, overlap or clutter), solution, readouts and mechanics (every control works, no console errors, no placeholders).
   - Score the course with the rubric in `standards/learning-interactives.md`: no Fail, and an average of Good (2) or better.
   - At final production, also run the mock-LMS test on the exported package.
