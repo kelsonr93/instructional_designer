@@ -87,6 +87,11 @@ tools/
 Reference build: `projects/hawaiiusa-certification-of-trust/courses/cot-ecourse/index.html`. Reuse its working code (gated navigation, drawers, completion and SCORM calls, `openExternal`). Where it differs from "Design defaults", follow the defaults.
 
 - **Fresh design per course:** courses should not all look and feel the same. Choose the visual style, layout, navigation pattern and interaction formats that make each topic easiest to digest for its audience. Use a shared look only when courses are bundled together and the user says so. The rules below are the defaults for the reference pattern. Keep the requirements (accessibility, gating, completion, feedback quality, factual accuracy), but treat the visual and structural patterns as options, not a template.
+- **Header controls fit the course:** decide per course which controls belong in the header and menu.
+  - Include a glossary only when the topic has enough terminology to need one.
+  - Add other learner tools when they help, for example a toolbox or cheat sheet, a progress or objectives view, a notes panel, or a replay of the intro tour.
+  - Don't add controls that do nothing useful for this course.
+  - Depart from any template, including the patterns below, whenever that helps learning.
 
 - **Structure:** Merrill sections (Start here, What you already know, See how it works, Your turn, Make it yours). Use a worked example with fading guidance: prompts shown first, then hints on request. Add confidence ratings before and after, plus reflections.
 - **Gated navigation:** Next stays locked (`aria-disabled`, with a status message saying what's left) until the page's activity is done: questions answered correctly, sorts complete, every rating given, reflections written. Learners can go back to any page they've reached. The menu shows locked and completed pages with flat, brand-colored icons (SVG masks, not emoji).
