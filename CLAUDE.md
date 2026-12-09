@@ -25,7 +25,7 @@ tools/
 
 ## Workflow
 
-- A new project can start from a short prompt: client, project name, course type and length, topic, audience and source material. Everything else comes from this file, so the prompt only needs what's different.
+- A new project can start from a short prompt: client (and where its brand comes from), project name, course type and length, learning objectives (or the topic, if there are none yet), audience, the problem and its solution (what goes wrong, what it costs, and how it's solved), and source material. If the prompt names a problem but no solution, ask how it's solved before designing: practice needs a right way to model. Everything else comes from this file, so the prompt only needs what's different.
 - Before you design anything, propose intake options (audience, objectives, scope, tone) and wait for confirmation. At intake, also check the need (Serious eLearning Manifesto): is training the right fix, or would a job aid or process change do more? Tie the objectives to a performance goal, and propose follow-through after the course (job aid, manager check-in, spaced practice) and how results will be measured.
 - **Build in sprints:** prototype, alpha, beta, gold. Don't build a complete, polished course in the first pass. Choose each sprint's focus, publish it, and get feedback before the next one. Skip a stage only when the context is already strong enough. A typical progression:
   - **Prototype:** the look and feel, the course outline, and one representative page plus the core interactive, so the direction can be judged early.
@@ -33,6 +33,7 @@ tools/
   - **Beta:** feedback applied, full verification (playthrough, layouts, rubric), ready for learner testing.
   - **Gold:** final polish, plus LMS packaging if it's needed.
   Record each sprint's scope and status in the project README.
+- **Activity locks only in gold:** in prototype, alpha and beta builds, gated navigation is off so reviewers can move freely. Set one constant at the top of the course script (`BUILD_STAGE`), show a footer note such as "Alpha review build: activity locks are off.", and support `?locks=on` to test the gates early. Set `BUILD_STAGE="gold"` for the gold review and every LMS export.
 - After each build, publish the course as a **private artifact page** so the user can test it quickly. Keep the same artifact across revisions, and record its link in the project README.
 - Check the layout at 1366×768, 1920×1080 and 2560×1440. Learners take courses on laptops and desktop computers, not phones, so don't test or optimize for phone widths unless the user asks.
 - **Two phases in Parta.** Use whatever is easiest and cheapest while the course is still changing. Package for the LMS only when the client is ready for final production and export.
@@ -81,12 +82,19 @@ tools/
   - **Color roles:** map brand colors to roles (primary, secondary, surface, error, outline) and always pair each fill with its "on" color for text and icons. Container colors are fills, never text. Check contrast: 4.5:1 for body text, 3:1 for large text, icons and borders.
   - **Breakpoints:** compact under 600px (phone), medium 600–839, expanded 840–1199, large 1200–1599, extra-large 1600+. Design for expanded and wider (laptops and desktops). Go from one pane to two as width grows (the document beside the question from 1200px).
   - **States:** show hover, focus and pressed with a state layer in the content color (hover 8%, focus 10%, pressed 10% opacity; disabled content at 38%). Always keep a visible focus ring as well.
-  - **Shape:** use one corner scale: 4, 8, 12, 16 and 28px, plus fully rounded for pill buttons and chips. Dialogs and drawers use the 16–28px end.
+  - **Shape:** use one corner scale: 4, 8, 12, 16 and 28px, plus fully rounded for chips and primary Back/Next buttons. Dialogs use the 16–28px end. Drawers are plain rectangles with square corners (0px).
   - **Elevation:** use few levels. Shadows only for things that float above the page (drawers, dialogs, sticky bars).
   - **Motion:** enter with emphasized decelerate `cubic-bezier(.05,.7,.1,1)`, exit with emphasized accelerate `cubic-bezier(.3,0,.8,.15)`, in about 200–350ms. Turn motion off under `prefers-reduced-motion`.
   - **Dialogs:** 280–560px wide over a dimmed scrim. **Landmarks:** one banner (header), one main, one contentinfo (footer), and a labeled nav; headings in order.
 - Voice: present tense, active voice, conversational.
 - Scenarios align to the objectives. Distractors are plausible mistakes. Each option gets its own explanatory feedback.
+- **Scenario-based branching:** build every scenario and practice case to these rules:
+  - **Begin with the end in mind:** know what learners should be able to do when they finish it.
+  - **Have a clear purpose:** know the decision or skill it practices.
+  - **The 3 C's:** a realistic **challenge**, a **choice** among plausible options, and a realistic **consequence** for each choice.
+  - **Show, don't tell:** let people speak and act. Showing: "It takes too long to process TPS reports," Steve says. Telling: Steve says he's concerned about the delay in processing TPS reports. Give a client's or member's facts as their own words (a message, a quote), not a labeled summary.
+  - **Characters talk like real people:** a client, stakeholder or member uses plain, everyday words, never instructional design or tool jargon (no "HTML," "Parta," "click-to-reveal" or "accessible"). Give what the learner's own role would know (for example, the designer's project notes) separately, labeled as theirs.
+  - **Difficulty:** about 85% of a practice task should be easy to get right from the context given, leaving a few plausible slips that teach something through feedback.
 - When a client has brand settings in the Parta workspace (Instructional_Designer MCP), pull the branding from there.
 
 ## Course patterns (single-file HTML eCourses)
@@ -98,18 +106,19 @@ Reference build: `projects/hawaiiusa-certification-of-trust/courses/cot-ecourse/
   - Include a glossary only when the topic has enough terminology to need one.
   - Add other learner tools when they help, for example a toolbox or cheat sheet, a progress or objectives view, a notes panel, or a replay of the intro tour.
   - Don't add controls that do nothing useful for this course.
+  - Add a button only when it's needed and its purpose isn't better served elsewhere in the course. For example, if a side rail lists the pages, don't also add a Menu that repeats it; put the remaining options in the rail.
   - Depart from any template, including the patterns below, whenever that helps learning.
 
-- **Structure:** Merrill sections (Start here, What you already know, See how it works, Your turn, Make it yours). Use a worked example with fading guidance: prompts shown first, then hints on request. Add confidence ratings before and after, plus reflections.
+- **Structure:** Merrill sections (Start here, What you already know, See how it works, Your turn, Make it yours). Use a worked example with fading guidance: prompts shown first, then hints on request. Activate what learners know and close with reflection, in whatever form makes them think. Confidence ratings before and after are one option, not a default: prefer a prediction or a decision for activation, and a reflection that applies the model to the learner's own work.
 - **Gated navigation:** Next stays locked (`aria-disabled`, with a status message saying what's left) until the page's activity is done: questions answered correctly, sorts complete, every rating given, reflections written. Learners can go back to any page they've reached. The menu shows locked and completed pages with flat, brand-colored icons (SVG masks, not emoji).
-- **Header and footer:** size them to their content, with no extra white space. The footer centers Back/Next (at least 48px tall) with the page count and lock status directly above them.
+- **Header and footer:** size them to their content, with no extra white space. Header buttons (such as Toolbox, Glossary or Menu) are flat filled-tonal buttons: the container color with its "on" color for text and icon, no outline, 12px corners, at least 48px tall, with the usual state layers. While its drawer is open, a header button switches to the primary fill. Close buttons inside drawers use the same style. The footer centers Back/Next (at least 48px tall) with the page count and lock status directly above them.
 - **Feedback:** give a short title ("Correct." / "Try again."), then an explanation of why. Don't repeat the title in the text.
 - **Answer options:** vary the correct answer's position across A–D and its length (sometimes longest, often middle or short) so neither one gives it away. Every distractor is a plausible mistake of varied length with its own feedback. After writing questions, run a quick check of each question's correct position and length rank.
 - **Scenario context:** every case gives learners all the facts the questions depend on. Use a "Who's who" list (full names and relationships) and an "In their words" list of what the member says, including each role, any changes, and signing rules. Don't ask about anything the case doesn't state.
 - **Frontline scope:** match the job. If employees guide a member through a form rather than interpret source documents, show what the member tells them, not document excerpts.
 - **Cover every tested point:** if a question tests a fact (for example, which products a form covers), teach it on a content page first.
 - **Rating tables:** keep the rating labels on one line with equal-width columns (`table-layout: fixed`).
-- **Menu and glossary:** open as drawers from the right (`<dialog>` with `showModal()`, full height, about 440px wide) over a dimmed `::backdrop`. A backdrop click or Esc closes them and returns focus to the button that opened them. Keep the drawer heading out of the scroll area and scroll only the body, so icons in the list never paint over the heading. The menu scrolls to the current page when it opens.
+- **Menu and glossary:** open as drawers from the right (`<dialog>` with `showModal()`, full height, about 440px wide, square corners) over a dimmed `::backdrop`. A backdrop click or Esc closes them and returns focus to the button that opened them. Keep the drawer heading out of the scroll area and scroll only the body, so icons in the list never paint over the heading. The menu scrolls to the current page when it opens.
 - **"Viewed" states:** show opened cards, tabs and similar items with a color and border change, not check marks, plus hidden "(viewed)" text for screen readers.
 - **Referrals:** use the client's exact referral wording (for HawaiiUSA loans: "a qualified NMLS loan officer").
 - **Learn more:** end with a resources list (title, source, time estimate) when the client supplies links. External links open in a new tab through `openExternal` (works inside Parta's sandbox), with the address shown as a fallback.
