@@ -372,12 +372,13 @@ dialog::backdrop{background:rgba(43,29,20,.55);animation:dim-in .25s var(--enter
 .dlg-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.25rem;border-bottom:1px solid var(--outline);background:var(--surface);position:relative;z-index:2}
 .dlg-head h2{margin:0;font-size:1.35rem}
 .dlg-body{flex:1 1 auto;min-height:0;padding:1rem 1.25rem 1.5rem;overflow:auto;overscroll-behavior:contain}
-.outline{list-style:none;padding:0;margin:0}
-.outline .sec{font-weight:800;color:var(--secondary);margin:1rem 0 .35rem;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em}
+.outline{list-style:none;padding:0;margin:0 -.75rem}
+.outline .sec{font-weight:800;color:var(--secondary);margin:1rem 0 .35rem;padding:0 .75rem;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em}
 .outline button{font:inherit;color:inherit;width:100%;text-align:left;background:none;border:none;padding:.55rem .75rem;border-radius:var(--r8);cursor:pointer;display:flex;gap:.6rem;min-height:48px;align-items:center}
 .outline button[aria-current="step"]{background:var(--container);color:var(--on-container);font-weight:800}
 .outline button.locked{color:var(--muted);cursor:not-allowed}
 .outline .dot{width:1.1rem;flex:0 0 1.1rem;text-align:center}
+.dlg-body .btn.ghost{margin-left:-.6rem}
 .gloss dt{font-weight:800;color:var(--primary);margin-top:1rem}
 .gloss dd{margin:.25rem 0 0}
 .gloss dt.hl,.gloss dt.hl + dd{background:var(--container)}
@@ -1360,7 +1361,9 @@ function openDlg(d,from){ returnFocus=from||document.activeElement; d.showModal(
   d.addEventListener("close",()=>{ if(returnFocus&&document.contains(returnFocus)) returnFocus.focus(); });
   d.addEventListener("click",e=>{ if(e.target===d) d.close(); });
 });
-document.getElementById("btn-menu").addEventListener("click",e=>{ buildOutline(); openDlg(dMenu,e.currentTarget); const cur=dMenu.querySelector('[aria-current="step"]'); if(cur) cur.scrollIntoView({block:"center"}); });
+document.getElementById("btn-menu").addEventListener("click",e=>{ buildOutline(); openDlg(dMenu,e.currentTarget); const cur=dMenu.querySelector('[aria-current="step"]'); if(cur) scrollWithin(dMenu,cur); });
+/* Scroll only the drawer body, never the drawer itself, so the heading stays in view. */
+function scrollWithin(d,el){ d.scrollTop=0; const body=d.querySelector(".dlg-body"); const b=body.getBoundingClientRect(), r=el.getBoundingClientRect(); body.scrollTop+=r.top-b.top-(b.height-r.height)/2; }
 document.getElementById("btn-gloss").addEventListener("click",e=>openGloss(null,e.currentTarget));
 function buildOutline(){
   let html="", last=null; const reach=reachable();
@@ -1376,7 +1379,7 @@ function openGloss(key,from){
   const list=document.getElementById("gloss-list");
   list.innerHTML=Object.entries(GLOSSARY).sort((a,b)=>a[1].term.localeCompare(b[1].term)).map(([k,g])=>`<dt id="g-${k}" class="${k===key?"hl":""}" tabindex="-1">${g.term}</dt><dd>${g.def}</dd>`).join("");
   openDlg(dGloss,from);
-  if(key){ const dt=document.getElementById("g-"+key); dt.scrollIntoView({block:"center"}); dt.focus(); }
+  if(key){ const dt=document.getElementById("g-"+key); scrollWithin(dGloss,dt); dt.focus({preventScroll:true}); }
 }
 
 /* ---------------- Settings ---------------- */
