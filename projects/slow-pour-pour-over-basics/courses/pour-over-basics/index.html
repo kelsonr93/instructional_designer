@@ -36,7 +36,36 @@ header.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bot
 .top-row{display:flex;align-items:center;gap:.75rem;max-width:86rem;margin:0 auto;padding:4px 16px}
 .brand{display:flex;align-items:center;gap:.5rem;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:1.15rem;color:var(--primary);white-space:nowrap}
 .brand svg{width:2.1rem;height:2.1rem;display:block;flex:0 0 auto}
-.course-name{font-weight:700;font-size:.95rem;color:var(--muted);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:1px solid var(--outline);padding-left:.9rem}
+.brand-txt{display:flex;flex-direction:column;line-height:1.05}
+.brand-txt small{font-family:"Nunito Sans",Arial,sans-serif;font-size:.74rem;font-weight:700;color:var(--muted);letter-spacing:.01em}
+/* Course map: the five stages of the course, in the header */
+.stages{flex:1;min-width:0;display:flex;justify-content:center}
+.stages ol{display:flex;align-items:center;list-style:none;margin:0;padding:0}
+.stages li{display:flex;align-items:center;margin:0}
+.stages li+li::before{content:"";width:clamp(.75rem,1.6vw,2rem);height:3px;border-radius:2px;background:var(--outline)}
+.stages li.done+li::before{background:var(--secondary)}
+.stage{font:inherit;font-weight:700;font-size:.85rem;color:var(--muted);background:none;border:none;border-radius:999px;min-height:44px;min-width:44px;justify-content:center;padding:0 .6rem;display:flex;align-items:center;gap:.45rem;cursor:pointer;white-space:nowrap}
+.stage:hover{box-shadow:inset 0 0 0 100vmax rgba(107,62,38,.08)}
+.stage .pip{width:16px;height:16px;flex:0 0 16px;border-radius:50%;border:2px solid var(--outline-strong);background:var(--surface);display:grid;place-items:center}
+.stage.done{color:var(--ink)}
+.stage.done .pip{background:var(--secondary);border-color:var(--secondary)}
+.stage.done .pip::after{content:"";width:10px;height:10px;background:#fff;-webkit-mask:var(--i-check) center/contain no-repeat;mask:var(--i-check) center/contain no-repeat}
+.stage[aria-current="step"]{color:var(--primary)}
+.stage[aria-current="step"] .pip{background:var(--primary);border-color:var(--primary);box-shadow:0 0 0 4px var(--container)}
+.stage[aria-current="step"] .pip::after{content:none}
+.stage[aria-disabled="true"]{cursor:not-allowed}
+.stage[aria-disabled="true"]:hover{box-shadow:none}
+@media (max-width:1399px){.stage:not([aria-current="step"]) .stage-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+@media (max-width:839px){.stages{display:none}}
+@media (min-width:840px){.progress-wrap{display:none}}
+/* Cheat sheet tabs */
+.tabs{flex:0 0 auto;display:flex;gap:.25rem;padding:.5rem 1.25rem 0;border-bottom:1px solid var(--outline);background:var(--surface)}
+.tab{font:inherit;font-weight:800;font-size:.92rem;color:var(--muted);background:none;border:none;border-bottom:3px solid transparent;min-height:48px;padding:0 .85rem;cursor:pointer;border-radius:var(--r8) var(--r8) 0 0}
+.tab:hover{box-shadow:inset 0 0 0 100vmax rgba(107,62,38,.08)}
+.tab[aria-selected="true"]{color:var(--primary);border-bottom-color:var(--primary)}
+.cheat .jobaid{border:none;padding:0;margin:0}
+.cheat .jobaid h3{font-size:1.15rem}
+.cheat table{font-size:.92rem}
 .icon-btn{font:inherit;font-weight:700;font-size:.88rem;line-height:1.2;background:var(--surface);color:var(--primary);border:1.5px solid var(--outline-strong);border-radius:999px;padding:0 1rem;min-height:48px;cursor:pointer}
 .progress-wrap{height:4px;background:var(--container)}
 .progress-bar{height:100%;background:var(--primary);width:0;transition:width .3s var(--enter)}
@@ -400,8 +429,8 @@ dialog::backdrop{background:rgba(43,29,20,.55);animation:dim-in .25s var(--enter
   h2{font-size:1.5rem}
   .hero{padding:1.25rem}
   .hero h2{font-size:1.65rem}
-  .course-name{display:none}
   .brand{flex:1}
+  .brand-txt small{display:none}
   .pager-info .gate:not(:empty)::before{content:none}
   .pager-info{flex-direction:column;align-items:center}
   .sec-name{display:none}
@@ -420,10 +449,10 @@ body.reduce-motion *,body.reduce-motion dialog[open],body.reduce-motion dialog::
 
 <header class="top">
   <div class="top-row">
-    <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#6B3E26"/><path d="M13 15h22l-6 12h-10z" fill="#F3E3CC"/><rect x="18" y="27" width="12" height="2.5" rx="1" fill="#F3E3CC"/><path d="M15 31h18v3a6 6 0 0 1-6 6h-6a6 6 0 0 1-6-6z" fill="#F3E3CC"/><path d="M33 32.5h2a2.5 2.5 0 0 1 0 5h-2" fill="none" stroke="#F3E3CC" stroke-width="2"/><path d="M24 7c-1.6 2.4-3 4-3 5.6a3 3 0 0 0 6 0c0-1.6-1.4-3.2-3-5.6z" fill="#E0A46A"/></svg><span>Slow Pour</span></div>
-    <div class="course-name">Pour Over Basics</div>
+    <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#6B3E26"/><path d="M13 15h22l-6 12h-10z" fill="#F3E3CC"/><rect x="18" y="27" width="12" height="2.5" rx="1" fill="#F3E3CC"/><path d="M15 31h18v3a6 6 0 0 1-6 6h-6a6 6 0 0 1-6-6z" fill="#F3E3CC"/><path d="M33 32.5h2a2.5 2.5 0 0 1 0 5h-2" fill="none" stroke="#F3E3CC" stroke-width="2"/><path d="M24 7c-1.6 2.4-3 4-3 5.6a3 3 0 0 0 6 0c0-1.6-1.4-3.2-3-5.6z" fill="#E0A46A"/></svg><span class="brand-txt">Slow Pour<small>Pour Over Basics</small></span></div>
+    <nav class="stages" aria-label="Course stages"><ol id="stages"></ol></nav>
+    <button class="icon-btn" id="btn-cheat" type="button" aria-haspopup="dialog">Cheat sheet</button>
     <button class="icon-btn" id="btn-menu" type="button" aria-haspopup="dialog">Menu</button>
-    <button class="icon-btn" id="btn-gloss" type="button" aria-haspopup="dialog">Glossary</button>
   </div>
   <div class="progress-wrap" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><div class="progress-bar" id="progress-bar"></div></div>
 </header>
@@ -465,9 +494,18 @@ body.reduce-motion *,body.reduce-motion dialog[open],body.reduce-motion dialog::
   </div>
 </dialog>
 
-<dialog id="dlg-gloss" aria-labelledby="gloss-title">
-  <div class="dlg-head"><h2 id="gloss-title">Glossary</h2><button class="icon-btn" type="button" data-close>Close</button></div>
-  <div class="dlg-body"><dl class="gloss" id="gloss-list"></dl></div>
+<dialog id="dlg-cheat" aria-labelledby="cheat-title">
+  <div class="dlg-head"><h2 id="cheat-title">Cheat sheet</h2><button class="icon-btn" type="button" data-close>Close</button></div>
+  <div class="tabs" role="tablist" aria-label="Cheat sheet sections">
+    <button type="button" role="tab" class="tab" id="tab-recipe" aria-controls="pane-recipe" aria-selected="true">Recipe</button>
+    <button type="button" role="tab" class="tab" id="tab-fix" aria-controls="pane-fix" aria-selected="false" tabindex="-1">Fix a cup</button>
+    <button type="button" role="tab" class="tab" id="tab-words" aria-controls="pane-words" aria-selected="false" tabindex="-1">Words</button>
+  </div>
+  <div class="dlg-body cheat">
+    <div role="tabpanel" id="pane-recipe" aria-labelledby="tab-recipe" tabindex="0"></div>
+    <div role="tabpanel" id="pane-fix" aria-labelledby="tab-fix" tabindex="0" hidden></div>
+    <div role="tabpanel" id="pane-words" aria-labelledby="tab-words" tabindex="0" hidden><dl class="gloss" id="gloss-list"></dl></div>
+  </div>
 </dialog>
 
 <script>
@@ -775,8 +813,8 @@ function sim(){
   const hintN=(sm.hint[i]||0);
   const tries=sm.tries[i]||0;
   return `
-  ${sm.tour?`<div class="tour" id="tour"><strong>How the brew bench works</strong><ol><li>Read the level's goal. Each level adds one new idea.</li><li>Set the dials. Dials marked "Fixed for this level" are already right.</li><li>Select <b>Brew it</b>, then read the clock, the taste and the strength on the right.</li><li>Stuck? Hints are under the goal. A worked solution appears after two tries.</li></ol><div class="btn-row"><button type="button" class="btn secondary" id="tour-ok">Got it</button></div></div>`:""}
-  <nav aria-label="Brew bench levels"><ul class="lvl-tabs">${tabs}</ul></nav>
+  ${sm.tour?`<div class="tour" id="tour" tabindex="-1"><strong>How the brew bench works</strong><ol><li>Read the level's goal. Each level adds one new idea.</li><li>Set the dials. Dials marked "Fixed for this level" are already right.</li><li>Select <b>Brew it</b>, then read the clock, the taste and the strength on the right.</li><li>Stuck? Hints are under the goal. A worked solution appears after two tries.</li></ol><div class="btn-row"><button type="button" class="btn secondary" id="tour-ok">Got it</button></div></div>`:""}
+  <nav aria-label="Brew bench levels"><ul class="lvl-tabs">${tabs}${sm.tour?"":`<li><button type="button" class="btn ghost" id="tour-again" style="min-height:48px">How the bench works</button></li>`}</ul></nav>
   <div class="split">
    <div class="split-l">
     <div class="goal"><h3>Level ${i+1}: ${L.title}</h3><p class="small muted" style="margin-bottom:.35rem"><span class="ico drop" aria-hidden="true"></span> Beans: ${L.bean} · Brewer: Kalita Wave</p><p>${L.goal}</p>
@@ -845,6 +883,22 @@ function simResults(){
   return {first,solved};
 }
 
+const recipeCard=id=>`<div class="jobaid" ${id?`id="${id}"`:""}><h3>Slow Pour recipe: one large mug</h3>
+<div class="cols"><div><h4>You need</h4><ul><li><b>20 g</b> coffee, medium-fine (table salt)</li><li><b>300 g</b> filtered water at 195–205°F (boil, then wait 30 s)</li><li>Light roast: 200–205°F. Dark roast: 195–200°F.</li></ul>
+<h4>Brew</h4><ol><li>Rinse the filter. Pour the water away.</li><li>Add grounds, level the bed, tare, start the timer.</li><li><b>0:00</b> Bloom with 40 g. Wait until 0:30.</li><li>Spiral to <b>150 g</b> by 1:15.</li><li>Spiral to <b>225 g</b> by 2:00.</li><li>Spiral to <b>300 g</b> by 2:30.</li><li>The last drip falls at <b>3:30–4:00</b>.</li></ol></div>
+<div><h4>Fix it (one change at a time)</h4><ul><li>Fast and sour → grind finer</li><li>Slow and bitter → grind coarser</li><li>On time but sour → hotter water</li><li>On time but bitter → cooler water</li><li>Papery → rinse the filter</li><li>Balanced but too strong → 1:16 or 1:17</li></ul>
+<h4>Any size</h4><ul><li>Coffee = water ÷ 15</li><li>Bloom = coffee × 2</li></ul></div></div></div>`;
+const FIX_HTML=`<h3 style="margin-top:0">Read the clock first</h3>
+<table><thead><tr><th scope="col">Last drip</th><th scope="col">Next time</th></tr></thead><tbody>
+<tr><th scope="row">Under 2:30</th><td>Grind finer and level the bed</td></tr>
+<tr><th scope="row">2:30–3:30</th><td>Grind a touch finer</td></tr>
+<tr class="hl"><th scope="row">3:30–4:00</th><td>Enjoy it</td></tr>
+<tr><th scope="row">4:00–5:00</th><td>Grind a touch coarser</td></tr>
+<tr><th scope="row">Over 5:00</th><td>Grind much coarser, and check your grinder</td></tr></tbody></table>
+<h3>Time is right, taste isn't</h3>
+<ul><li><b>Sour:</b> water too cool for the roast. Light roasts like 200–205°F.</li><li><b>Bitter:</b> water too hot. A full boil is too hot, and dark roasts like 195–200°F.</li><li><b>Papery:</b> rinse the filter.</li><li><b>Balanced but too strong:</b> 1:16 or 1:17. Ratio is strength, not extraction.</li></ul>
+<p class="callout crema"><strong>One dial at a time</strong>Change one thing per brew so you know what worked.</p>`;
+
 /* ---------------- Learn more ---------------- */
 const RES=[
   {u:"https://brewingcoffees.com/how-to-make-pour-over-coffee/",t:"How to Make Pour Over Coffee: A Complete Step-by-Step Guide",m:"About 13 min read",d:"The full guide this course is based on, including a comparison with French press and cold brew."},
@@ -871,7 +925,8 @@ ${ART.hero}</div>
 <li>Taste a cup, read the clock, and choose the one change that fixes it.</li>
 </ol>
 <div class="callout"><strong>What you'll want for real brewing (not needed for this course)</strong>
-<p>A dripper and matching paper filters, a kettle (a ${t("gooseneck","gooseneck")} is easiest), a digital scale, a ${t("burr","burr grinder")}, filtered water and a timer. Your phone works as the timer.</p></div>`},
+<p>A dripper and matching paper filters, a kettle (a ${t("gooseneck","gooseneck")} is easiest), a digital scale, a ${t("burr","burr grinder")}, filtered water and a timer. Your phone works as the timer.</p></div>
+<p class="small muted">Stuck on a word or a number? <b>Cheat sheet</b>, at the top of every page, has the recipe, the fixes and the key words.</p>`},
 
 {sec:"start",title:"Your first cup",req:[{t:"guess"}],html:()=>`
 <span class="eyebrow">The problem</span>
@@ -1021,12 +1076,8 @@ ${confidence("conf2",true)}`; }},
 {sec:"integrate",title:"Your recipe card",req:[{t:"refl",id:"plan"}],html:()=>`
 <span class="eyebrow">Make it yours · Take it to the kitchen</span>
 <h2 tabindex="-1">Your recipe card</h2>
-<p>Keep this next to your kettle. Take a screenshot, or copy it into your notes.</p>
-<div class="jobaid" id="card"><h3>Slow Pour recipe: one large mug</h3>
-<div class="cols"><div><h4>You need</h4><ul><li><b>20 g</b> coffee, medium-fine (table salt)</li><li><b>300 g</b> filtered water at 195–205°F (boil, then wait 30 s)</li><li>Light roast: 200–205°F. Dark roast: 195–200°F.</li></ul>
-<h4>Brew</h4><ol><li>Rinse the filter. Pour the water away.</li><li>Add grounds, level the bed, tare, start the timer.</li><li><b>0:00</b> Bloom with 40 g. Wait until 0:30.</li><li>Spiral to <b>150 g</b> by 1:15.</li><li>Spiral to <b>225 g</b> by 2:00.</li><li>Spiral to <b>300 g</b> by 2:30.</li><li>The last drip falls at <b>3:30–4:00</b>.</li></ol></div>
-<div><h4>Fix it (one change at a time)</h4><ul><li>Fast and sour → grind finer</li><li>Slow and bitter → grind coarser</li><li>On time but sour → hotter water</li><li>On time but bitter → cooler water</li><li>Papery → rinse the filter</li><li>Balanced but too strong → 1:16 or 1:17</li></ul>
-<h4>Any size</h4><ul><li>Coffee = water ÷ 15</li><li>Bloom = coffee × 2</li></ul></div></div></div>
+<p>Keep this next to your kettle. Take a screenshot, copy it into your notes, or open <b>Cheat sheet</b> at the top of any page.</p>
+${recipeCard("card")}
 <div class="btn-row"><button type="button" class="btn secondary" id="copy-card">Copy the recipe as text</button><span class="small" id="copy-status" role="status" aria-live="polite"></span></div>
 <h3>Your first week: three brews</h3>
 <p>Brewing again after a gap is what makes this stick. Brew on day 1, day 3 and day 7, and log each one here. Your log saves in this browser, so you can come back to this page anytime.</p>
@@ -1092,12 +1143,22 @@ function refreshGate(){
     else { g.className="gate gate-hint"; g.textContent="Finish the activity on this page to unlock Next."; }
   } else if(gateWasLocked){ g.className="gate ok"; g.textContent="✓ Activity complete. Select Next to continue."; }
   gateWasLocked=locked;
+  if(typeof buildStages==="function"&&document.getElementById("stages").children.length) buildStages();
   if(typeof setChrome==="function") setChrome();
 }
 
 /* ---------------- Rendering ---------------- */
 const $screen=document.getElementById("screen"), $count=document.getElementById("count");
 const $back=document.getElementById("btn-back"), $next=document.getElementById("btn-next");
+function buildStages(){
+  const keys=Object.keys(SECTIONS), reach=reachable(), cur=S[store.i].sec;
+  document.getElementById("stages").innerHTML=keys.map(k=>{
+    const first=S.findIndex(x=>x.sec===k), lastIdx=S.length-1-[...S].reverse().findIndex(x=>x.sec===k);
+    const locked=first>reach, done=!locked&&k!==cur&&lastIdx<reach;
+    return `<li class="${done?"done":""}"><button type="button" class="stage ${done?"done":""}" data-stage="${first}" ${k===cur?'aria-current="step"':""} ${locked?'aria-disabled="true"':""}><span class="pip" aria-hidden="true"></span><span class="stage-name">${SECTIONS[k]}</span><span class="sr">${locked?" (locked)":done?" (done)":k===cur?" (you are here)":""}</span></button></li>`;
+  }).join("");
+  document.querySelectorAll("[data-stage]").forEach(b=>b.addEventListener("click",()=>{ if(b.getAttribute("aria-disabled")==="true"){ const g=document.getElementById("gate"); g.className="gate warn"; g.textContent="Finish the earlier stages to unlock this one."; return; } go(+b.dataset.stage); }));
+}
 function go(i,focus){
   i=Math.max(0,Math.min(S.length-1,i,reachable())); store.i=i; store.visited[i]=true; save();
   const s=S[i];
@@ -1107,6 +1168,7 @@ function go(i,focus){
   bind($screen); if(s.init) s.init($screen);
   const pct=Math.round(((i+1)/S.length)*100);
   document.getElementById("progress-bar").style.width=pct+"%";
+  buildStages();
   const pb=document.getElementById("progress"); pb.setAttribute("aria-valuenow",pct); pb.setAttribute("aria-valuetext",`Page ${i+1} of ${S.length}, ${SECTIONS[s.sec]}`);
   $count.innerHTML=`<span class="sec-name">${SECTIONS[s.sec]} · </span>${i+1} of ${S.length}`;
   $back.disabled=i===0;
@@ -1194,6 +1256,7 @@ function initSim(root){
   host.querySelectorAll('input[name="temp"]').forEach(r=>r.addEventListener("change",()=>{ s.temp=+r.value; upd(); }));
   host.querySelectorAll('input[name="pour"]').forEach(r=>r.addEventListener("change",()=>{ s.pour=r.value; upd(); }));
   host.querySelector("#in-rinse").addEventListener("change",e=>{ s.rinse=e.target.checked; upd(); });
+  const ta=host.querySelector("#tour-again"); if(ta) ta.addEventListener("click",()=>{ sm.tour=true; save(); rerender("#tour-ok"); });
   const tour=host.querySelector("#tour-ok"); if(tour) tour.addEventListener("click",()=>{ sm.tour=false; save(); rerender("#brew-btn"); });
   host.querySelectorAll("[data-lvl]").forEach(b=>b.addEventListener("click",()=>{ const j=+b.dataset.lvl; if(!simUnlocked(j)){ fb.className="fb show neutral"; fb.innerHTML=`<p>Solve Level ${j} first to unlock Level ${j+1}.</p>`; return; } sm.lvl=j; save(); rerender(`[data-lvl="${j}"]`); }));
   const hb=host.querySelector("#sim-hint"); if(hb) hb.addEventListener("click",()=>{ sm.hint[i]=(sm.hint[i]||0)+1; save(); rerender(sm.hint[i]<L.hints.length?"#sim-hint":".goal .hint:last-of-type"); const h=host.querySelectorAll(".goal .hint"); const last=h[h.length-1]; if(last){ last.setAttribute("tabindex","-1"); last.focus(); } });
@@ -1226,7 +1289,7 @@ function initSim(root){
 
 /* ---------------- Bindings ---------------- */
 function bind(el){
-  el.querySelectorAll("[data-term]").forEach(b=>b.addEventListener("click",()=>openGloss(b.dataset.term,b)));
+  el.querySelectorAll("[data-term]").forEach(b=>b.addEventListener("click",()=>openCheat("words",b.dataset.term,b)));
 
   el.querySelectorAll("[data-mcq]").forEach(box=>{
     const id=box.dataset.mcq, q=Q[id], fb=box.querySelector("#fb-"+id);
@@ -1353,10 +1416,10 @@ function bind(el){
 }
 
 /* ---------------- Dialogs ---------------- */
-const dMenu=document.getElementById("dlg-menu"), dGloss=document.getElementById("dlg-gloss");
+const dMenu=document.getElementById("dlg-menu"), dCheat=document.getElementById("dlg-cheat");
 let returnFocus=null;
 function openDlg(d,from){ returnFocus=from||document.activeElement; d.showModal(); }
-[dMenu,dGloss].forEach(d=>{
+[dMenu,dCheat].forEach(d=>{
   d.querySelector("[data-close]").addEventListener("click",()=>d.close());
   d.addEventListener("close",()=>{ if(returnFocus&&document.contains(returnFocus)) returnFocus.focus(); });
   d.addEventListener("click",e=>{ if(e.target===d) d.close(); });
@@ -1364,7 +1427,7 @@ function openDlg(d,from){ returnFocus=from||document.activeElement; d.showModal(
 document.getElementById("btn-menu").addEventListener("click",e=>{ buildOutline(); openDlg(dMenu,e.currentTarget); const cur=dMenu.querySelector('[aria-current="step"]'); if(cur) scrollWithin(dMenu,cur); });
 /* Scroll only the drawer body, never the drawer itself, so the heading stays in view. */
 function scrollWithin(d,el){ d.scrollTop=0; const body=d.querySelector(".dlg-body"); const b=body.getBoundingClientRect(), r=el.getBoundingClientRect(); body.scrollTop+=r.top-b.top-(b.height-r.height)/2; }
-document.getElementById("btn-gloss").addEventListener("click",e=>openGloss(null,e.currentTarget));
+document.getElementById("btn-cheat").addEventListener("click",e=>openCheat(null,null,e.currentTarget));
 function buildOutline(){
   let html="", last=null; const reach=reachable();
   S.forEach((s,i)=>{
@@ -1375,11 +1438,25 @@ function buildOutline(){
   const ol=document.getElementById("outline"); ol.innerHTML=html;
   ol.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{ if(b.getAttribute("aria-disabled")==="true") return; returnFocus=null; dMenu.close(); go(+b.dataset.go); }));
 }
-function openGloss(key,from){
-  const list=document.getElementById("gloss-list");
-  list.innerHTML=Object.entries(GLOSSARY).sort((a,b)=>a[1].term.localeCompare(b[1].term)).map(([k,g])=>`<dt id="g-${k}" class="${k===key?"hl":""}" tabindex="-1">${g.term}</dt><dd>${g.def}</dd>`).join("");
-  openDlg(dGloss,from);
-  if(key){ const dt=document.getElementById("g-"+key); scrollWithin(dGloss,dt); dt.focus({preventScroll:true}); }
+const TABS=["recipe","fix","words"];
+function showTab(name,focusTab){
+  TABS.forEach(k=>{ const t=document.getElementById("tab-"+k), on=k===name; t.setAttribute("aria-selected",String(on)); t.tabIndex=on?0:-1; document.getElementById("pane-"+k).hidden=!on; });
+  store.cheatTab=name; save();
+  dCheat.querySelector(".dlg-body").scrollTop=0;
+  if(focusTab) document.getElementById("tab-"+name).focus();
+}
+TABS.forEach((k,i)=>{ const t=document.getElementById("tab-"+k);
+  t.addEventListener("click",()=>showTab(k));
+  t.addEventListener("keydown",e=>{ let j=null; if(e.key==="ArrowRight") j=(i+1)%3; else if(e.key==="ArrowLeft") j=(i+2)%3; else if(e.key==="Home") j=0; else if(e.key==="End") j=2; if(j!=null){ e.preventDefault(); showTab(TABS[j],true); } });
+});
+function openCheat(tab,key,from){
+  document.getElementById("pane-recipe").innerHTML=recipeCard();
+  document.getElementById("pane-fix").innerHTML=FIX_HTML;
+  document.getElementById("gloss-list").innerHTML=Object.entries(GLOSSARY).sort((a,b)=>a[1].term.localeCompare(b[1].term)).map(([k,g])=>`<dt id="g-${k}" class="${k===key?"hl":""}" tabindex="-1">${g.term}</dt><dd>${g.def}</dd>`).join("");
+  openDlg(dCheat,from);
+  showTab(tab||store.cheatTab||"recipe");
+  if(key){ const dt=document.getElementById("g-"+key); scrollWithin(dCheat,dt); dt.focus({preventScroll:true}); }
+  else document.getElementById("tab-"+(tab||store.cheatTab||"recipe")).focus();
 }
 
 /* ---------------- Settings ---------------- */
