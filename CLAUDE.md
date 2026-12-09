@@ -26,6 +26,12 @@ tools/
 
 - A new project can start from a short prompt: client, project name, course type and length, topic, audience and source material. Everything else comes from this file, so the prompt only needs what's different.
 - Before you design anything, propose intake options (audience, objectives, scope, tone) and wait for confirmation. At intake, also check the need (Serious eLearning Manifesto): is training the right fix, or would a job aid or process change do more? Tie the objectives to a performance goal, and propose follow-through after the course (job aid, manager check-in, spaced practice) and how results will be measured.
+- **Build in sprints:** prototype, alpha, beta, gold. Don't build a complete, polished course in the first pass. Choose each sprint's focus, publish it, and get feedback before the next one. Skip a stage only when the context is already strong enough. A typical progression:
+  - **Prototype:** the look and feel, the course outline, and one representative page plus the core interactive, so the direction can be judged early.
+  - **Alpha:** every page and activity in rough form, with content complete enough to review.
+  - **Beta:** feedback applied, full verification (playthrough, layouts, rubric), ready for learner testing.
+  - **Gold:** final polish, plus LMS packaging if it's needed.
+  Record each sprint's scope and status in the project README.
 - After each build, publish the course as a **private artifact page** so the user can test it quickly. Keep the same artifact across revisions, and record its link in the project README.
 - Check the layout at 1366×768, 1920×1080 and 2560×1440, plus a phone width.
 - **Two phases in Parta.** Use whatever is easiest and cheapest while the course is still changing. Package for the LMS only when the client is ready for final production and export.
@@ -78,7 +84,9 @@ tools/
 
 ## Course patterns (single-file HTML eCourses)
 
-Reference build: `projects/hawaiiusa-certification-of-trust/courses/cot-ecourse/index.html`. Start new courses from its structure. Where it differs from "Design defaults", follow the defaults.
+Reference build: `projects/hawaiiusa-certification-of-trust/courses/cot-ecourse/index.html`. Reuse its working code (gated navigation, drawers, completion and SCORM calls, `openExternal`). Where it differs from "Design defaults", follow the defaults.
+
+- **Fresh design per course:** courses should not all look and feel the same. Choose the visual style, layout, navigation pattern and interaction formats that make each topic easiest to digest for its audience. Use a shared look only when courses are bundled together and the user says so. The rules below are the defaults for the reference pattern. Keep the requirements (accessibility, gating, completion, feedback quality, factual accuracy), but treat the visual and structural patterns as options, not a template.
 
 - **Structure:** Merrill sections (Start here, What you already know, See how it works, Your turn, Make it yours). Use a worked example with fading guidance: prompts shown first, then hints on request. Add confidence ratings before and after, plus reflections.
 - **Gated navigation:** Next stays locked (`aria-disabled`, with a status message saying what's left) until the page's activity is done: questions answered correctly, sorts complete, every rating given, reflections written. Learners can go back to any page they've reached. The menu shows locked and completed pages with flat, brand-colored icons (SVG masks, not emoji).
