@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Build an eCourse with Claude</title>
-<meta name="claude:search" content="An interactive eCourse for instructional designers on building an eLearning course with Claude in sprints: kickoff, intake, prototype, alpha, beta and gold. Learners follow a designer whose course needed two redos, then read a client's message and their own notes and write a kickoff message to Claude. It is rated on whether Claude could build a quality course from it, with the reply Claude would send. Clean cobalt-and-highlighter studio styling with a route map of the build stages.">
+<meta name="claude:search" content="An interactive eCourse for instructional designers on building an eLearning course with Claude in sprints: kickoff, intake, prototype, alpha, beta and gold. Learners follow a designer whose course needed two redos, then read a client's message and their own notes and write a kickoff message to Claude. It is rated on whether Claude could build a quality course from it, then four more studio levels cover intake, prototype review, feedback and shipping. Ends with a fill-in-the-blanks kickoff template to copy. Clean cobalt-and-highlighter studio styling with a route map of the build stages.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -284,6 +284,77 @@ textarea#prompt:focus-visible{outline:3px solid var(--primary);outline-offset:1p
 .rules li b{display:block}
 .ico.half{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='10.5' width='14' height='3' rx='1.5'/%3E%3C/svg%3E")}
 .ico.miss{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z'/%3E%3C/svg%3E")}
+.review{background:var(--accent);color:var(--on-accent);font-weight:700;border-radius:999px;padding:0 .7rem}
+.lvbtn{font:inherit;color:inherit;background:none;border:0;display:flex;align-items:center;gap:.5rem;cursor:pointer;min-height:44px;padding:0}
+.levels li{padding:.1rem .9rem .1rem .4rem}
+.levels li:not(.later):hover{box-shadow:inset 0 0 0 100vmax rgba(22,24,31,.06)}
+.lvbtn[aria-disabled="true"]{cursor:not-allowed}
+.nextlvl{margin-top:1rem}
+.dec{border:1px solid var(--outline);border-radius:var(--r16);background:var(--surface);padding:1rem 1.15rem;margin:1rem 0 0}
+.studio .dec{margin-top:0}
+.dec legend{font-family:"Space Grotesk",Arial,sans-serif;font-weight:700;font-size:1.1rem;padding:0 .3rem;max-width:100%}
+.dopts{display:grid;gap:.5rem;margin:.4rem 0 .8rem}
+.dopt{display:flex;gap:.7rem;align-items:flex-start;border:1px solid var(--outline);border-radius:var(--r12);padding:.65rem .8rem;cursor:pointer;background:var(--surface-2);min-height:48px}
+.dopt:hover{box-shadow:inset 0 0 0 100vmax rgba(22,24,31,.06)}
+.dopt input{position:absolute;opacity:0;pointer-events:none}
+.dopt .dl{flex:0 0 1.8rem;height:1.8rem;border-radius:50%;border:2px solid var(--outline-strong);display:grid;place-items:center;font-weight:700;font-size:.9rem;background:var(--surface)}
+.dopt:has(input:checked){background:var(--container);border-color:var(--primary);color:var(--on-container)}
+.dopt:has(input:checked) .dl{background:var(--primary);border-color:var(--primary);color:#fff}
+.dopt:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.two{display:grid;gap:1.25rem;margin:.4rem 0 0}
+@media (min-width:1200px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.two.wide-l{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+.mcard{margin:0;background:var(--surface);border:1px solid var(--outline);border-radius:var(--r16);padding:1rem 1.15rem}
+.mcard figcaption{display:flex;align-items:center;gap:.55rem;font-weight:700;margin-bottom:.6rem;font-family:"Space Grotesk",Arial,sans-serif}
+.bubble.plain{background:var(--surface-2);color:var(--ink);border:1px solid var(--outline)}
+.reply-card{margin-top:1.25rem}
+.replies{display:grid;gap:1rem;margin-top:1rem}
+@media (min-width:1200px){.replies{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.replies b{display:block;margin-bottom:.35rem}
+.think{background:var(--container);color:var(--on-container);border-radius:var(--r16);padding:1rem 1.2rem}
+.think ol{margin:.3rem 0 0;padding-left:1.3rem}
+.think li{margin:.55rem 0}
+.wdw{background:var(--surface);border:1px solid var(--outline);border-radius:var(--r16);padding:1rem 1.15rem;margin-top:.4rem}
+.wmap svg{display:block;width:100%;height:auto}
+.token{transition:transform .5s var(--enter)}
+.done-line{transition:x2 .5s var(--enter)}
+.stops{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:.6rem 0 1rem}
+.stop{font:inherit;font-weight:700;min-height:48px;padding:0 1rem;border-radius:999px;border:1px solid var(--outline-strong);background:var(--surface);color:var(--ink);cursor:pointer}
+.stop:hover{box-shadow:inset 0 0 0 100vmax rgba(22,24,31,.08)}
+.stop[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:#fff}
+.wpanel{display:grid;gap:1rem}
+@media (min-width:1000px){.wpanel{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.wcol{background:var(--surface-2);border:1px solid var(--outline);border-radius:var(--r12);padding:.8rem 1rem}
+.wcol p{margin:0}
+.cmeter{display:flex;gap:.3rem;margin:.2rem 0 .5rem}
+.cmeter span{flex:1;height:.8rem;border-radius:var(--r4);background:var(--outline)}
+.cmeter span.on{background:var(--no)}
+.sprints{display:grid;gap:1rem;margin-top:.4rem}
+@media (min-width:1200px){.sprints{grid-template-columns:repeat(2,minmax(0,1fr))}.sp.you{grid-column:1/-1}}
+.sp{background:var(--surface);border:1px solid var(--outline);border-radius:var(--r16);padding:1rem 1.15rem}
+.sp .dec{border:0;padding:0;margin:0}
+.fbparts{list-style:none;margin:.3rem 0 .6rem;padding:0}
+.fbparts li{display:flex;gap:.6rem;align-items:baseline;margin:.35rem 0}
+.fbparts .tag{flex:0 0 8.5rem;background:var(--container);color:var(--on-container);font-weight:700;font-size:.85rem;border-radius:999px;padding:.05rem .6rem;text-align:center}
+table.rate{width:100%;table-layout:fixed;border-collapse:collapse;background:var(--surface);border:1px solid var(--outline);border-radius:var(--r16);overflow:hidden;margin-top:.4rem}
+.rate th,.rate td{padding:.6rem .7rem;border-bottom:1px solid var(--outline);text-align:center;white-space:nowrap}
+.rate tbody th{text-align:left;white-space:normal;font-weight:400}
+.rate thead th{background:var(--container);color:var(--on-container);font-size:.92rem}
+.rate thead th:first-child{width:42%;text-align:left}
+.rate td.was{color:var(--muted);font-size:.92rem}
+.rc{display:inline-grid;place-items:center;min-width:48px;min-height:48px;cursor:pointer;border-radius:50%}
+.rc:hover{box-shadow:inset 0 0 0 100vmax rgba(33,69,201,.08)}
+.rc input{width:1.3rem;height:1.3rem;accent-color:var(--primary);cursor:pointer}
+.mlwrap{display:grid;gap:1.25rem;margin-top:.4rem}
+@media (min-width:1200px){.mlwrap{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}.mlout{position:sticky;top:calc(var(--hh,60px) + 1rem)}}
+.madlib,.mlout{background:var(--surface);border:1px solid var(--outline);border-radius:var(--r16);padding:1rem 1.2rem}
+.madlib p{line-height:2.5;margin:0 0 .4rem}
+.blank{font:inherit;font-size:1rem;color:var(--on-container);background:var(--container);border:0;border-bottom:2px solid var(--primary);border-radius:var(--r4) var(--r4) 0 0;padding:.2rem .4rem;min-height:44px;max-width:100%}
+.blank::placeholder{color:#4A5584;font-style:italic}
+.blank:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+pre.msg{white-space:pre-wrap;font:inherit;font-size:.95rem;margin:.5rem 0 .8rem}
+.plan{width:100%;font:inherit;border:1px solid var(--outline-strong);border-radius:var(--r12);padding:.6rem .8rem;background:var(--surface-2)}
+.checks{margin:.2rem 0 0;padding-left:1.2rem}
+.checks li{margin:.4rem 0}
 /* Intro tour (coach marks inside the page) */
 .tour{background:var(--ink);color:#fff;border-radius:var(--r16);padding:1rem 1.15rem;margin-bottom:1rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;box-shadow:0 6px 20px rgba(22,24,31,.25)}
 .tour .tt{flex:1 1 26rem}
@@ -339,6 +410,7 @@ body.reduce-motion .loop{stroke-dashoffset:0}
     <div class="pager-info">
       <span class="count" id="count"></span>
       <span id="gate" class="gate" role="status" aria-live="polite"></span>
+      <span id="review" class="review" hidden></span>
     </div>
     <div class="pager-btns">
       <button class="btn secondary" id="btn-back" type="button" aria-label="Back to the previous page"><span aria-hidden="true">←</span> Back</button>
@@ -465,18 +537,311 @@ const S=[
       </ul>
     </section>
   </div>`},
- {sec:"know",title:"Rate yourself",html:()=>`<h2>Rate yourself</h2>${planned(["A confidence rating for each of the five objectives (not yet, somewhat, confident), shown again at the end beside your second rating."])}`},
- {sec:"know",title:"Which first message?",html:()=>`<h2>Which first message?</h2>${planned(["Two real-looking first messages for the same course. You predict which one gets a better first build and say why, before you see what each one produced."],1)}`},
- {sec:"see",title:"Who does what",html:()=>`<h2>Who does what</h2>${planned(["The model behind the whole course: <b>you bring what's different; the workspace brings the rest</b>.","An animated route from kickoff to gold. At each stop, it shows what you decide and what Claude does, and what it costs to change your mind there."],3)}`},
+ {sec:"know",title:"Rate yourself",req:[{t:"conf",id:"conf"}],html:()=>`<h2>Rate yourself</h2><p class="lead">Before you start, how confident are you with each of these? There are no wrong answers. You'll rate them again at the end.</p>${rateHtml("conf",false)}`,init:el=>bindRate(el,"conf")},
+ {sec:"know",title:"Which first message?",req:[{t:"dec",id:"first"}],html:()=>firstHtml(),init:el=>bindDecisions(el,{first:FIRST})},
+ {sec:"see",title:"Who does what",html:()=>whoHtml(),init:el=>initWho(el)},
  {sec:"see",title:"What Claude needs to start",html:()=>kickoffDemo()},
- {sec:"see",title:"Dev's intake",html:()=>`<h2>Dev's intake</h2>${planned(["Claude's intake proposal for Dev's course, and Dev's reply, with Dev's thinking shown at each step: what Dev checks first, and how Dev pushes back when a checklist on the wall would do more than a course."],2)}`},
- {sec:"see",title:"Dev's sprint reviews",html:()=>`<h2>Dev's sprint reviews</h2>${planned(["Dev reviews the prototype, alpha and beta. The guidance fades: at the prototype you see Dev's thinking, at the alpha you get prompts, and at the beta you predict Dev's feedback before you see it."],"3 and 4")}`},
- {sec:"turn",title:"The build studio",wide:true,req:[{t:"lvl",n:0}],html:()=>studio(),init:el=>initStudio(el)},
- {sec:"turn",title:"Sharpen the feedback",html:()=>`<h2>Sharpen the feedback</h2>${planned(["Eight pieces of real-sounding feedback on a beta. You sort each one: useful as it is, or too vague to act on. For each vague one, you pick the rewrite that says where, what you saw, what you expected and why."],4)}`},
- {sec:"yours",title:"Your kickoff template",html:()=>`<h2>Your kickoff template</h2>${planned(["The job aid: fill in the six kickoff fields for a course you actually need to build, and copy the finished message.","A sprint review checklist to keep open when each build arrives."],1)}`},
- {sec:"yours",title:"Rate yourself again",html:()=>`<h2>Rate yourself again</h2>${planned(["Rate the five objectives again, side by side with your first rating."])}`},
- {sec:"yours",title:"Your next course",html:()=>`<h2>Your next course</h2>${planned(["A plan: which course you'll start with the template this week, and what you'll judge at its prototype.","A <b>One last step</b> callout: select <b>Finish course</b> to record completion."])}`}
+ {sec:"see",title:"Dev's intake",html:()=>devIntakeHtml()},
+ {sec:"see",title:"Dev's sprint reviews",req:[{t:"dec",id:"devbeta"}],html:()=>devSprintsHtml(),init:el=>bindDecisions(el,{devbeta:DEVBETA})},
+ {sec:"turn",title:"The build studio",wide:true,req:[0,1,2,3,4].map(n=>({t:"lvl",n})),html:()=>studio(),init:el=>initStudio(el)},
+ {sec:"yours",title:"Your kickoff template",html:()=>templateHtml(),init:el=>initTemplate(el)},
+ {sec:"yours",title:"Rate yourself again",req:[{t:"conf",id:"conf2"}],html:()=>`<h2>Rate yourself again</h2><p class="lead">Rate the same five skills now. Your first ratings are beside them.</p>${rateHtml("conf2",true)}`,init:el=>bindRate(el,"conf2")},
+ {sec:"yours",title:"Your next course",html:()=>nextHtml(),init:el=>{ const t=el.querySelector("#plan"); t.addEventListener("input",()=>{ store.plan=t.value; try{ localStorage.setItem(KEY,JSON.stringify(store)); }catch(e){} }); }}
 ];
+
+/* ---------------- Alpha pages ---------------- */
+/* ---------------- Review mode ---------------- */
+/* Activity locks run only in gold builds. In prototype, alpha and beta builds every page and level is open for review.
+   Set BUILD_STAGE to "gold" for the final review before shipping. ?locks=on forces locks for testing. */
+const BUILD_STAGE="alpha";
+const LOCKS=BUILD_STAGE==="gold"||/[?&]locks=on/.test(location.search);
+
+/* ---------------- Shared: one-decision activity ---------------- */
+function decState(id){ store.dec=store.dec||{}; if(!store.dec[id]) store.dec[id]={pick:null,done:false,tries:0}; return store.dec[id]; }
+function decisionHtml(id,spec){
+  const st=decState(id);
+  return `<fieldset class="dec" data-dec="${id}"><legend>${spec.q}</legend>
+    <div class="dopts">${spec.opts.map((o,i)=>`<label class="dopt"><input type="radio" name="d-${id}" value="${i}" ${st.pick===i?"checked":""}><span class="dl" aria-hidden="true">${"ABCD"[i]}</span><span>${o.t}</span></label>`).join("")}</div>
+    <div class="btn-row"><button class="btn primary" type="button" data-check="${id}">${spec.btn||"Check my answer"}</button></div>
+    <div class="dfb" aria-live="polite">${st.pick!=null&&st.tries?decFb(spec,st.pick):""}</div></fieldset>`;
+}
+function decFb(spec,i){
+  const o=spec.opts[i], ok=spec.any||o.ok;
+  const title=spec.any?(o.ok?"Good call.":"Here's what happens."):(o.ok?"Correct.":"Try again.");
+  return `<div class="fb ${o.ok?"ok":"no"}"><span class="ft">${title}</span>${o.cons?`<p><b>What happens:</b> ${o.cons}</p>`:""}<p>${o.fb}</p></div>${spec.after&&ok?spec.after:""}`;
+}
+function bindDecisions(el,specs,onDone){
+  el.querySelectorAll("[data-check]").forEach(b=>b.addEventListener("click",()=>{
+    const id=b.dataset.check, spec=specs[id], st=decState(id), sel=el.querySelector(`input[name="d-${id}"]:checked`);
+    const box=el.querySelector(`[data-dec="${id}"] .dfb`);
+    if(!sel){ box.innerHTML=`<div class="fb no"><span class="ft">Pick one first.</span><p>Choose the option you'd go with, then check it.</p></div>`; return; }
+    st.pick=+sel.value; st.tries++; const o=spec.opts[st.pick];
+    if(spec.any||o.ok) st.done=true;
+    save(); box.innerHTML=decFb(spec,st.pick);
+    if((spec.any||o.ok)&&onDone) onDone(id);
+  }));
+}
+
+/* ---------------- Ratings (before and after) ---------------- */
+const TOPICS=[["kick","Write a kickoff Claude can build a course from"],["intake","Answer an intake proposal well"],["judge","Know what to judge at each sprint"],["fb","Give specific, useful feedback"],["ship","Know when a course goes to Parta or the LMS"]];
+const SCALE=["Not yet","Getting there","Confident"];
+function rateHtml(set,compare){
+  const r=store[set]||{}, b=store.conf||{};
+  return `<table class="rate"><caption class="sr">Rate yourself on each skill</caption><thead><tr><th scope="col">Skill</th>${compare?`<th scope="col">Before</th>`:""}${SCALE.map(x=>`<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${TOPICS.map(([k,l])=>`<tr><th scope="row">${l}</th>${compare?`<td class="was">${b[k]!=null?SCALE[b[k]]:"—"}</td>`:""}${SCALE.map((x,i)=>`<td><label class="rc"><input type="radio" name="${set}-${k}" value="${i}" ${r[k]===i?"checked":""}><span class="sr">${x}</span></label></td>`).join("")}</tr>`).join("")}</tbody></table>`;
+}
+function bindRate(el,set){ el.querySelectorAll(`input[name^="${set}-"]`).forEach(x=>x.addEventListener("change",()=>{ store[set]=store[set]||{}; store[set][x.name.slice(set.length+1)]=+x.value; save(); })); }
+
+/* ---------------- Which first message? ---------------- */
+const FIRST={
+ q:"Which message gets Maya the better first build?",any:true,btn:"Lock in my prediction",
+ opts:[
+  {t:"Message A. It asks for more, so Claude knows exactly what to build.",ok:false,fb:"A asks for features, not facts. Claude still doesn't know who the course is for, what they should do afterward, or what goes wrong today. The ten-question quiz and click-to-reveal tabs are design calls Claude would question at intake."},
+  {t:"Message B. It says who it's for, what they'll be able to do, what goes wrong and how it's fixed. Claude proposes the rest.",ok:true,fb:"B is shorter but carries everything that's different about this project. Everything A asks for (accessibility, good design, a polished look) Claude does on every course anyway."},
+  {t:"Either one. Claude asks questions at intake, so it evens out.",ok:false,fb:"Claude does ask, but every question is a round trip, and anything it guesses can become a redo. B starts intake with nothing to ask."}
+ ],
+ after:`<div class="replies"><div><b>Claude's reply to A</b><div class="bubble"><p>Happy to help! Before I propose anything: who takes the course, and what should they be able to do afterward? What does the new policy say, and do you have it in writing? One flag: a ten-question quiz and click-to-reveal tabs test memory, not the skill, so at intake I'll suggest practice with real returns instead.</p></div></div><div><b>Claude's reply to B</b><div class="bubble"><p>Thanks, that's everything I need. Here's my intake proposal: cashiers practice three returns past 30 days, offering store credit with the new script, including one upset customer. First, a quick need check: would a one-line prompt on the register screen do part of the job?</p></div></div></div>`
+};
+function firstHtml(){
+  return `<h2>Which first message?</h2>
+  <p class="lead">Maya's next project is a course on the new returns policy for Fresh Fields Market. She drafts two first messages to Claude. Which one gets the better first build?</p>
+  <div class="two">
+   <figure class="mcard"><figcaption>Message A</figcaption><div class="bubble plain"><p>Hi Claude! I need an engaging, interactive, accessible course on our new returns policy. Please use adult learning principles, make it mobile friendly and use our brand colors. Include a 10-question quiz at the end, and make it fun with lots of animations and click-to-reveal tabs. It should be polished and ready to launch next week.</p></div></figure>
+   <figure class="mcard"><figcaption>Message B</figcaption><div class="bubble plain"><p>Client: Fresh Fields Market (brand guide attached). Project: returns policy update. A single-file HTML eCourse, about 10 minutes.</p><p>By the end, cashiers can process a return under the new policy and explain it to an upset customer. They know the old policy well.</p><p>The problem: cashiers still give cash refunds after 30 days. The fix is store credit, offered with the new script. Source: the attached policy memo and script.</p></div></figure>
+  </div>
+  ${decisionHtml("first",FIRST)}`;
+}
+
+/* ---------------- Who does what ---------------- */
+const STOPS=[
+ {n:"Kickoff",you:"Send what's different about the project: the seven things.",cl:"Reads it and asks for anything missing.",cost:1,costT:"Almost nothing. It's one message."},
+ {n:"Intake",you:"Confirm or correct the audience, objectives and scope. Is a course even the right fix?",cl:"Proposes the plan. Nothing is designed yet.",cost:1,costT:"Low. It's words on a page."},
+ {n:"Prototype",you:"Judge the direction: the look, the outline, one page and the core activity.",cl:"Builds and publishes the prototype.",cost:2,costT:"Low. One page and one activity to redo."},
+ {n:"Alpha",you:"Judge the content: is it right, complete and in the right order?",cl:"Builds every page and activity in rough form.",cost:3,costT:"Medium. A change now touches several pages."},
+ {n:"Beta",you:"Test it with real learners, the way they'll use it.",cl:"Applies your feedback and runs the full checks.",cost:4,costT:"High. Big changes undo finished, checked work."},
+ {n:"Gold",you:"Give final approval. Activity locks go on for the last review.",cl:"Polishes, and packages for the LMS if there is one.",cost:5,costT:"Highest. It's about to ship."}
+];
+function routeSvg(cur){
+  const xs=[70,240,410,580,750,920];
+  return `<svg viewBox="0 0 1000 150" aria-hidden="true"><line x1="70" y1="60" x2="920" y2="60" stroke="#CDD2DE" stroke-width="10" stroke-linecap="round"/><line class="done-line" x1="70" y1="60" x2="${xs[cur]}" y2="60" stroke="#2145C9" stroke-width="10" stroke-linecap="round"/>${xs.map((x,i)=>`<circle cx="${x}" cy="60" r="18" fill="${i<=cur?"#2145C9":"#fff"}" stroke="#2145C9" stroke-width="6"/><text x="${x}" y="122" text-anchor="middle" font-size="22" font-weight="700" fill="#16181F" font-family="Space Grotesk,Arial,sans-serif">${STOPS[i].n}</text>`).join("")}<g class="token" style="transform:translateX(${xs[cur]-70}px)"><circle cx="70" cy="60" r="26" fill="#FFD93D" stroke="#16181F" stroke-width="3"/></g></svg>`;
+}
+function whoHtml(){
+  const cur=store.stop||0;
+  return `<h2>Who does what</h2>
+  <p class="lead">You bring what's different about the project, and you make the calls only you can make. The workspace brings the rest. Step along the route and watch what it costs to change your mind.</p>
+  <div class="wdw">
+    <div class="wmap" id="wmap">${routeSvg(cur)}</div>
+    <div class="stops" role="group" aria-label="Route stops">${STOPS.map((s,i)=>`<button type="button" class="stop" data-stop="${i}" aria-pressed="${i===cur}">${s.n}</button>`).join("")}</div>
+    <div class="wpanel" id="wpanel" aria-live="polite">${stopPanel(cur)}</div>
+  </div>`;
+}
+function stopPanel(i){
+  const s=STOPS[i];
+  return `<div class="wcol"><h3>You decide</h3><p>${s.you}</p></div><div class="wcol"><h3>Claude does</h3><p>${s.cl}</p></div><div class="wcol"><h3>Cost to change your mind</h3><div class="cmeter" role="img" aria-label="${s.cost} of 5">${[1,2,3,4,5].map(k=>`<span class="${k<=s.cost?"on":""}"></span>`).join("")}</div><p>${s.costT}</p></div>`;
+}
+function initWho(el){
+  el.querySelectorAll("[data-stop]").forEach(b=>{
+    b.addEventListener("click",()=>{ const i=+b.dataset.stop; store.stop=i; save(); el.querySelector("#wmap").innerHTML=routeSvg(i); el.querySelector("#wpanel").innerHTML=stopPanel(i); el.querySelectorAll("[data-stop]").forEach(x=>x.setAttribute("aria-pressed",String(+x.dataset.stop===i))); });
+    b.addEventListener("keydown",e=>{ const i=+b.dataset.stop; let j=null; if(e.key==="ArrowRight") j=Math.min(5,i+1); if(e.key==="ArrowLeft") j=Math.max(0,i-1); if(j!=null){ e.preventDefault(); const t=el.querySelector(`[data-stop="${j}"]`); t.focus(); t.click(); } });
+  });
+}
+
+/* ---------------- Dev's intake (worked example) ---------------- */
+function devIntakeHtml(){
+  return `<h2>Dev's intake</h2>
+  <p class="lead">Dev sent the kickoff you saw earlier. Here's Claude's intake proposal, what Dev thinks while reading it, and Dev's reply.</p>
+  <div class="two wide-l">
+    <figure class="mcard"><figcaption><span class="av" aria-hidden="true">C</span>Claude's intake proposal</figcaption><div class="bubble">
+      <p><b>Audience:</b> new dental assistants in their first two weeks, trained in school but new to your equipment.</p>
+      <p><b>Objectives:</b> by the end, assistants can load the sterilizer to the chart, read the indicator strips and act on a failed one, and clean and pack instruments for sterilizing.</p>
+      <p><b>Need check:</b> you said assistants overload the sterilizer. A load-chart sticker on the sterilizer door might fix much of that on its own. I'd pair a short course with the sticker.</p>
+      <p><b>Scope:</b> about 20 minutes, with three practice cases.</p>
+      <p><b>Follow-through and measures:</b> the lead assistant checks each new assistant's first five loads. We track failed spore tests and flagged packs next quarter.</p></div></figure>
+    <section class="think" aria-labelledby="th-h"><h3 id="th-h">What Dev thinks</h3><ol>
+      <li><b>Does the need check hold?</b> "The sticker is cheap and fixes most of the overloading. Reading strips and acting on a fail still needs practice. So, both."</li>
+      <li><b>Are the objectives things people do?</b> "Load, read, act, pack. Nothing like 'understand.' Good."</li>
+      <li><b>Is the follow-through real?</b> "Our lead assistants already check loads, so yes."</li>
+      <li><b>Anything missing?</b> "We have two sterilizer models. The course has to cover both."</li></ol></section>
+  </div>
+  <figure class="mcard reply-card"><figcaption><span class="av" aria-hidden="true" style="background:var(--ink)">D</span>Dev's reply</figcaption><div class="bubble plain"><p>This works. Yes to the sticker: I'll get one printed for each clinic this week. One change: we have two sterilizer models (the manual covers both), so include both in the loading practice. Go ahead with the prototype.</p></div></figure>`;
+}
+
+/* ---------------- Dev's sprint reviews (fading guidance) ---------------- */
+const DEVBETA={
+ q:"Three assistants tried Dev's beta. All passed, in about 18 minutes. One said dragging packs onto the tray was hard on the clinic's touchscreen. What's Dev's call?",
+ opts:[
+  {t:"Ship it. One complaint isn't a pattern.",ok:false,cons:"The course goes live, and every clinic uses that touchscreen.",fb:"The complaint is about the equipment every learner will use, so it will hit everyone. Beta is the place to catch exactly this."},
+  {t:"Go back and redesign the tray activity from scratch.",ok:false,cons:"A rebuild of the course's best activity, a week before launch.",fb:"The activity works: all three passed. Only the touch controls need fixing, so a redesign throws away good work."},
+  {t:"Fix the touch dragging first, since every clinic has that screen. Then move to gold.",ok:true,cons:"Claude adds bigger drop targets and tap-to-place. A quick retest on the touchscreen, then gold.",fb:"It's a small, specific fix that affects every learner. Fixing it at beta is cheap; after launch it isn't."}
+ ]
+};
+function devSprintsHtml(){
+  return `<h2>Dev's sprint reviews</h2>
+  <p class="lead">Each build asks Dev a different question. Watch how Dev reviews the first two, then make the call on the third.</p>
+  <div class="sprints">
+   <section class="sp"><h3>Prototype: is the direction right?</h3>
+     <p class="pl">What Dev sees</p><p>A clinic-teal look, the outline, and the core activity: dragging packs onto a sterilizer tray, with the load chart beside it.</p>
+     <p class="pl">What Dev thinks</p><p>"Loading the tray is the real mistake, so this is the right activity. I'd pick a different teal, but that isn't worth a round at this stage."</p>
+     <p class="pl">Dev's feedback</p><div class="bubble plain"><p>The direction works. The tray activity is exactly the skill. Go ahead with the alpha.</p></div></section>
+   <section class="sp"><h3>Alpha: is the content right?</h3>
+     <p class="pl">Dev's feedback, in four parts</p>
+     <ul class="fbparts"><li><span class="tag">Where</span>Case 3, the indicator strip.</li><li><span class="tag">What I saw</span>A failed pack's strip turns dark.</li><li><span class="tag">What I expected</span>The manual says a failed strip stays light.</li><li><span class="tag">Why it matters</span>Assistants would learn the wrong signal and pass a bad pack.</li></ul>
+     <p class="small muted" style="margin:0">Open the Feedback tab in the Toolbox to see the pattern.</p></section>
+   <section class="sp you"><h3>Beta: your call</h3>${decisionHtml("devbeta",DEVBETA)}</section>
+  </div>`;
+}
+
+/* ---------------- Build studio levels 2 to 5 ---------------- */
+const DECIDE=[null,
+ {title:"Intake",intro:"Claude sent its intake proposal for Priya's course. Read it the way Dev did.",
+  from:{av:"C",who:"Claude's intake proposal"},msg:["<b>Audience:</b> new mechanics in their first month.","<b>Objectives:</b> by the end, mechanics can (1) name the five parts of the safety check, (2) explain why each part matters, and (3) keep to the check when a customer asks them to skip it.","<b>Need check:</b> from what you've said, mechanics know the check and skip it under pressure. A card at the drop-off counter (“Every bike gets a free 10-minute safety check”) might do a lot on its own. I'd suggest both.","<b>Follow-through:</b> Marco checks the first ten bikes each new mechanic signs off.","Does this match what you need?"],
+  spec:{q:"What do you reply?",opts:[
+   {t:"Looks great. Go ahead with the prototype.",ok:false,cons:"The prototype opens with a drill on naming the five parts of the check.",fb:"Priya's mechanics already know the parts; they skip the check under pressure. Approving without reading is Maya's first redo."},
+   {t:"Drop objectives 1 and 2, since they know the parts. Make objective 3 the focus, and yes to the counter card: Priya can print it this week.",ok:true,cons:"Claude rebuilds the plan around holding to the check under pressure, and the card goes up on Saturday, before the course is even done.",fb:"You checked the objectives against the real problem and took the cheaper fix too."},
+   {t:"Add a ten-question quiz on the five parts at the end, so we can prove they learned them.",ok:false,cons:"The course ends with a quiz the mechanics could already pass.",fb:"A recall quiz proves they can name the parts, which isn't the problem. It doesn't change what happens at the counter on a busy Saturday."}]}},
+ {title:"Prototype review",intro:"Claude published the prototype. You play it.",
+  from:{av:"Y",who:"What you notice"},msg:["The look uses Harbor Lane's green and orange. The orange feels loud to you.","The core activity is a Saturday counter: a customer hands over a bike, and you choose what the mechanic says.","In all three cases, the customer says “Oh, sure, go ahead” as soon as the mechanic offers the check.","The text in the footer looks a little small."],
+  spec:{q:"What feedback do you send?",opts:[
+   {t:"The orange is too loud and the footer text is small. Can you fix those first?",ok:false,cons:"Claude retunes the colors. The customers still never push back, and that carries into the alpha, where changing it costs more.",fb:"At prototype, judge the direction. Colors are easy to change later, and Claude already checks text size."},
+   {t:"Looks good! Please build out all the pages now.",ok:false,cons:"The alpha arrives with ten cases where every customer agrees at once.",fb:"The prototype is the cheapest moment to fix the core activity, and its biggest gap slipped through."},
+   {t:"The direction works: practicing the counter conversation is right. One change: every customer says yes at once. Real ones push back, like “It was fine last week, don't bother.” Add pushback to at least two cases.",ok:true,cons:"Claude adds customers who argue, so the alpha practices the moment that actually goes wrong.",fb:"You judged the direction and named the one gap that matters, in Priya's customers' own words."}]}},
+ {title:"Feedback",intro:"The alpha is in. Priya went through it with Marco and sent you this.",
+  from:{av:"P",who:"Priya Shah",pri:true},msg:["I went through it! The second case feels off and I'm not sure why. Marco says the customer gives in way too easily once the mechanic mentions brakes. Real people want to know what it'll cost first."],
+  spec:{q:"Which message do you send Claude?",opts:[
+   {t:"In case 2, the customer agrees as soon as the mechanic mentions brakes. Marco says real customers ask about cost first. Add a turn where she asks “How much is this going to cost me?” so mechanics practice saying the check is free.",ok:true,cons:"Claude adds the cost question to case 2. Mechanics practice the line Marco uses every Saturday.",fb:"It says where (case 2), what you saw (she gives in at once), what you expected (a question about cost) and why it matters (practicing “it's free”)."},
+   {t:"Priya and Marco went through the alpha, and they both feel case 2 is a bit off and doesn't quite land the way they hoped. Could you take another pass at it and make it better?",ok:false,cons:"Claude guesses: it rewrites the dialogue to sound more natural. The customer still gives in at once.",fb:"It's long but says only that something is wrong. Claude can't see what Marco saw, so it has to guess."},
+   {t:"Rewrite case 2 with a different customer.",ok:false,cons:"A new customer, with the same problem.",fb:"It asks for a change without saying what's wrong or why, so the real issue survives the rewrite."}]}},
+ {title:"Ship it",intro:"Four new mechanics tried the beta on the shop tablet.",
+  from:{av:"P",who:"Priya Shah",pri:true},msg:["They loved it. One of them already caught a loose quick release on a customer's bike! Can we make it official?"],
+  notes:["Harbor Lane doesn't have a learning management system (LMS). Mechanics will open the course from a link on the shop tablet.","They're not set up in Parta."],
+  spec:{q:"What's the next step?",opts:[
+   {t:"Export it as a SCORM package so it can track completion.",ok:false,cons:"A day of packaging and LMS testing, for a package with nowhere to go.",fb:"SCORM packaging is for a course going into an LMS. Harbor Lane doesn't have one."},
+   {t:"Send it to Parta as a link embed and start another review round there.",ok:false,cons:"A new project, an extra review round, and a delay, for a client who isn't in Parta.",fb:"Parta's link embed is for courses reviewed in Parta while they're still changing. This one is done, and Priya reviews on the artifact page."},
+   {t:"Move to gold: final polish with the activity locks on, then share the course link.",ok:true,cons:"Claude polishes and turns the locks on, and Priya's mechanics open the link on the tablet.",fb:"Gold is the last review before shipping. With no LMS, a link is the simplest way out."}]}}
+];
+
+function decideLevelHtml(n){
+  const L=DECIDE[n];
+  return `<div class="goal"><div class="gt"><p><b>Level ${n+1}: ${L.title}.</b> ${L.intro}</p></div></div>
+  <div class="studio">
+    <section class="notes"><div class="who"><span class="av ${L.from.pri?"pri":""}" aria-hidden="true" ${L.from.av==="Y"?'style="background:var(--ink)"':""}>${L.from.av}</span>${L.from.who}</div>
+      <div class="${L.from.av==="C"?"bubble":"pmsg"}">${L.msg.map(x=>`<p>${x}</p>`).join("")}</div>
+      ${L.notes?`<div class="dn" style="margin-top:1rem"><h3>Your notes</h3><ul class="dnotes">${L.notes.map(x=>`<li>${x}</li>`).join("")}</ul></div>`:""}</section>
+    <div>${decisionHtml("lvl"+n,L.spec)}</div>
+  </div>`;
+}
+function lvlOpen(n){ const sm=simState(); return !LOCKS||n===0||!!sm.solved[n-1]; }
+function studio(){
+  const sm=simState(); const n=Math.min(4,Math.max(0,sm.lvl||0));
+  const solved=!!sm.solved[n];
+  return `
+  <h2>The build studio</h2>
+  <div id="tour-host"></div>
+  <ol class="levels" aria-label="Studio levels">${LEVELS.map((name,i)=>{
+    const done=!!sm.solved[i], cur=i===n, open=lvlOpen(i);
+    return `<li class="${cur?"cur":done?"done":open?"":"later"}"><button type="button" class="lvbtn" data-lvl="${i}" ${cur?'aria-current="step"':""} ${open?"":'aria-disabled="true"'}><span class="n" aria-hidden="true">${done&&!cur?'<span class="ico check"></span>':!open?'<span class="ico lock"></span>':i+1}</span>${name}<span class="sr">${done?" (solved)":!open?" (locked)":""}</span></button></li>`;
+  }).join("")}</ol>
+  ${n===0?level1Html():decideLevelHtml(n)}
+  ${solved&&n<4?`<div class="btn-row nextlvl"><button class="btn primary" type="button" data-lvl="${n+1}">Go to level ${n+2}: ${LEVELS[n+1]} <span aria-hidden="true">→</span></button></div>`:""}
+  ${solved&&n===4?`<div class="callout">Studio complete. Priya's course went from kickoff to gold in four builds, with no redos.</div>`:""}`;
+}
+function initStudio(el){
+  const sm=simState(), n=Math.min(4,Math.max(0,sm.lvl||0));
+  el.querySelectorAll("[data-lvl]").forEach(b=>b.addEventListener("click",()=>{
+    if(b.getAttribute("aria-disabled")==="true"){ const g=document.getElementById("gate"); g.className="gate warn"; g.textContent="Solve the level before it to open this one."; return; }
+    sm.lvl=+b.dataset.lvl; save(); go(store.i,false); const h=$screen.querySelector(".goal"); if(h){ h.setAttribute("tabindex","-1"); h.focus(); }
+  }));
+  if(n===0) initLevel1(el);
+  else bindDecisions(el,{["lvl"+n]:DECIDE[n].spec},()=>{ sm.solved[n]=true; save(); go(store.i,false); const f=$screen.querySelector(".dfb .fb"); if(f){ f.setAttribute("tabindex","-1"); f.focus(); } });
+}
+
+/* ---------------- Kickoff template (mad libs) ---------------- */
+const ML=[
+ {id:"client",ph:"client",w:14},{id:"brand",sel:["a brand guide I'll attach","brand settings in Parta","no brand yet, so please suggest a look"]},{id:"project",ph:"project name",w:16},
+ {id:"type",ph:"type of course",w:20,def:"single-file HTML eCourse"},{id:"mins",ph:"minutes",w:5},
+ {id:"obj1",ph:"first thing they can do",w:24},{id:"obj2",ph:"second thing they can do",w:24},
+ {id:"who",ph:"who takes it",w:20},{id:"know",ph:"what they already know or can do",w:28},
+ {id:"problem",ph:"what goes wrong",w:26},{id:"cost",ph:"what it costs",w:22},{id:"solution",ph:"how it's solved, the right way",w:30},
+ {id:"source",ph:"source material",w:26}
+];
+const ML_EX={client:"Harbor Lane Bikes",brand:"no brand yet, so please suggest a look",project:"new-tech safety check",type:"single-file HTML eCourse",mins:"15",obj1:"run the 10-minute safety check on every bike",obj2:"keep to it when a customer asks them to skip it",who:"new mechanics in their first month",know:"have fixed their own bikes, but never a customer's",problem:"new mechanics skip the check when a customer says \"just do the gears\"",cost:"a bike went out with worn brake pads, and the rider had a near miss",solution:"every bike gets the check; mechanics explain it takes 10 minutes and is free, and show the customer what they find",source:"the attached checklist and Marco's walkthrough notes"};
+function mlVal(id){ const t=store.ml||{}; const f=ML.find(x=>x.id===id); return t[id]!=null?t[id]:(f.def||(f.sel?f.sel[0]:"")); }
+function mlField(id){
+  const f=ML.find(x=>x.id===id), v=mlVal(id);
+  if(f.sel) return `<select class="blank" data-ml="${id}" aria-label="Where the brand comes from">${f.sel.map(o=>`<option ${o===v?"selected":""}>${esc(o)}</option>`).join("")}</select>`;
+  return `<input class="blank" data-ml="${id}" value="${esc(v)}" placeholder="${f.ph}" aria-label="${f.ph}" size="${f.w}">`;
+}
+function mlText(){
+  const v=id=>{ const x=(mlVal(id)||"").trim(); return x||`[${ML.find(f=>f.id===id).ph}]`; };
+  const o2=(mlVal("obj2")||"").trim();
+  return `Hi Claude, I'd like to start a new project.
+
+The client is ${v("client")}, and the brand comes from ${v("brand")}. Please call the project "${v("project")}".
+
+I need a ${v("type")} of about ${v("mins")} minutes.
+
+By the end, learners can ${v("obj1")}${o2?` and ${o2}`:""}.
+
+The learners are ${v("who")}. They already ${v("know")}.
+
+The problem: ${v("problem")}. It costs us this: ${v("cost")}. The solution: ${v("solution")}.
+
+The facts come from ${v("source")}.`;
+}
+function templateHtml(){
+  return `<h2>Your kickoff template</h2>
+  <p class="lead">Fill in the blanks for a course you actually need to build. Your message builds as you type, ready to copy and send to Claude.</p>
+  <div class="mlwrap">
+   <section class="madlib" aria-labelledby="ml-h"><h3 id="ml-h">Fill in the blanks</h3>
+    <p>Hi Claude, I'd like to start a new project.</p>
+    <p>The client is ${mlField("client")}, and the brand comes from ${mlField("brand")}. Please call the project ${mlField("project")}.</p>
+    <p>I need a ${mlField("type")} of about ${mlField("mins")} minutes.</p>
+    <p>By the end, learners can ${mlField("obj1")} and ${mlField("obj2")}.</p>
+    <p>The learners are ${mlField("who")}. They already ${mlField("know")}.</p>
+    <p>The problem: ${mlField("problem")}. It costs us this: ${mlField("cost")}. The solution: ${mlField("solution")}.</p>
+    <p>The facts come from ${mlField("source")}.</p>
+    <div class="btn-row"><button class="btn tonal" type="button" id="ml-ex">Fill in Priya's example</button><button class="btn secondary" type="button" id="ml-clear">Clear</button></div>
+   </section>
+   <section class="mlout" aria-labelledby="mo-h"><div class="compose-head"><h3 id="mo-h">Your message</h3></div>
+    <pre class="msg" id="ml-out">${esc(mlText())}</pre>
+    <div class="btn-row"><button class="btn primary" type="button" id="ml-copy">Copy message</button></div>
+    <p class="small" id="ml-st" role="status"></p>
+    <p class="small muted" style="margin:0">Not sure of a blank? Write "not sure yet." Claude asks, or suggests something at intake.</p>
+   </section>
+  </div>`;
+}
+function initTemplate(el){
+  const out=el.querySelector("#ml-out");
+  el.querySelectorAll("[data-ml]").forEach(f=>f.addEventListener(f.tagName==="SELECT"?"change":"input",()=>{ store.ml=store.ml||{}; store.ml[f.dataset.ml]=f.value; try{ localStorage.setItem(KEY,JSON.stringify(store)); }catch(e){} out.textContent=mlText(); }));
+  el.querySelector("#ml-ex").addEventListener("click",()=>{ store.ml=Object.assign({},ML_EX); save(); go(store.i,false); });
+  el.querySelector("#ml-clear").addEventListener("click",()=>{ store.ml={}; ML.forEach(f=>{ if(!f.sel&&!f.def) store.ml[f.id]=""; }); save(); go(store.i,false); });
+  el.querySelector("#ml-copy").addEventListener("click",async()=>{
+    const st=el.querySelector("#ml-st"); let ok=false;
+    try{ ok=await Promise.race([navigator.clipboard.writeText(mlText()).then(()=>true),new Promise(r=>setTimeout(()=>r(false),1500))]); }catch(e){}
+    if(ok) st.textContent="Copied. Paste it into a new chat with Claude.";
+    else { const r=document.createRange(); r.selectNodeContents(out); const s=getSelection(); s.removeAllRanges(); s.addRange(r); st.textContent="Your browser blocked copying, so the message is selected. Press Ctrl+C (or Cmd+C) to copy it."; }
+  });
+}
+
+/* ---------------- Your next course ---------------- */
+function nextHtml(){
+  return `<h2>Your next course</h2>
+  <p class="lead">Priya's course took four builds and no redos. Here's how to get the same on yours.</p>
+  <div class="two">
+   <section class="panel" aria-labelledby="plan-h"><h3 id="plan-h">Your plan</h3>
+     <label for="plan" class="small" style="display:block;margin-bottom:.3rem">Which course will you start with the template, and when? (optional)</label>
+     <textarea id="plan" rows="3" class="plan">${esc(store.plan||"")}</textarea>
+     <p class="small muted" style="margin:.3rem 0 0">Saved in this browser only.</p></section>
+   <section class="panel" aria-labelledby="ck-h"><h3 id="ck-h">At each sprint</h3>
+     <ul class="checks">
+      <li><b>Kickoff:</b> the seven things, from the template.</li>
+      <li><b>Intake:</b> read it closely. Is a course the right fix? Are the objectives things people do?</li>
+      <li><b>Prototype:</b> judge the direction, not the polish.</li>
+      <li><b>Alpha:</b> is the content right, complete and in order? Say where, what you saw, what you expected and why.</li>
+      <li><b>Beta:</b> test with three to five real learners.</li>
+      <li><b>Gold:</b> locks on, final review, then ship. Package for an LMS only if there is one.</li></ul></section>
+  </div>
+  <div class="callout"><b>One last step.</b> Select <b>Finish course</b> below to record your completion.</div>`;
+}
 
 /* ---------------- Demonstration: a good kickoff ---------------- */
 const KO=[
@@ -647,15 +1012,9 @@ function hintText(r,tier){
   return miss?HINT2[miss.id]:"Your last check met every rule.";
 }
 
-function studio(){
+function level1Html(){
   const sm=simState(), solved=!!sm.solved[0], showModel=!solved&&sm.tries>=2;
   return `
-  <h2>The build studio</h2>
-  <div id="tour-host"></div>
-  <ol class="levels" aria-label="Studio levels">${LEVELS.map((n,i)=>{
-    const cls=i===0?(solved?"done":"cur"):"later";
-    return `<li class="${cls}"><span class="n" aria-hidden="true">${i===0?(solved?'<span class="ico check"></span>':"1"):'<span class="ico lock"></span>'}</span>${n}<span class="sr">${i===0?(solved?" (solved)":" (current level)"):" (planned for alpha)"}</span></li>`;
-  }).join("")}</ol>
   <div class="goal" id="goal">
     <div class="gt">
       <p><b>Level 1: Kickoff.</b> Priya Shah runs service at Harbor Lane Bikes. She needs a course for her new mechanics and has just sent you this message. Use it and your own notes to write your kickoff message to Claude, the way Dev did.</p>
@@ -716,7 +1075,7 @@ function showTour(el,step,focus){
   if(focus) host.querySelector("#tour-next").focus();
 }
 let busy=false;
-function initStudio(el){
+function initLevel1(el){
   const sm=simState(), ta=el.querySelector("#prompt"), wc=el.querySelector("#wc");
   const count=()=>{ const n=ta.value.trim()?ta.value.trim().split(/\s+/).length:0; wc.textContent=n+" words"; };
   count();
@@ -756,16 +1115,21 @@ function bindModel(el){
 }
 
 /* ---------------- State ---------------- */
-const KEY="sprintstudio-build-with-claude-v4";
+const KEY="sprintstudio-build-with-claude-v5";
 let store;
 function fresh(){ return {i:0,visited:{},sim:null,settings:{fs:"100",spacing:false,motion:false}}; }
 try{ store=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||"{}")); }catch(e){ store=fresh(); }
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(store)); }catch(e){} if(typeof refreshGate==="function") refreshGate(); }
 
 /* ---------------- Gating ---------------- */
-const MSG={lvl:"write a kickoff message Claude can build from"};
-function reqDone(r){ if(r.t==="lvl") return !!(store.sim&&store.sim.solved[r.n]); return true; }
-function unmet(i){ return (S[i].req||[]).filter(r=>!reqDone(r)); }
+const MSG={lvl:"finish the build studio levels",conf:"rate yourself on every skill",dec:"answer the question on this page"};
+function reqDone(r){
+  if(r.t==="lvl") return !!(store.sim&&store.sim.solved[r.n]);
+  if(r.t==="conf") return TOPICS.every(([k])=>(store[r.id]||{})[k]!=null);
+  if(r.t==="dec") return !!(store.dec&&store.dec[r.id]&&store.dec[r.id].done);
+  return true;
+}
+function unmet(i){ if(!LOCKS) return []; return (S[i].req||[]).filter(r=>!reqDone(r)); }
 function reachable(){ for(let k=0;k<S.length;k++){ if(unmet(k).length) return k; } return S.length-1; }
 function gateMsg(left){ return "To unlock Next, "+left.map(r=>MSG[r.t]).join(", then ")+"."; }
 let gateWasLocked=false;
@@ -826,7 +1190,7 @@ function go(i,focus){
 $back.addEventListener("click",()=>go(store.i-1));
 $next.addEventListener("click",()=>{
   const left=unmet(store.i);
-  if(left.length){ const g=document.getElementById("gate"); g.className="gate warn"; g.textContent=gateMsg(left); const t=$screen.querySelector("#prompt"); if(t){ t.scrollIntoView({block:"center"}); t.focus({preventScroll:true}); } return; }
+  if(left.length){ const g=document.getElementById("gate"); g.className="gate warn"; g.textContent=gateMsg(left); const t=$screen.querySelector("#prompt, .dec input, .rate input"); if(t){ t.scrollIntoView({block:"center"}); t.focus({preventScroll:true}); } return; }
   if(store.i<S.length-1) go(store.i+1); else finishCourse();
 });
 function reduceMotion(){ return document.body.classList.contains("reduce-motion")||matchMedia("(prefers-reduced-motion: reduce)").matches; }
@@ -902,6 +1266,7 @@ $reset.addEventListener("click",()=>{
 $reset.addEventListener("blur",()=>{ $reset.dataset.armed=""; $reset.textContent="Start over"; });
 
 applySettings();
+if(!LOCKS){ const rv=document.getElementById("review"); rv.hidden=false; rv.textContent=BUILD_STAGE.charAt(0).toUpperCase()+BUILD_STAGE.slice(1)+" review build: activity locks are off."; }
 go(store.i||0,false);
 })();
 </script>

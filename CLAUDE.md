@@ -33,6 +33,7 @@ tools/
   - **Beta:** feedback applied, full verification (playthrough, layouts, rubric), ready for learner testing.
   - **Gold:** final polish, plus LMS packaging if it's needed.
   Record each sprint's scope and status in the project README.
+- **Activity locks only in gold:** in prototype, alpha and beta builds, gated navigation is off so reviewers can move freely. Set one constant at the top of the course script (`BUILD_STAGE`), show a footer note such as "Alpha review build: activity locks are off.", and support `?locks=on` to test the gates early. Set `BUILD_STAGE="gold"` for the gold review and every LMS export.
 - After each build, publish the course as a **private artifact page** so the user can test it quickly. Keep the same artifact across revisions, and record its link in the project README.
 - Check the layout at 1366×768, 1920×1080 and 2560×1440. Learners take courses on laptops and desktop computers, not phones, so don't test or optimize for phone widths unless the user asks.
 - **Two phases in Parta.** Use whatever is easiest and cheapest while the course is still changing. Package for the LMS only when the client is ready for final production and export.
