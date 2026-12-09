@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build an eCourse with Claude</title>
+<meta name="claude:search" content="An interactive eCourse for instructional designers on building an eLearning course with Claude in sprints: kickoff, intake, prototype, alpha, beta and gold. Learners follow a designer whose course needed two redos, then work in a build studio where they assemble a kickoff message from a client's notes and see the reply it gets. Clean cobalt-and-highlighter studio styling with a route map of the build stages. A training module or tutorial on AI-assisted course development.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  everyday learning: a friendly coach in a working studio
+   IDEA   a build route, like a transit line: kickoff, intake, prototype, alpha, beta, gold
+   PICTURE the route map, with Maya's redos looping back; the studio's message composer
+   COLOUR cobalt primary, highlighter yellow accent, pale cobalt containers, studio grey ground
+   TYPE   Space Grotesk headings + Atkinson Hyperlegible body
+   LAYOUT route rail on the left from 1200px, content beside it; header and footer sized to content */
+:root{
+  color-scheme:light;
+  --primary:#2145C9; --on-primary:#fff; --primary-dark:#18359E;
+  --container:#E3E9FF; --on-container:#102266;
+  --accent:#FFD93D; --on-accent:#16181F;
+  --surface:#fff; --bg:#F4F5F9; --surface-2:#F9FAFD;
+  --ink:#16181F; --muted:#4F5565; --outline:#CDD2DE; --outline-strong:#6B7284;
+  --ok:#1E7A46; --ok-bg:#E2F3E8; --no:#B3261E; --no-bg:#FCE8E6;
+  --r4:4px; --r8:8px; --r12:12px; --r16:16px; --r28:28px;
+  --enter:cubic-bezier(.05,.7,.1,1); --exit:cubic-bezier(.3,0,.8,.15);
+  --fsm:1; --lh:1.6; --rail:16.5rem;
+  --i-check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E");
+  --i-lock:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zm-6 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm3.1-9H8.9V6a3.1 3.1 0 0 1 6.2 0z'/%3E%3C/svg%3E");
+  --i-dot:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;min-width:0}
+html{font-size:calc(clamp(16px, calc(9.5px + .5vw), 21px) * var(--fsm));scroll-padding-top:calc(var(--hh,60px) + 16px);scroll-padding-bottom:calc(var(--fh,90px) + 16px)}
+body{margin:0;font-family:"Atkinson Hyperlegible","Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:var(--lh);font-size:1.0625rem;overflow-x:clip}
+body.spacious{--lh:1.9;letter-spacing:.02em;word-spacing:.08em}
+h1,h2,h3{font-family:"Space Grotesk","Segoe UI",Arial,sans-serif;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:2.1rem;margin-bottom:.6rem}
+h3{font-size:1.2rem;margin-bottom:.4rem}
+p{margin:0 0 .8rem}
+a{color:var(--primary)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:.75rem 1rem;z-index:100;border-radius:var(--r8)}
+.skip:focus{left:.5rem;top:.5rem}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.small{font-size:.9rem}
+.muted{color:var(--muted)}
+.ico{display:inline-block;width:1.1em;height:1.1em;vertical-align:-.18em;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.ico.check{--m:var(--i-check)}
+.ico.lock{--m:var(--i-lock)}
+
+/* ---------- Header ---------- */
+header.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--outline)}
+.top-row{display:flex;align-items:center;gap:.75rem;padding:6px 16px}
+.brand{display:flex;align-items:center;gap:.6rem;margin-right:auto}
+.brand svg{width:2.25rem;height:2.25rem;flex:0 0 auto;display:block}
+.brand-txt{display:flex;flex-direction:column;line-height:1.1}
+.brand-txt b{font-family:"Space Grotesk",Arial,sans-serif;font-size:1.1rem}
+.brand-txt small{font-size:.8rem;color:var(--muted);font-weight:700}
+.hbtn{font:inherit;font-weight:700;font-size:.95rem;min-height:48px;padding:0 1.1rem;border-radius:999px;border:1px solid var(--outline-strong);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:.45rem}
+.hbtn:hover{box-shadow:inset 0 0 0 100vmax rgba(22,24,31,.08)}
+.hbtn:active{box-shadow:inset 0 0 0 100vmax rgba(22,24,31,.10)}
+.hbtn svg{width:1.2rem;height:1.2rem;fill:currentColor}
+.progress-wrap{height:4px;background:var(--container)}
+.progress-bar{height:100%;width:0;background:var(--primary);transition:width .35s var(--enter)}
+
+/* ---------- Shell: route rail + page ---------- */
+.shell{display:grid;grid-template-columns:minmax(0,1fr)}
+@media (min-width:1200px){.shell{grid-template-columns:var(--rail) minmax(0,1fr)}}
+.rail{display:none}
+@media (min-width:1200px){
+  .rail{display:block;position:sticky;top:var(--hh,60px);align-self:start;height:calc(100vh - var(--hh,60px) - var(--fh,90px));overflow:auto;background:var(--surface);border-right:1px solid var(--outline);padding:1.1rem .75rem 1.5rem}
+}
+.route{list-style:none;margin:0;padding:0}
+.route .sec{font-family:"Space Grotesk",Arial,sans-serif;font-weight:700;font-size:.85rem;color:var(--muted);padding:.9rem .6rem .3rem}
+.route .sec:first-child{padding-top:0}
+.route button{position:relative;width:100%;text-align:left;font:inherit;font-size:.92rem;line-height:1.3;color:var(--ink);background:none;border:0;border-radius:var(--r12);min-height:44px;padding:.45rem .6rem .45rem 2.4rem;cursor:pointer;display:flex;align-items:center}
+.route button::before{content:"";position:absolute;left:1.05rem;top:-2px;bottom:-2px;width:3px;background:var(--outline);z-index:0}
+.route li.first-of-sec button::before{top:50%}
+.route li.last-of-sec button::before{bottom:50%}
+.route .pip{position:absolute;left:.6rem;top:50%;width:1.05rem;height:1.05rem;margin-top:-.525rem;border-radius:50%;background:var(--surface);border:3px solid var(--outline-strong);z-index:1;display:grid;place-items:center}
+.route button.visited .pip{background:var(--primary);border-color:var(--primary)}
+.route button.visited .pip::after{content:"";width:.7rem;height:.7rem;background:#fff;-webkit-mask:var(--i-check) center/contain no-repeat;mask:var(--i-check) center/contain no-repeat}
+.route button[aria-current="step"]{background:var(--container);color:var(--on-container);font-weight:700}
+.route button[aria-current="step"] .pip{background:var(--accent);border-color:var(--ink)}
+.route button[aria-current="step"] .pip::after{content:none}
+.route button.locked{color:var(--muted);cursor:not-allowed}
+.route button.locked .pip{border-color:var(--outline);background:var(--surface-2)}
+.route button.locked .pip::after{content:"";width:.62rem;height:.62rem;background:var(--outline-strong);-webkit-mask:var(--i-lock) center/contain no-repeat;mask:var(--i-lock) center/contain no-repeat}
+.route button:not(.locked):not([aria-current]):hover{box-shadow:inset 0 0 0 100vmax rgba(22,24,31,.08)}
+
+main{outline:none}
+.screen{max-width:74rem;margin:0 auto;padding:clamp(1.25rem,2.5vw,2.5rem) clamp(1rem,3vw,3rem) 2rem}
+.lead{font-size:1.2rem;max-width:46rem}
+.panel{background:var(--surface);border:1px solid var(--outline);border-radius:var(--r16);padding:1.1rem 1.25rem}
+
+/* ---------- Footer pager ---------- */
+footer{position:sticky;bottom:0;z-index:15;background:var(--surface);border-top:1px solid var(--outline);box-shadow:0 -2px 10px rgba(22,24,31,.06)}
+.pager{display:flex;flex-direction:column;align-items:center;gap:.25rem;padding:.4rem 16px .55rem}
+.pager-info{display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem .9rem;font-size:.9rem;min-height:1.4em;text-align:center}
+.count{color:var(--muted);font-weight:700}
+.gate{color:var(--muted)}
+.gate.warn{color:var(--no);font-weight:700}
+.gate.ok{color:var(--ok);font-weight:700}
+.pager-btns{display:flex;gap:.75rem}
+.btn{font:inherit;font-weight:700;min-height:48px;padding:0 1.5rem;border-radius:999px;border:1px solid transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;position:relative}
+.btn.primary{background:var(--primary);color:var(--on-primary)}
+.btn.primary:hover{box-shadow:inset 0 0 0 100vmax rgba(255,255,255,.08)}
+.btn.primary:active{box-shadow:inset 0 0 0 100vmax rgba(255,255,255,.10)}
+.btn.secondary{background:var(--surface);color:var(--primary);border-color:var(--outline-strong)}
+.btn.secondary:hover{box-shadow:inset 0 0 0 100vmax rgba(33,69,201,.08)}
+.btn.tonal{background:var(--container);color:var(--on-container)}
+.btn.tonal:hover{box-shadow:inset 0 0 0 100vmax rgba(16,34,102,.08)}
+.btn:disabled{opacity:.38;cursor:not-allowed;box-shadow:none}
+.btn.locked{background:#C7CEE6;color:#3A4160}
+.btn.locked::after{content:"";width:1em;height:1em;background:currentColor;-webkit-mask:var(--i-lock) center/contain no-repeat;mask:var(--i-lock) center/contain no-repeat}
+.btn-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+
+/* ---------- Dialogs (drawers from the right) ---------- */
+dialog.drawer{margin:0 0 0 auto;height:100vh;max-height:100vh;width:min(440px,100vw);max-width:100vw;padding:0;border:0;border-radius:var(--r28) 0 0 var(--r28);background:var(--surface);color:var(--ink);box-shadow:-8px 0 32px rgba(22,24,31,.2);display:none;flex-direction:column;overflow:hidden}
+dialog.drawer[open]{display:flex;animation:slideIn .3s var(--enter)}
+dialog.drawer::backdrop{background:rgba(16,20,40,.45)}
+@keyframes slideIn{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+.dlg-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.25rem .75rem;border-bottom:1px solid var(--outline);flex:0 0 auto}
+.dlg-head h2{font-size:1.4rem;margin:0}
+.dlg-body{flex:1 1 auto;overflow:auto;padding:1rem 1.25rem 1.5rem}
+.tabs{display:flex;gap:.25rem;padding:.5rem 1rem 0;border-bottom:1px solid var(--outline);flex:0 0 auto;overflow-x:auto}
+.tab{font:inherit;font-weight:700;font-size:.92rem;min-height:48px;padding:0 .8rem;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--primary);border-bottom-color:var(--primary)}
+.tab:hover{box-shadow:inset 0 0 0 100vmax rgba(33,69,201,.08)}
+.tool h3{font-size:1.05rem;margin:1rem 0 .4rem}
+.tool h3:first-child{margin-top:0}
+.tool ul{margin:.2rem 0 .8rem;padding-left:1.2rem}
+.tool li{margin:.25rem 0}
+.tool .note{background:var(--container);color:var(--on-container);border-radius:var(--r12);padding:.7rem .9rem;font-size:.95rem}
+dl.gloss dt{font-weight:700;margin-top:.8rem}
+dl.gloss dd{margin:.1rem 0 0}
+.settings fieldset{border:1px solid var(--outline);border-radius:var(--r12);margin:0 0 .8rem;padding:.5rem .9rem .7rem}
+.settings legend{font-weight:700;padding:0 .3rem}
+.settings label{display:flex;align-items:center;gap:.6rem;min-height:44px;cursor:pointer}
+.settings input{width:1.25rem;height:1.25rem;accent-color:var(--primary)}
+#dlg-menu .route{margin:.5rem 0 1rem}
+
+/* ---------- Start here ---------- */
+.hero{display:grid;gap:1.25rem;margin-top:.4rem}
+.map{background:var(--surface);border:1px solid var(--outline);border-radius:var(--r16);padding:1rem 1rem .5rem}
+.map svg{display:block;width:100%;height:auto}
+.map text{font-family:"Space Grotesk",Arial,sans-serif}
+.loop{fill:none;stroke:var(--no);stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.2s var(--enter) forwards}
+.loop.l2{animation-delay:1s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.redos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.redo{background:var(--surface);border:1px solid var(--outline);border-left:0;border-radius:var(--r16);padding:1rem 1.15rem;position:relative;overflow:hidden}
+.redo .tag{display:inline-block;background:var(--no);color:#fff;font-weight:700;font-size:.85rem;border-radius:999px;padding:.1rem .7rem;margin-bottom:.4rem}
+.redo p{margin:0}
+.redo p+p{margin-top:.5rem}
+.twocol{display:grid;gap:1.25rem;margin-top:1.5rem}
+@media (min-width:1200px){.twocol{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.obj{margin:.3rem 0 0;padding-left:1.3rem}
+.obj li{margin:.35rem 0}
+.how{list-style:none;padding:0;margin:.3rem 0 0}
+.how li{display:flex;gap:.7rem;align-items:flex-start;margin:.5rem 0}
+.how .bul{flex:0 0 1.9rem;height:1.9rem;border-radius:50%;background:var(--container);color:var(--on-container);display:grid;place-items:center}
+.how .bul .ico{width:1.05rem;height:1.05rem}
+.callout{background:var(--accent);color:var(--on-accent);border-radius:var(--r16);padding:1rem 1.2rem;margin-top:1.25rem;font-size:1.05rem}
+.callout b{font-family:"Space Grotesk",Arial,sans-serif}
+
+/* ---------- Placeholder pages (prototype only) ---------- */
+.planned{border:2px dashed var(--outline-strong);border-radius:var(--r16);background:var(--surface);padding:1.25rem 1.4rem;max-width:52rem}
+.planned .badge{display:inline-block;background:var(--container);color:var(--on-container);font-weight:700;font-size:.85rem;border-radius:999px;padding:.15rem .75rem;margin-bottom:.6rem}
+.planned ul{margin:.3rem 0 0;padding-left:1.2rem}
+.planned li{margin:.35rem 0}
+
+/* ---------- Build studio ---------- */
+.levels{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:.2rem 0 1rem;padding:0}
+.levels li{display:flex;align-items:center;gap:.5rem;background:var(--surface);border:1px solid var(--outline);border-radius:999px;padding:.35rem .9rem .35rem .4rem;font-size:.9rem;color:var(--muted)}
+.levels .n{width:1.8rem;height:1.8rem;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--surface-2);border:2px solid var(--outline)}
+.levels li.cur{border-color:var(--primary);color:var(--on-container);background:var(--container);font-weight:700}
+.levels li.cur .n{background:var(--accent);border-color:var(--ink);color:var(--ink)}
+.levels li.done{color:var(--ink)}
+.levels li.done .n{background:var(--ok);border-color:var(--ok);color:#fff}
+.levels li.later .n .ico{width:.8rem;height:.8rem}
+.goal{background:var(--surface);border:1px solid var(--outline);border-radius:var(--r16);padding:1rem 1.2rem;margin-bottom:1rem;display:flex;gap:1rem;align-items:flex-start;flex-wrap:wrap}
+.goal .gt{flex:1 1 30rem}
+.goal p{margin:0}
+.goal p+p{margin-top:.4rem}
+.studio{display:grid;gap:1rem}
+@media (min-width:1200px){.studio{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.notes{background:var(--surface);border:1px solid var(--outline);border-radius:var(--r16);padding:1rem 1.1rem}
+.notes .hint-line{font-size:.92rem;color:var(--muted);margin-bottom:.6rem}
+.frags{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.frag{width:100%;text-align:left;font:inherit;font-size:.98rem;line-height:1.4;color:var(--ink);background:var(--surface-2);border:1px solid var(--outline);border-radius:var(--r12);padding:.6rem .75rem .6rem 2.6rem;min-height:48px;cursor:pointer;position:relative;transition:background .2s,border-color .2s}
+.frag::before{content:"";position:absolute;left:.75rem;top:.72rem;width:1.15rem;height:1.15rem;border-radius:var(--r4);border:2px solid var(--outline-strong);background:var(--surface)}
+.frag:hover{box-shadow:inset 0 0 0 100vmax rgba(22,24,31,.06)}
+.frag[aria-pressed="true"]{background:var(--container);border-color:var(--primary);color:var(--on-container)}
+.frag[aria-pressed="true"]::before{background:var(--primary);border-color:var(--primary)}
+.frag[aria-pressed="true"]::after{content:"";position:absolute;left:.92rem;top:.89rem;width:.85rem;height:.85rem;background:#fff;-webkit-mask:var(--i-check) center/contain no-repeat;mask:var(--i-check) center/contain no-repeat}
+.frag:disabled{cursor:default}
+.chat{display:grid;gap:.8rem}
+.compose{background:var(--surface);border:1px solid var(--outline);border-radius:var(--r16);padding:1rem 1.1rem}
+.compose-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.wc{font-size:.9rem;color:var(--muted);white-space:nowrap}
+.msg{background:var(--surface-2);border:1px solid var(--outline);border-radius:var(--r12) var(--r12) var(--r4) var(--r12);padding:.75rem .9rem;margin:.5rem 0 .8rem;min-height:6rem;font-size:.98rem}
+.msg p{margin:0 0 .35rem}
+.msg .empty{color:var(--muted);font-style:italic}
+@media (min-width:1200px){.reply{grid-column:1/-1}.rgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1rem;align-items:start}.rgrid .cost{margin-top:0}}
+.reply{background:var(--surface);border:1px solid var(--outline);border-radius:var(--r16);padding:1rem 1.1rem}
+.who{display:flex;align-items:center;gap:.55rem;font-weight:700;margin-bottom:.5rem}
+.av{width:1.9rem;height:1.9rem;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-family:"Space Grotesk",Arial,sans-serif;font-size:.95rem}
+.bubble{background:var(--container);color:var(--on-container);border-radius:var(--r4) var(--r12) var(--r12) var(--r12);padding:.75rem .9rem}
+.bubble p{margin:0 0 .5rem}
+.bubble p:last-child{margin:0}
+.bubble ol{margin:.2rem 0 .5rem;padding-left:1.3rem}
+.typing{display:inline-flex;gap:.3rem;padding:.3rem 0}
+.typing i{width:.5rem;height:.5rem;border-radius:50%;background:var(--on-container);opacity:.4;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}
+.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{50%{opacity:1}}
+.cost{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-top:.8rem}
+.meter{border:1px solid var(--outline);border-radius:var(--r12);padding:.5rem .7rem;background:var(--surface-2)}
+.meter .v{font-family:"Space Grotesk",Arial,sans-serif;font-size:1.6rem;font-weight:700;line-height:1.1}
+.meter .k{font-size:.85rem;color:var(--muted);line-height:1.25}
+.meter.bad .v{color:var(--no)}
+.meter.good .v{color:var(--ok)}
+.fb{border-radius:var(--r12);padding:.8rem 1rem;margin-top:.8rem;border:1px solid}
+.fb.ok{background:var(--ok-bg);border-color:var(--ok)}
+.fb.no{background:var(--no-bg);border-color:var(--no)}
+.fb .ft{font-weight:700;font-family:"Space Grotesk",Arial,sans-serif;font-size:1.1rem;display:block;margin-bottom:.2rem}
+.fb.ok .ft{color:var(--ok)}
+.fb.no .ft{color:var(--no)}
+.fb p{margin:0}
+.fb p+p,.fb ul{margin-top:.4rem}
+.fb ul{margin-bottom:0;padding-left:1.2rem}
+.hintbox{background:var(--accent);color:var(--on-accent);border-radius:var(--r12);padding:.7rem .9rem;margin-top:.8rem}
+.hintbox b{display:block}
+.model{background:var(--surface);border:1px solid var(--primary);border-radius:var(--r16);padding:1rem 1.15rem;margin-top:1rem}
+.model .msg{border-color:var(--primary)}
+.model dl{margin:.4rem 0 0}
+.model dt{font-weight:700;margin-top:.5rem}
+.model dd{margin:.1rem 0 0}
+/* Intro tour (coach marks inside the page) */
+.tour{background:var(--ink);color:#fff;border-radius:var(--r16);padding:1rem 1.15rem;margin-bottom:1rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;box-shadow:0 6px 20px rgba(22,24,31,.25)}
+.tour .tt{flex:1 1 26rem}
+.tour .tt b{font-family:"Space Grotesk",Arial,sans-serif;display:block;font-size:1.05rem;margin-bottom:.15rem}
+.tour p{margin:0}
+.tour .btn.primary{background:var(--accent);color:var(--on-accent)}
+.tour .btn.secondary{background:transparent;color:#fff;border-color:#9AA3BC}
+.tour .btn.secondary:hover{box-shadow:inset 0 0 0 100vmax rgba(255,255,255,.1)}
+.tour .step{font-size:.85rem;color:#C9CFE0;white-space:nowrap}
+.spot{outline:4px solid var(--accent);outline-offset:4px;border-radius:var(--r16)}
+.spot-btn{outline:4px solid var(--accent)!important;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.loop{stroke-dashoffset:0}}
+body.reduce-motion *,body.reduce-motion dialog[open],body.reduce-motion dialog::backdrop{transition:none!important;animation:none!important}
+body.reduce-motion .loop{stroke-dashoffset:0}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to course content</a>
+
+<header class="top">
+  <div class="top-row">
+    <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#2145C9"/><path d="M10 32h7l5-12h6l5 12h5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="32" r="3.6" fill="#fff"/><circle cx="38" cy="32" r="4.6" fill="#FFD93D" stroke="#16181F" stroke-width="1.6"/></svg><span class="brand-txt"><b>Build an eCourse with Claude</b><small>Sprint Studio</small></span></div>
+    <button class="hbtn" id="btn-tools" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7h-4V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zM10 5h4v2h-4zm10 14H4v-5h5v2h6v-2h5zm0-7h-5v-1H9v1H4V9h16z"/></svg>Toolbox</button>
+    <button class="hbtn" id="btn-menu" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>Menu</button>
+  </div>
+  <div class="progress-wrap" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><div class="progress-bar" id="progress-bar"></div></div>
+</header>
+
+<div class="shell">
+  <nav class="rail" aria-label="Course route"><ul class="route" id="rail"></ul></nav>
+  <main id="main" tabindex="-1"><div class="screen" id="screen"></div></main>
+</div>
+
+<footer>
+  <nav class="pager" aria-label="Course navigation">
+    <div class="pager-info">
+      <span class="count" id="count"></span>
+      <span id="gate" class="gate" role="status" aria-live="polite"></span>
+    </div>
+    <div class="pager-btns">
+      <button class="btn secondary" id="btn-back" type="button" aria-label="Back to the previous page"><span aria-hidden="true">←</span> Back</button>
+      <button class="btn primary" id="btn-next" type="button" aria-describedby="gate">Next <span aria-hidden="true">→</span></button>
+    </div>
+  </nav>
+</footer>
+
+<dialog id="dlg-menu" class="drawer" aria-labelledby="menu-title">
+  <div class="dlg-head"><h2 id="menu-title">Menu</h2><button class="hbtn" type="button" data-close>Close</button></div>
+  <div class="dlg-body">
+    <nav aria-label="Course pages"><ul class="route" id="outline"></ul></nav>
+    <div class="settings">
+      <fieldset><legend>Text size</legend>
+        <label><input type="radio" name="fs" value="100"> Standard</label>
+        <label><input type="radio" name="fs" value="112.5"> Large</label>
+        <label><input type="radio" name="fs" value="125"> Larger</label>
+      </fieldset>
+      <fieldset><legend>Reading comfort</legend>
+        <label><input type="checkbox" id="opt-spacing"> Extra line and letter spacing</label>
+        <label><input type="checkbox" id="opt-motion"> Reduce motion</label>
+      </fieldset>
+    </div>
+    <p class="small muted">Your progress saves in this browser.</p>
+    <button class="btn secondary" type="button" id="btn-reset">Start over (clears saved progress)</button>
+  </div>
+</dialog>
+
+<dialog id="dlg-tools" class="drawer" aria-labelledby="tools-title">
+  <div class="dlg-head"><h2 id="tools-title">Toolbox</h2><button class="hbtn" type="button" data-close>Close</button></div>
+  <div class="tabs" role="tablist" aria-label="Toolbox sections">
+    <button type="button" role="tab" class="tab" id="tab-kickoff" aria-controls="pane-kickoff" aria-selected="true">Kickoff</button>
+    <button type="button" role="tab" class="tab" id="tab-sprints" aria-controls="pane-sprints" aria-selected="false" tabindex="-1">Sprints</button>
+    <button type="button" role="tab" class="tab" id="tab-feedback" aria-controls="pane-feedback" aria-selected="false" tabindex="-1">Feedback</button>
+    <button type="button" role="tab" class="tab" id="tab-words" aria-controls="pane-words" aria-selected="false" tabindex="-1">Words</button>
+  </div>
+  <div class="dlg-body tool">
+    <div role="tabpanel" id="pane-kickoff" aria-labelledby="tab-kickoff" tabindex="0">
+      <h3>A kickoff needs six things</h3>
+      <p>Send only what's different about this project:</p>
+      <ul>
+        <li><b>Client</b>, and whether it has brand settings in Parta</li>
+        <li><b>Project name</b> (it names the project folder)</li>
+        <li><b>Course type and length</b></li>
+        <li><b>Topic</b>: what the course teaches</li>
+        <li><b>Audience</b>: who takes it and what they already know</li>
+        <li><b>Source material</b>: where the facts come from</li>
+      </ul>
+      <h3>Already in the workspace</h3>
+      <p>You don't need to ask for these. Every course gets them:</p>
+      <ul>
+        <li>Design principles: Merrill's First Principles, the Serious eLearning Manifesto, scenario practice</li>
+        <li>Accessibility: WCAG 2.2 AA, keyboard access</li>
+        <li>An intake proposal before any design</li>
+        <li>Sprints, with a private test link after each build</li>
+        <li>Layout checks at laptop and desktop sizes</li>
+      </ul>
+      <p class="note">Ask for something different only when this project needs it, and say why.</p>
+    </div>
+    <div role="tabpanel" id="pane-sprints" aria-labelledby="tab-sprints" tabindex="0" hidden>
+      <h3>Prototype</h3><p>The look and feel, the outline, one representative page and the core activity. <b>Judge the direction</b>, not the polish.</p>
+      <h3>Alpha</h3><p>Every page and activity in rough form, with content complete enough to review. <b>Judge the content</b>: is it right, complete and in the right order?</p>
+      <h3>Beta</h3><p>Feedback applied and fully checked, ready to test with learners. <b>Judge it as a learner would.</b></p>
+      <h3>Gold</h3><p>Final polish, plus LMS packaging if it's needed.</p>
+      <p class="note">Speak up at the sprint where a change is cheapest. A direction change costs little at prototype and a lot at beta.</p>
+    </div>
+    <div role="tabpanel" id="pane-feedback" aria-labelledby="tab-feedback" tabindex="0" hidden>
+      <h3>Useful feedback says</h3>
+      <ul>
+        <li><b>Where</b>: the page, activity or element</li>
+        <li><b>What you saw</b></li>
+        <li><b>What you expected</b> instead</li>
+        <li><b>Why it matters</b> for the learner</li>
+      </ul>
+      <p class="note">"The hint on level 3 gives the answer away. I expected it to point to the rule, so learners still have to decide." beats "Level 3 is too easy."</p>
+    </div>
+    <div role="tabpanel" id="pane-words" aria-labelledby="tab-words" tabindex="0" hidden>
+      <dl class="gloss">
+        <dt>Artifact page</dt><dd>A private web page where Claude publishes each build, so you can test it quickly. The same page is updated each sprint.</dd>
+        <dt>Intake</dt><dd>Claude's proposal of audience, objectives, scope and tone, plus a check that training is the right fix. Nothing is designed until you confirm it.</dd>
+        <dt>Sprint</dt><dd>One round of building, publishing and feedback: prototype, alpha, beta, then gold.</dd>
+        <dt>Job aid</dt><dd>A quick reference people use on the job, such as a checklist or template. Sometimes it fixes the problem better than a course.</dd>
+        <dt>Parta</dt><dd>The authoring platform courses are sent to. During development, it links to the HTML; for final production, it packages the course for the LMS.</dd>
+        <dt>SCORM</dt><dd>The package format an LMS uses to launch a course and record completion. It's built only when the course is ready for the LMS.</dd>
+      </dl>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------------- Course pages ---------------- */
+const SECTIONS={start:"Start here",know:"What you already know",see:"See how it works",turn:"Your turn",yours:"Make it yours"};
+
+function planned(items,obj){
+  return `<div class="planned"><span class="badge">Planned for alpha</span><p>This page isn't built yet. In the alpha it will have:</p><ul>${items.map(x=>`<li>${x}</li>`).join("")}</ul>${obj?`<p class="small muted" style="margin:.8rem 0 0">Practices objective ${obj}.</p>`:""}</div>`;
+}
+
+const ROUTE_SVG=`<svg viewBox="0 0 1000 235" role="img" aria-labelledby="map-t map-d">
+<title id="map-t">Maya's route from kickoff to beta</title>
+<desc id="map-d">The planned route runs kickoff, intake, prototype, alpha, beta, gold. Maya's route loops back twice: from prototype to intake, and from alpha to prototype.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B3261E"/></marker></defs>
+<line x1="70" y1="150" x2="920" y2="150" stroke="#2145C9" stroke-width="10" stroke-linecap="round"/>
+<path class="loop" pathLength="1" d="M405 127 C 400 45, 250 45, 245 120" marker-end="url(#arr)"/>
+<path class="loop l2" pathLength="1" d="M575 127 C 570 45, 420 45, 415 120" marker-end="url(#arr)"/>
+<text x="325" y="36" text-anchor="middle" font-size="20" font-weight="700" fill="#B3261E">Redo 1</text>
+<text x="495" y="36" text-anchor="middle" font-size="20" font-weight="700" fill="#B3261E">Redo 2</text>
+${[["Kickoff",70],["Intake",240],["Prototype",410],["Alpha",580],["Beta",750],["Gold",920]].map(([n,x],i)=>`<circle cx="${x}" cy="150" r="${i===5?24:20}" fill="${i===5?"#FFD93D":"#fff"}" stroke="${i===5?"#16181F":"#2145C9"}" stroke-width="6"/><text x="${x}" y="212" text-anchor="middle" font-size="22" font-weight="700" fill="#16181F">${n}</text>`).join("")}
+</svg>`;
+
+const S=[
+ {sec:"start",title:"Maya's course took five builds",html:()=>`
+  <h2>Maya's course took five builds</h2>
+  <p class="lead">Maya, an L&amp;D designer at a regional grocer, needed a short course on the new returns policy. With Claude, it should take three builds to reach a reviewed beta: prototype, alpha, beta. Hers took five.</p>
+  <div class="hero">
+    <figure class="map" style="margin:0">${ROUTE_SVG}</figure>
+    <div class="redos">
+      <div class="redo"><span class="tag">Redo 1</span><p>Maya approved the intake proposal without reading it closely. The prototype was pitched at store managers. The course was for cashiers.</p></div>
+      <div class="redo"><span class="tag">Redo 2</span><p>Her alpha feedback was "It doesn't pop." Claude changed the colors. What she meant: the practice cases felt too easy.</p></div>
+    </div>
+  </div>
+  <div class="callout"><b>Neither redo was a building problem.</b> Both came from calls only Maya could make: what to say, and when to speak up.</div>
+  <div class="twocol">
+    <section class="panel" aria-labelledby="obj-h">
+      <h3 id="obj-h">In this course, you make those calls</h3>
+      <p>You take a client's course from kickoff to a reviewed beta. By the end, you can:</p>
+      <ol class="obj">
+        <li>Write a kickoff prompt with what's different about the project, and nothing the workspace already handles.</li>
+        <li>Answer an intake proposal well: is training the right fix, and what should people do afterward?</li>
+        <li>Decide what each sprint covers, and what to judge at each one.</li>
+        <li>Turn a reaction to a build into specific feedback.</li>
+        <li>Know when a course moves to Parta, and when it's worth packaging for the LMS.</li>
+      </ol>
+    </section>
+    <section class="panel" aria-labelledby="how-h">
+      <h3 id="how-h">How it works</h3>
+      <ul class="how">
+        <li><span class="bul"><span class="ico lock" aria-hidden="true"></span></span><span>About 15–20 minutes. <b>Next</b> unlocks when you finish each page's activity.</span></li>
+        <li><span class="bul"><span class="ico check" aria-hidden="true"></span></span><span>The <b>Toolbox</b> at the top holds the rules: what a kickoff needs, what each sprint is for, and how to give feedback.</span></li>
+        <li><span class="bul"><span class="ico" style="--m:var(--i-dot)" aria-hidden="true"></span></span><span>Your progress saves in this browser, so you can stop and come back.</span></li>
+      </ul>
+    </section>
+  </div>`},
+ {sec:"know",title:"Rate yourself",html:()=>`<h2>Rate yourself</h2>${planned(["A confidence rating for each of the five objectives (not yet, somewhat, confident), shown again at the end beside your second rating."])}`},
+ {sec:"know",title:"Which first message?",html:()=>`<h2>Which first message?</h2>${planned(["Two real-looking first messages for the same course. You predict which one gets a better first build and say why, before you see what each one produced."],1)}`},
+ {sec:"see",title:"Who does what",html:()=>`<h2>Who does what</h2>${planned(["The model behind the whole course: <b>you bring what's different; the workspace brings the rest</b>.","An animated route from kickoff to gold. At each stop, it shows what you decide and what Claude does, and what it costs to change your mind there."],3)}`},
+ {sec:"see",title:"Dev's kickoff and intake",html:()=>`<h2>Dev's kickoff and intake</h2>${planned(["A worked example: Dev, a designer at a dental group, starts a course on sterilizing instruments.","Dev's kickoff message, Claude's intake proposal, and Dev's reply, with Dev's thinking shown at each step: why the brief is short, and how Dev pushes back on a course when a checklist would do more."],"1 and 2")}`},
+ {sec:"see",title:"Dev's sprint reviews",html:()=>`<h2>Dev's sprint reviews</h2>${planned(["Dev reviews the prototype, alpha and beta. The guidance fades: at the prototype you see Dev's thinking, at the alpha you get prompts, and at the beta you predict Dev's feedback before you see it."],"3 and 4")}`},
+ {sec:"turn",title:"The build studio",wide:true,req:[{t:"lvl",n:0}],html:()=>studio(),init:el=>initStudio(el)},
+ {sec:"turn",title:"Sharpen the feedback",html:()=>`<h2>Sharpen the feedback</h2>${planned(["Eight pieces of real-sounding feedback on a beta. You sort each one: useful as it is, or too vague to act on. For each vague one, you pick the rewrite that says where, what you saw, what you expected and why."],4)}`},
+ {sec:"yours",title:"Your kickoff template",html:()=>`<h2>Your kickoff template</h2>${planned(["The job aid: fill in the six kickoff fields for a course you actually need to build, and copy the finished message.","A sprint review checklist to keep open when each build arrives."],1)}`},
+ {sec:"yours",title:"Rate yourself again",html:()=>`<h2>Rate yourself again</h2>${planned(["Rate the five objectives again, side by side with your first rating."])}`},
+ {sec:"yours",title:"Your next course",html:()=>`<h2>Your next course</h2>${planned(["A plan: which course you'll start with the template this week, and what you'll judge at its prototype.","A <b>One last step</b> callout: select <b>Finish course</b> to record completion."])}`}
+];
+
+/* ---------------- Build studio, level 1: the kickoff ---------------- */
+/* kind: e = essential, r = repeats a workspace default, h = goes against how courses are built here */
+const FRAGS=[
+ {id:"aud",k:"e",cat:"Audience",t:"It's for new service techs in their first month. They've fixed their own bikes, but never a customer's."},
+ {id:"oneshot",k:"h",t:"Please build the whole course, polished, in one go. We want to launch it Friday."},
+ {id:"client",k:"e",cat:"Client",t:"Client: Harbor Lane Bikes. It's a personal project, so there's no Parta company."},
+ {id:"merrill",k:"r",t:"Use Merrill's First Principles and realistic scenarios."},
+ {id:"topic",k:"e",cat:"Topic",t:"Topic: our 10-minute safety check on every bike that comes in for service."},
+ {id:"src",k:"e",cat:"Source material",t:"Source: the attached safety-check checklist and Marco's walkthrough notes."},
+ {id:"wcag",k:"r",t:"Make it accessible: WCAG 2.2 AA and keyboard friendly."},
+ {id:"type",k:"e",cat:"Course type and length",t:"A single-file HTML eCourse, about 15 minutes."},
+ {id:"reveal",k:"h",t:"Add a click-to-reveal card for each of the 12 checklist items."},
+ {id:"name",k:"e",cat:"Project name",t:"Project name: new-tech safety check."},
+ {id:"link",k:"r",t:"Publish a private test link after each build."}
+];
+const ASK={
+ client:"Who's the client? And do they have brand settings in Parta I should pull from?",
+ name:"What should I call the project? The name becomes its folder.",
+ type:"What kind of course is it, and about how long?",
+ topic:"What exactly should the course teach?",
+ aud:"Who takes the course, and what do they already know?",
+ src:"What source material should I work from? Every fact in the course has to trace back to a source, not my memory."
+};
+const PUSH={
+ oneshot:"About building it all in one go: I'll start with intake and a prototype instead. A finished course in one pass is the most expensive way to find out the direction is wrong. We can still move fast toward Friday, one sprint at a time.",
+ reveal:"About the click-to-reveal cards: they ask learners to click, not to think. At intake I'll suggest a practice check on a sample bike instead. Is that OK?"
+};
+const REPEAT={merrill:"Merrill's First Principles and scenario practice",wcag:"WCAG 2.2 AA accessibility",link:"a private test link after each build"};
+const LEVELS=["Kickoff","Intake","Prototype review","Feedback","Ship it"];
+
+function simState(){ if(!store.sim) store.sim={pick:{},tries:0,hint:0,solved:{},sent:null,first:null,tour:0}; return store.sim; }
+function analyse(pick){
+  const missing=FRAGS.filter(f=>f.k==="e"&&!pick[f.id]);
+  const harm=FRAGS.filter(f=>f.k==="h"&&pick[f.id]);
+  const rep=FRAGS.filter(f=>f.k==="r"&&pick[f.id]);
+  const words=FRAGS.filter(f=>pick[f.id]).reduce((n,f)=>n+f.t.split(/\s+/).length,0);
+  return {missing,harm,rep,words,pass:!missing.length&&!harm.length&&!rep.length};
+}
+function msgHtml(pick){
+  const lines=FRAGS.filter(f=>pick[f.id]);
+  if(!lines.length) return `<p class="empty">Nothing yet. Choose lines from Priya's notes.</p>`;
+  return `<p>Hi Claude, I'd like to start a new project.</p>`+lines.map(f=>`<p>${f.t}</p>`).join("");
+}
+function replyHtml(a){
+  let h="";
+  if(a.pass) h+=`<p>Thanks, that's everything I need to start. Before I design anything, here's my intake proposal: the audience, objectives, scope and tone, plus a quick check on whether a course is the right fix for the safety check, or whether a laminated checklist at each stand would do more.</p>`;
+  else{
+    if(a.missing.length) h+=`<p>Happy to help. Before I can propose anything, I need a few answers:</p><ol>${a.missing.map(f=>`<li>${ASK[f.id]}</li>`).join("")}</ol>`;
+    a.harm.forEach(f=>h+=`<p>${PUSH[f.id]}</p>`);
+    if(a.rep.length) h+=`<p>Noted on ${listJoin(a.rep.map(f=>REPEAT[f.id]))}. That's already how this workspace builds every course, so you can leave it out next time.</p>`;
+    if(!a.missing.length) h+=`<p>Otherwise I have what I need for the intake proposal.</p>`;
+  }
+  return h;
+}
+function listJoin(a){ return a.length<2?a.join(""):a.slice(0,-1).join(", ")+(a.length>2?",":"")+" and "+a[a.length-1]; }
+function feedbackHtml(a){
+  if(a.pass) return `<div class="fb ok"><span class="ft">Correct.</span><p>Claude goes straight to intake with nothing to ask. Your six lines cover everything that's different about this project: client, name, type and length, topic, audience and source. Nothing repeats what the workspace already does.</p></div>`;
+  const pts=[];
+  if(a.missing.length) pts.push(`<li><b>${a.missing.length} question${a.missing.length>1?"s":""} back.</b> Claude can't start intake until you answer, so you lose a round trip, and every guess Claude made instead would be a redo later.</li>`);
+  if(a.harm.length) pts.push(`<li><b>${a.harm.length} request${a.harm.length>1?"s":""} Claude pushes back on.</b> ${a.harm.length>1?"They go":"It goes"} against how courses are built here, so it costs a conversation instead of saving time.</li>`);
+  if(a.rep.length) pts.push(`<li><b>${a.rep.length} line${a.rep.length>1?"s":""} the workspace already covers.</b> No harm to the build, but ${a.rep.length>1?"they bury":"it buries"} what's different about this project among things Claude does anyway.</li>`);
+  return `<div class="fb no"><span class="ft">Try again.</span><p>Here's what your message cost:</p><ul>${pts.join("")}</ul></div>`;
+}
+function hintText(a,tier){
+  if(tier===1) return "Open the Kickoff tab in the Toolbox. Check each line of your message against the six things a kickoff needs, and the list of what the workspace already covers.";
+  if(a.missing.length) return `Claude would still ask about ${a.missing.length} of the six things. Start with this one: your message doesn't say the ${a.missing[0].cat.toLowerCase()} yet. Which of Priya's lines does?`;
+  if(a.harm.length) return "Look for a line that skips past the sprints, or one that asks for a page learners only click through.";
+  if(a.rep.length) return "Some lines tell Claude something it does on every course. Compare them with the Already in the workspace list in the Toolbox.";
+  return "Your current choices look right. Send the message to check.";
+}
+
+function studio(){
+  const sm=simState(), solved=!!sm.solved[0], a=analyse(sm.pick), sentA=sm.sent?analyse(sm.sent):null;
+  const showModel=!solved&&sm.tries>=2;
+  return `
+  <h2>The build studio</h2>
+  <div id="tour-host"></div>
+  <ol class="levels" aria-label="Studio levels">${LEVELS.map((n,i)=>{
+    const cls=i===0?(solved?"done":"cur"):"later";
+    return `<li class="${cls}"><span class="n" aria-hidden="true">${i===0?(solved?'<span class="ico check"></span>':"1"):'<span class="ico lock"></span>'}</span>${n}<span class="sr">${i===0?(solved?" (solved)":" (current level)"):" (planned for alpha)"}</span></li>`;
+  }).join("")}</ol>
+  <div class="goal" id="goal">
+    <div class="gt">
+      <p><b>Level 1: Kickoff.</b> Priya Shah runs service at Harbor Lane Bikes, a three-shop bike chain. She wants a course for new techs and has sent you her notes. Build your first message to Claude from them.</p>
+      <p><b>Goal:</b> Claude starts intake straight away, with no questions back, no pushback, and nothing it already does on every course.</p>
+    </div>
+    <button class="btn secondary" type="button" id="tour-btn">How the studio works</button>
+  </div>
+  <div class="studio">
+    <section class="notes" id="notes" aria-labelledby="notes-h">
+      <h3 id="notes-h">Priya's notes</h3>
+      <p class="hint-line">Select a line to add it to your message. Select it again to take it out.</p>
+      <ul class="frags">${FRAGS.map(f=>`<li><button type="button" class="frag" data-frag="${f.id}" aria-pressed="${!!sm.pick[f.id]}" ${solved?"disabled":""}>${f.t}</button></li>`).join("")}</ul>
+    </section>
+    <div class="chat">
+      <section class="compose" id="compose" aria-labelledby="compose-h">
+        <div class="compose-head"><h3 id="compose-h">Your message to Claude</h3><span class="wc" id="wc">${a.words} words</span></div>
+        <div class="msg" id="msg">${msgHtml(sm.pick)}</div>
+        <div class="btn-row">
+          <button class="btn primary" type="button" id="send-btn" ${solved?"disabled":""}>Send message</button>
+          <button class="btn tonal" type="button" id="hint-btn" ${solved||!sm.tries?"disabled":""}>${sm.hint>=1?"Another hint":"Get a hint"}</button>
+          ${!sm.tries&&!solved?`<span class="small muted">Hints open after your first send.</span>`:""}
+        </div>
+        <div id="hint-host" aria-live="polite">${sm.hint&&!solved?`<div class="hintbox"><b>Hint ${sm.hint}</b>${hintText(analyse(sm.pick),sm.hint)}</div>`:""}</div>
+      </section>
+    </div>
+    <section class="reply" id="reply" aria-labelledby="reply-h">
+        <h3 id="reply-h" class="sr">Claude's reply</h3>
+        <div class="who"><span class="av" aria-hidden="true">C</span>Claude</div>
+        <div id="reply-body" aria-live="polite">${sentA?replyBlock(sentA):`<div class="bubble"><p>Send your message and my reply shows up here.</p></div>`}</div>
+    </section>
+  </div>
+  <div id="model-host">${showModel?modelBtn():""}</div>`;
+}
+function replyBlock(a){ return `<div class="rgrid"><div class="bubble">${replyHtml(a)}</div><div>${costHtml(a)}${feedbackHtml(a)}</div></div>`; }
+function costHtml(a){
+  const m=(v,k,goodZero)=>`<div class="meter ${v?"bad":"good"}"><div class="v">${v}</div><div class="k">${k}</div></div>`;
+  return `<div class="cost" aria-label="What your message cost">${m(a.missing.length,"questions back")}${m(a.harm.length,"pushbacks")}${m(a.rep.length,"repeated defaults")}</div>`;
+}
+function modelBtn(){ return `<div class="model"><h3>Stuck? See a model kickoff</h3><p class="small muted" style="margin:0 0 .6rem">You've sent two messages, so the worked answer is open. Try to fix yours first if you can.</p><button class="btn secondary" type="button" id="model-btn" aria-expanded="false" aria-controls="model-body">Show the model kickoff</button><div id="model-body" hidden></div></div>`; }
+function modelBody(){
+  const e=FRAGS.filter(f=>f.k==="e");
+  return `<div class="msg"><p>Hi Claude, I'd like to start a new project.</p>${e.map(f=>`<p>${f.t}</p>`).join("")}</div>
+  <dl><dt>Why these six lines</dt><dd>Each one answers a question Claude would otherwise have to ask: ${e.map(f=>f.cat.toLowerCase()).join(", ")}.</dd>
+  <dt>Why not the others</dt><dd>Merrill's principles, WCAG 2.2 AA and test links come with every course, so asking for them adds words, not information. Building it all in one go and click-to-reveal cards go against how courses are built here, so Claude pushes back on them.</dd></dl>`;
+}
+
+const TOUR=[
+ {sel:"#notes",t:"Priya's notes",p:"Each card is one line from Priya. Select a card to add it to your message, and select it again to take it out."},
+ {sel:"#compose",t:"Your message",p:"Your message builds here as you choose. When you think Claude can start intake with nothing to ask, select Send message. Hints open after your first send."},
+ {sel:"#btn-tools",t:"The Toolbox",p:"The Toolbox at the top holds the rules: what a kickoff needs, and what the workspace already does on every course. Keep it handy."}
+];
+function showTour(el,step,focus){
+  const host=el.querySelector("#tour-host"); document.querySelectorAll(".spot,.spot-btn").forEach(x=>x.classList.remove("spot","spot-btn"));
+  if(step==null||step>=TOUR.length){ host.innerHTML=""; simState().tour=TOUR.length; save(); if(focus) el.querySelector("#tour-btn").focus(); return; }
+  const s=TOUR[step]; simState().tour=step; save();
+  host.innerHTML=`<div class="tour" role="region" aria-label="Studio tour"><div class="tt"><b>${s.t}</b><p>${s.p}</p></div><span class="step">${step+1} of ${TOUR.length}</span><div class="btn-row"><button class="btn secondary" type="button" id="tour-skip">Skip tour</button><button class="btn primary" type="button" id="tour-next">${step===TOUR.length-1?"Start level 1":"Next tip"}</button></div></div>`;
+  const tgt=document.querySelector(s.sel); if(tgt) tgt.classList.add(s.sel==="#btn-tools"?"spot-btn":"spot");
+  host.querySelector("#tour-next").addEventListener("click",()=>showTour(el,step+1,true));
+  host.querySelector("#tour-skip").addEventListener("click",()=>showTour(el,null,true));
+  if(focus) host.querySelector("#tour-next").focus();
+}
+function initStudio(el){
+  const sm=simState();
+  if(!sm.solved[0]&&sm.tour<TOUR.length) showTour(el,sm.tour||0,false);
+  el.querySelector("#tour-btn").addEventListener("click",()=>{ showTour(el,0,true); el.querySelector("#tour-host").scrollIntoView({block:"nearest"}); });
+  el.querySelectorAll("[data-frag]").forEach(b=>b.addEventListener("click",()=>{
+    const id=b.dataset.frag; sm.pick[id]=!sm.pick[id]; if(!sm.pick[id]) delete sm.pick[id]; save();
+    b.setAttribute("aria-pressed",String(!!sm.pick[id]));
+    el.querySelector("#msg").innerHTML=msgHtml(sm.pick);
+    el.querySelector("#wc").textContent=analyse(sm.pick).words+" words";
+  }));
+  el.querySelector("#send-btn").addEventListener("click",()=>{
+    const a=analyse(sm.pick), body=el.querySelector("#reply-body");
+    if(!FRAGS.some(f=>sm.pick[f.id])){ body.innerHTML=`<div class="bubble"><p>Your message is empty. Choose some lines from Priya's notes first.</p></div>`; return; }
+    sm.tries++; sm.sent=Object.assign({},sm.pick); sm.hint=0; if(sm.first==null) sm.first=a.pass;
+    if(a.pass) sm.solved[0]=true;
+    save();
+    const finish=()=>{
+      if(a.pass){ go(store.i,false); const r=document.getElementById("reply"); r.scrollIntoView({block:"nearest"}); document.querySelector("#reply-body .fb").setAttribute("tabindex","-1"); document.querySelector("#reply-body .fb").focus({preventScroll:true}); return; }
+      body.innerHTML=replyBlock(a);
+      el.querySelector("#hint-host").innerHTML="";
+      const hb=el.querySelector("#hint-btn"); hb.disabled=false; hb.textContent="Get a hint";
+      const note=hb.nextElementSibling; if(note&&note.tagName==="SPAN") note.remove();
+      if(sm.tries>=2&&!el.querySelector(".model")) el.querySelector("#model-host").innerHTML=modelBtn(), bindModel(el);
+      el.querySelector("#reply").scrollIntoView({block:"nearest",behavior:reduceMotion()?"auto":"smooth"});
+    };
+    if(reduceMotion()) finish();
+    else { body.innerHTML=`<div class="bubble"><span class="typing" aria-label="Claude is replying"><i></i><i></i><i></i></span></div>`; setTimeout(finish,650); }
+  });
+  el.querySelector("#hint-btn").addEventListener("click",e=>{
+    sm.hint=Math.min(2,sm.hint+1); save();
+    el.querySelector("#hint-host").innerHTML=`<div class="hintbox"><b>Hint ${sm.hint}</b>${hintText(analyse(sm.pick),sm.hint)}</div>`;
+    e.currentTarget.textContent="Another hint"; if(sm.hint>=2) e.currentTarget.disabled=true;
+  });
+  bindModel(el);
+}
+function bindModel(el){
+  const b=el.querySelector("#model-btn"); if(!b) return;
+  b.addEventListener("click",()=>{ const m=el.querySelector("#model-body"), open=m.hidden; if(open) m.innerHTML=modelBody(); m.hidden=!open; b.setAttribute("aria-expanded",String(open)); b.textContent=open?"Hide the model kickoff":"Show the model kickoff"; });
+}
+
+/* ---------------- State ---------------- */
+const KEY="sprintstudio-build-with-claude-v1";
+let store;
+function fresh(){ return {i:0,visited:{},sim:null,settings:{fs:"100",spacing:false,motion:false}}; }
+try{ store=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||"{}")); }catch(e){ store=fresh(); }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(store)); }catch(e){} if(typeof refreshGate==="function") refreshGate(); }
+
+/* ---------------- Gating ---------------- */
+const MSG={lvl:"solve level 1 in the build studio"};
+function reqDone(r){ if(r.t==="lvl") return !!(store.sim&&store.sim.solved[r.n]); return true; }
+function unmet(i){ return (S[i].req||[]).filter(r=>!reqDone(r)); }
+function reachable(){ for(let k=0;k<S.length;k++){ if(unmet(k).length) return k; } return S.length-1; }
+function gateMsg(left){ return "To unlock Next, "+left.map(r=>MSG[r.t]).join(", then ")+"."; }
+let gateWasLocked=false;
+function refreshGate(){
+  const nb=document.getElementById("btn-next"); if(store.i==null) return;
+  const left=unmet(store.i), locked=left.length>0;
+  nb.setAttribute("aria-disabled",String(locked)); nb.classList.toggle("locked",locked);
+  const g=document.getElementById("gate");
+  if(locked){ if(!g.classList.contains("warn")){ g.className="gate"; g.textContent="Finish this page's activity to unlock Next."; } }
+  else if(gateWasLocked){ g.className="gate ok"; g.textContent="Activity complete. Select Next to continue."; }
+  gateWasLocked=locked;
+  buildRoute();
+}
+
+/* ---------------- Rendering ---------------- */
+const $screen=document.getElementById("screen"), $count=document.getElementById("count");
+const $back=document.getElementById("btn-back"), $next=document.getElementById("btn-next");
+function routeHtml(){
+  const reach=reachable(); let h="";
+  Object.keys(SECTIONS).forEach(k=>{
+    const idx=S.map((s,i)=>s.sec===k?i:-1).filter(i=>i>=0);
+    h+=`<li class="sec" aria-hidden="true">${SECTIONS[k]}</li>`;
+    idx.forEach((i,j)=>{
+      const lock=i>reach, cur=i===store.i, vis=!!store.visited[i]&&!cur;
+      h+=`<li class="${j===0?"first-of-sec ":""}${j===idx.length-1?"last-of-sec":""}"><button type="button" data-go="${i}" class="${lock?"locked":vis?"visited":""}" ${cur?'aria-current="step"':""} ${lock?'aria-disabled="true"':""}><span class="pip" aria-hidden="true"></span><span>${S[i].title}<span class="sr">, ${SECTIONS[k]}${lock?" (locked: finish earlier pages first)":vis?" (visited)":cur?" (current page)":""}</span></span></button></li>`;
+    });
+  });
+  return h;
+}
+function buildRoute(){
+  ["rail","outline"].forEach(id=>{
+    const ul=document.getElementById(id); ul.innerHTML=routeHtml();
+    ul.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{
+      if(b.getAttribute("aria-disabled")==="true"){ const g=document.getElementById("gate"); g.className="gate warn"; g.textContent="Finish the earlier pages to unlock this one."; return; }
+      if(id==="outline"){ returnFocus=null; dMenu.close(); }
+      go(+b.dataset.go);
+    }));
+  });
+}
+function go(i,focus){
+  i=Math.max(0,Math.min(S.length-1,i,reachable())); const same=i===store.i&&focus===false;
+  store.i=i; store.visited[i]=true; save();
+  const s=S[i];
+  $screen.innerHTML=s.html(); if(s.init) s.init($screen);
+  const pct=Math.round(((i+1)/S.length)*100);
+  document.getElementById("progress-bar").style.width=pct+"%";
+  const pb=document.getElementById("progress"); pb.setAttribute("aria-valuenow",pct); pb.setAttribute("aria-valuetext",`Page ${i+1} of ${S.length}, ${SECTIONS[s.sec]}`);
+  $count.textContent=`${SECTIONS[s.sec]} · Page ${i+1} of ${S.length}`;
+  $back.disabled=i===0;
+  $next.innerHTML=i===S.length-1?'Finish course':'Next <span aria-hidden="true">→</span>';
+  $next.setAttribute("aria-label",i===S.length-1?"Finish the course":"Next page");
+  document.title=`${s.title} | Build an eCourse with Claude`;
+  if(!same) window.scrollTo(0,0);
+  const g=document.getElementById("gate"); if(!same){ g.className="gate"; g.textContent=""; gateWasLocked=unmet(i).length>0; }
+  refreshGate(); setChrome();
+  if(store.done&&i===S.length-1){ g.className="gate ok"; g.textContent="Course complete. Your completion is recorded."; }
+  if(focus!==false){ const h=$screen.querySelector("h2"); if(h){ h.setAttribute("tabindex","-1"); h.focus(); } }
+}
+$back.addEventListener("click",()=>go(store.i-1));
+$next.addEventListener("click",()=>{
+  const left=unmet(store.i);
+  if(left.length){ const g=document.getElementById("gate"); g.className="gate warn"; g.textContent=gateMsg(left); const t=$screen.querySelector(".frag:not([disabled])")||$screen.querySelector("#send-btn"); if(t){ t.scrollIntoView({block:"center"}); t.focus({preventScroll:true}); } return; }
+  if(store.i<S.length-1) go(store.i+1); else finishCourse();
+});
+function reduceMotion(){ return document.body.classList.contains("reduce-motion")||matchMedia("(prefers-reduced-motion: reduce)").matches; }
+function setChrome(){ const r=document.documentElement.style; r.setProperty("--hh",document.querySelector("header.top").offsetHeight+"px"); r.setProperty("--fh",document.querySelector("footer").offsetHeight+"px"); }
+window.addEventListener("resize",setChrome);
+
+/* ---------------- Completion (harmless outside a SCORM player) ---------------- */
+function allDone(){ return S.every((s,k)=>unmet(k).length===0); }
+function findScorm(){ let w=window; for(let n=0;n<10&&w;n++){ try{ if(w.API_1484_11) return w.API_1484_11; }catch(e){} let p=null; try{ p=w.parent; }catch(e){} if(!p||p===w) break; w=p; } return null; }
+function reportComplete(){
+  const api=findScorm();
+  if(api){ try{ api.Initialize(""); }catch(e){} try{ api.SetValue("cmi.completion_status","completed"); api.SetValue("cmi.success_status","passed"); api.Commit(""); }catch(e){} }
+  try{ if(window.parent&&window.parent!==window) window.parent.postMessage({type:"complete"},"*"); }catch(e){}
+  setTimeout(releasePartaBlock,300);
+}
+function releasePartaBlock(){
+  try{
+    let w=window,frame=null;
+    for(let n=0;n<4;n++){ const f=w.frameElement; if(!f) break; frame=f; w=f.ownerDocument.defaultView; if(w.document.querySelector("[data-element-id]")) break; }
+    if(!frame) return;
+    const doc=frame.ownerDocument, view=doc.defaultView; let el=frame, prev=null;
+    while(el&&el!==doc.body){ if(view.getComputedStyle(el).position==="fixed"){ el.style.setProperty("position","relative","important"); el.style.setProperty("flex-grow","1"); el.style.setProperty("flex-direction","column"); if(prev) prev.style.setProperty("flex-grow","1"); return; } prev=el; el=el.parentElement; }
+  }catch(e){}
+}
+function finishCourse(){
+  const g=document.getElementById("gate");
+  if(!allDone()){ const k=reachable(); go(k); g.className="gate warn"; g.textContent="A few activities are still open. Here's the first one."; return; }
+  store.done=true; save(); reportComplete();
+  g.className="gate ok"; g.textContent="Course complete. Your completion is recorded.";
+}
+
+/* ---------------- Dialogs ---------------- */
+const dMenu=document.getElementById("dlg-menu"), dTools=document.getElementById("dlg-tools");
+let returnFocus=null;
+function openDlg(d,from){ returnFocus=from||document.activeElement; d.showModal(); }
+[dMenu,dTools].forEach(d=>{
+  d.querySelector("[data-close]").addEventListener("click",()=>d.close());
+  d.addEventListener("close",()=>{ if(returnFocus&&document.contains(returnFocus)) returnFocus.focus(); });
+  d.addEventListener("click",e=>{ if(e.target===d) d.close(); });
+});
+document.getElementById("btn-menu").addEventListener("click",e=>{
+  buildRoute(); openDlg(dMenu,e.currentTarget);
+  const cur=dMenu.querySelector('[aria-current="step"]'), body=dMenu.querySelector(".dlg-body");
+  if(cur){ const b=body.getBoundingClientRect(), r=cur.getBoundingClientRect(); body.scrollTop+=r.top-b.top-(b.height-r.height)/2; }
+});
+document.getElementById("btn-tools").addEventListener("click",e=>{ openDlg(dTools,e.currentTarget); showTab(store.tab||"kickoff",true); });
+const TABS=["kickoff","sprints","feedback","words"];
+function showTab(name,focusTab){
+  TABS.forEach(k=>{ const t=document.getElementById("tab-"+k), on=k===name; t.setAttribute("aria-selected",String(on)); t.tabIndex=on?0:-1; document.getElementById("pane-"+k).hidden=!on; });
+  store.tab=name; try{ localStorage.setItem(KEY,JSON.stringify(store)); }catch(e){}
+  dTools.querySelector(".dlg-body").scrollTop=0;
+  if(focusTab) document.getElementById("tab-"+name).focus();
+}
+TABS.forEach((k,i)=>{ const t=document.getElementById("tab-"+k);
+  t.addEventListener("click",()=>showTab(k));
+  t.addEventListener("keydown",e=>{ const n=TABS.length; let j=null; if(e.key==="ArrowRight") j=(i+1)%n; else if(e.key==="ArrowLeft") j=(i+n-1)%n; else if(e.key==="Home") j=0; else if(e.key==="End") j=n-1; if(j!=null){ e.preventDefault(); showTab(TABS[j],true); } });
+});
+
+/* ---------------- Settings ---------------- */
+function applySettings(){
+  const st=store.settings;
+  document.documentElement.style.setProperty("--fsm",(+st.fs/100)||1);
+  document.body.classList.toggle("spacious",!!st.spacing);
+  document.body.classList.toggle("reduce-motion",!!st.motion);
+  document.querySelectorAll('input[name="fs"]').forEach(r=>r.checked=(r.value===st.fs));
+  document.getElementById("opt-spacing").checked=!!st.spacing;
+  document.getElementById("opt-motion").checked=!!st.motion;
+  setChrome();
+}
+document.querySelectorAll('input[name="fs"]').forEach(r=>r.addEventListener("change",()=>{ store.settings.fs=r.value; save(); applySettings(); }));
+document.getElementById("opt-spacing").addEventListener("change",e=>{ store.settings.spacing=e.target.checked; save(); applySettings(); });
+document.getElementById("opt-motion").addEventListener("change",e=>{ store.settings.motion=e.target.checked; save(); applySettings(); });
+const $reset=document.getElementById("btn-reset");
+$reset.addEventListener("click",()=>{
+  if($reset.dataset.armed!=="1"){ $reset.dataset.armed="1"; $reset.textContent="Select again to confirm: clear all progress"; return; }
+  const st=store.settings; store=fresh(); store.settings=st; save(); dMenu.close(); go(0);
+});
+dMenu.addEventListener("close",()=>{ $reset.dataset.armed=""; $reset.textContent="Start over (clears saved progress)"; });
+
+applySettings();
+go(store.i||0,false);
+})();
+</script>
+</body>
+</html>
