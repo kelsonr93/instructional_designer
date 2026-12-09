@@ -360,7 +360,7 @@ body.reduce-motion .loop{stroke-dashoffset:0}
       <h3>A kickoff needs six things</h3>
       <p>Send only what's different about this project:</p>
       <ul>
-        <li><b>Client</b>, and whether it has brand settings in Parta</li>
+        <li><b>Client</b>, and where its brand comes from (a brand guide, or brand settings in Parta)</li>
         <li><b>Project name</b> (it names the project folder)</li>
         <li><b>Course type and length</b></li>
         <li><b>Topic</b>: what the course teaches</li>
@@ -480,7 +480,7 @@ const S=[
 
 /* ---------------- Demonstration: a good kickoff ---------------- */
 const KO=[
- {k:"Client",t:"Client: Bright Smile Dental, eight clinics. They have brand settings in Parta.",why:"Whose brand to use, and where to find it."},
+ {k:"Client",t:"Client: Bright Smile Dental, eight clinics. Their brand guide is attached.",why:"Whose brand to use, and where to find it."},
  {k:"Project name",t:"Project name: instrument sterilization.",why:"It names the project folder, so everything has one home."},
  {k:"Course type and length",t:"A single-file HTML eCourse, about 20 minutes.",why:"Sets the size of the build and how many activities fit."},
  {k:"Topic",t:"Topic: cleaning, packing and sterilizing instruments between patients, and reading the indicator strips.",why:"What the course teaches, and where it stops."},
@@ -516,7 +516,7 @@ function kickoffDemo(){
 
 /* ---------------- Build studio, level 1: the kickoff ---------------- */
 const RULES=[
- {id:"client",n:"Client",q:"Does it name the client, and whether there's a Parta company with brand settings?"},
+ {id:"client",n:"Client",q:"Does it name the client, and say where the brand comes from (a brand guide or Parta brand settings)?"},
  {id:"name",n:"Project name",q:"Does it give the project a name for its folder?"},
  {id:"type",n:"Course type and length",q:"Does it say what kind of course, and about how long?"},
  {id:"topic",n:"Topic",q:"Does it say exactly what the course teaches?"},
