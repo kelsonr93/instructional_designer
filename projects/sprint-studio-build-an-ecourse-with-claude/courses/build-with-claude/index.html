@@ -357,7 +357,7 @@ body.reduce-motion .loop{stroke-dashoffset:0}
   </div>
   <div class="dlg-body tool">
     <div role="tabpanel" id="pane-kickoff" aria-labelledby="tab-kickoff" tabindex="0">
-      <h3>A kickoff needs six things</h3>
+      <h3>A kickoff needs seven things</h3>
       <p>Send only what's different about this project:</p>
       <ul>
         <li><b>Client</b>, and where its brand comes from (a brand guide, or brand settings in Parta)</li>
@@ -365,9 +365,9 @@ body.reduce-motion .loop{stroke-dashoffset:0}
         <li><b>Course type and length</b></li>
         <li><b>Learning objectives</b>: what learners should be able to do by the end (or the topic, if you don't have objectives yet)</li>
         <li><b>Audience</b>: who takes it and what they already know</li>
+        <li><b>The problem and its solution</b>: what goes wrong, what it costs, and how it's solved</li>
         <li><b>Source material</b>: where the facts come from</li>
       </ul>
-      <p>Add <b>the job problem</b> if you know it: what goes wrong and what it costs. It lets Claude check whether a course is the right fix, and build realistic practice.</p>
       <h3>Already in the workspace</h3>
       <p>You don't need to ask for these. Every course gets them:</p>
       <ul>
@@ -485,7 +485,7 @@ const KO=[
  {k:"Course type and length",t:"A single-file HTML eCourse, about 20 minutes.",why:"Sets the size of the build and how many activities fit."},
  {k:"Learning objectives",t:"Learning objectives: by the end, new assistants can clean and pack instruments for sterilizing, load the sterilizer without overfilling it, and read the indicator strips and know what to do when one fails.",why:"What learners should be able to do by the end. Claude builds practice around each one, and refines them with you at intake."},
  {k:"Audience",t:"Audience: new dental assistants in their first two weeks. Most learned this in school, but not on our equipment.",why:"Who they are and what they already know, so the course skips the basics and practices what's new."},
- {k:"The job problem",t:"The problem: new assistants overload the sterilizer, so some packs don't get hot enough. Two failed spore tests this year each closed a room for a day.",why:"What goes wrong and what it costs. It lets Claude check whether a course is the right fix, and build practice around the real mistake."},
+ {k:"The problem and its solution",t:"The problem: new assistants overload the sterilizer, so some packs don't get hot enough. Two failed spore tests this year each closed a room for a day. The solution: load packs in a single layer with a finger's width between them, following the manual's load chart, and check the strip on every pack before it goes back in the drawer.",why:"What goes wrong, what it costs, and how it's solved. The problem lets Claude check whether a course is the right fix; the solution is the right way the practice builds toward."},
  {k:"Source material",t:"Source: the attached sterilization procedure and the sterilizer manual.",why:"Every fact in the course comes from here, not from memory."}
 ];
 function kickoffDemo(){
@@ -519,10 +519,10 @@ const RULES=[
  {id:"client",n:"Client",q:"Does it name the client, and say where the brand comes from (a brand guide or Parta brand settings)?"},
  {id:"name",n:"Project name",q:"Does it give the project a name for its folder?"},
  {id:"type",n:"Course type and length",q:"Does it say what kind of course, and about how long?"},
- {id:"topic",n:"Learning objectives or topic",q:"Does it say what learners should be able to do by the end, or at least exactly what the course teaches?"},
+ {id:"topic",n:"Learning objectives",q:"Does it say what learners should be able to do by the end?"},
  {id:"audience",n:"Audience",q:"Does it say who takes the course and what they already know?"},
+ {id:"problem",n:"The problem and its solution",q:"Does it say what goes wrong, what it costs, and how it's solved?"},
  {id:"source",n:"Source material",q:"Does it say where the facts come from?"},
- {id:"problem",n:"The job problem",q:"Does it say what goes wrong on the job and what that costs?"},
  {id:"lean",n:"Stays lean",q:"Does it leave out what the workspace already does, and anything that skips intake or the sprints?"}
 ];
 const PRIYA=[
@@ -530,6 +530,7 @@ const PRIYA=[
  "Here's what's going on. Our new mechanics keep skipping the safety check when a customer says “just do the gears.” Last spring a bike went out with the brake pads worn down to the metal, and the rider came back after a near miss. That can't happen again.",
  "The new folks are in their first month. Most of them have fixed their own bikes, but never a customer's.",
  "The check takes about 10 minutes: brakes, tires, the wheels clamped on tight, steering and chain. Marco, our head mechanic, wrote up how he walks new people through it. I've attached that and our checklist.",
+ "Marco's rule is simple: every bike gets the check, no matter what. If a customer's in a hurry, tell them it takes 10 minutes and it's free, and show them anything you find. People almost always say yes once they see a worn brake pad.",
  "Could we have it all done by Friday? And maybe something they click through, one card for each item on the checklist? Oh, and please make sure it works for everyone. The last training company we used forgot."
 ];
 const NOTES=[
@@ -543,20 +544,21 @@ const HEUR={
  client:/harbor lane/i,
  name:/new-tech safety check|project name/i,
  type:/(html|e-?course|online course|e-?learning)[\s\S]{0,80}\d+\s*min|\d+\s*min[\s\S]{0,80}(html|e-?course|online course|e-?learning)/i,
- topic:/objective|able to|(10|ten)-minute|brakes|safety check (on|for|of)/i,
+ topic:/objective|able to|by the end/i,
  audience:/new (service )?(techs|mechanics)|first month/i,
  source:/checklist|marco|attached|source/i,
- problem:/skip|near miss|worn|came back|comeback/i
+ problem:/(skip|near miss|worn|came back|comeback)/i,
+ solution:/solution|the fix|\bfix it\b|rule|no matter|show (them|the customer)|explain|instead|right way/i
 };
 const LEAN_BAD=/wcag|accessib|works for everyone|merrill|polished|whole (thing|course)|all done|in one go|all at once|click[- ]?(to[- ]reveal|through)|card for each/i;
 const HINT2={
  client:"Who's the client, and is there a Parta brand to pull? Your notes answer both.",
  name:"What will the project be called? It's in your notes.",
  type:"What kind of course, and how long? Your notes say what you agreed with Priya.",
- topic:"What should new mechanics be able to do by the end? Priya lists what the check covers.",
+ topic:"What should new mechanics be able to do by the end? Write it as something they can do, using what Priya says the check covers.",
  audience:"Who takes the course, and what can they already do? Priya says both.",
  source:"What should every fact in the course come from? Priya attached two things.",
- problem:"What goes wrong today, and what did it cost last spring? It lets Claude check whether a course is the right fix and build realistic practice.",
+ problem:"What goes wrong today, what did it cost last spring, and how does Marco say to handle it? Claude needs the problem and the right way to fix it.",
  lean:"Two of Priya's ideas would make Claude push back, and one is something every course already does. Which lines are they?"
 };
 const MODEL=`Hi Claude, I'd like to start a new project.
@@ -569,6 +571,7 @@ Learning objectives: by the end, new mechanics can run the 10-minute safety chec
 Audience: new mechanics in their first month. Most have fixed their own bikes, but never a customer's.
 
 The problem: when a customer says "just do the gears," new mechanics skip the check. Last spring a bike went out with the brake pads worn to the metal, and the rider came back after a near miss.
+The solution: every bike gets the check, no matter what. If a customer's in a hurry, the mechanic explains it takes 10 minutes and is free, and shows them anything they find.
 
 Source: the attached safety-check checklist and Marco's walkthrough notes.`;
 const LEVELS=["Kickoff","Intake","Prototype review","Feedback","Ship it"];
@@ -591,7 +594,7 @@ ${CONTEXT}
 
 They then wrote the kickoff message below to you. Rate it on one question: could you build a quality course from it, starting intake with nothing to ask? Grade each criterion "met", "partly" or "missing":
 ${RULES.map(r=>`- ${r.id}: ${r.n}. ${r.q}`).join("\n")}
-Be generous: most reasonable kickoffs should pass. Mark a criterion "met" whenever the fact is there, in any words, even briefly. Use "partly" only when something Claude needs is clearly incomplete (for example, an audience with no hint of what they already know).
+Be generous: most reasonable kickoffs should pass. Mark a criterion "met" whenever the fact is there, in any words, even briefly. Use "partly" only when something Claude needs is clearly incomplete: an audience with no hint of what they already know, a topic with no statement of what learners will be able to do, or a problem with no solution (how it's handled the right way).
 Notes on "lean": mentioning the Friday deadline is fine. It is "missing" if the message asks for the whole course finished in one pass, requires click-through cards, or asks for things the workspace already does (accessibility or "works for everyone", Merrill, test links); "partly" if it only passes one of Priya's ideas along as an open question.
 
 Each note is one or two short sentences, in second person, quoting the learner's words where useful. For a criterion that isn't met, ask a guiding question; never write the missing text for them.
@@ -612,7 +615,7 @@ function validResult(v){
   return {mode:"claude",criteria:crit,reply:String(v.reply||"")};
 }
 function heuristic(txt){
-  return {mode:"quick",criteria:RULES.map(r=>{ const ok=r.id==="lean"?!LEAN_BAD.test(txt):HEUR[r.id].test(txt); return {id:r.id,verdict:ok?"met":"missing",note:ok?"Your message seems to cover this.":r.q}; }),reply:null};
+  return {mode:"quick",criteria:RULES.map(r=>{ const ok=r.id==="lean"?!LEAN_BAD.test(txt):r.id==="problem"?(HEUR.problem.test(txt)&&HEUR.solution.test(txt)):HEUR[r.id].test(txt); return {id:r.id,verdict:ok?"met":"missing",note:ok?"Your message seems to cover this.":r.q}; }),reply:null};
 }
 async function assess(txt){
   const s=await getSample();
@@ -639,7 +642,7 @@ function resultHtml(r){
   return `<div class="rgrid"><div>${rep}</div><div><div class="score" aria-label="${met} of ${N} criteria met"><span class="v">${met}</span>/${N} ready</div>${list}${fb}</div></div>`;
 }
 function hintText(r,tier){
-  if(tier===1) return "Open the Kickoff tab in the Toolbox. Check your message against the six things a kickoff needs, then against the list of what the workspace already does.";
+  if(tier===1) return "Open the Kickoff tab in the Toolbox. Check your message against the seven things a kickoff needs, then against the list of what the workspace already does.";
   const miss=r&&r.criteria.find(c=>c.verdict!=="met");
   return miss?HINT2[miss.id]:"Your last check met every rule.";
 }
@@ -692,7 +695,7 @@ function studio(){
 function modelBtn(){ return `<div class="model"><h3>Stuck? See a model kickoff</h3><p class="small muted" style="margin:0 0 .6rem">You've checked twice, so the worked answer is open. Try to fix yours first if you can.</p><button class="btn secondary" type="button" id="model-btn" aria-expanded="false" aria-controls="model-body">Show the model kickoff</button><div id="model-body" hidden></div></div>`; }
 function modelBody(){
   return `<div class="msg">${MODEL.split("\n\n").map(p=>`<p>${esc(p)}</p>`).join("")}</div>
-  <dl><dt>What it keeps</dt><dd>The six things a kickoff needs, plus the job problem in Priya's own words, so Claude can check the need at intake and build realistic practice. The deadline stays too: it's useful, not a demand.</dd>
+  <dl><dt>What it keeps</dt><dd>The seven things a kickoff needs, in the same order as Dev's, including the problem and Marco's solution, so Claude can check the need at intake and build practice toward the right way. The deadline stays too: it's useful, not a demand.</dd>
   <dt>What it leaves out</dt><dd>"All done by Friday" as one finished build (Claude starts with intake and a prototype), click-through cards (they ask for clicks, not thinking) and "works for everyone" (every course already meets accessibility standards, WCAG 2.2 AA).</dd></dl>
   <p class="small muted" style="margin:.6rem 0 0">Write your own version. Copying it word for word skips the practice.</p>`;
 }

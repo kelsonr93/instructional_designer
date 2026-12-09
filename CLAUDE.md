@@ -25,7 +25,7 @@ tools/
 
 ## Workflow
 
-- A new project can start from a short prompt: client, project name, course type and length, topic, audience and source material. Everything else comes from this file, so the prompt only needs what's different.
+- A new project can start from a short prompt: client (and where its brand comes from), project name, course type and length, learning objectives (or the topic, if there are none yet), audience, the problem and its solution (what goes wrong, what it costs, and how it's solved), and source material. If the prompt names a problem but no solution, ask how it's solved before designing: practice needs a right way to model. Everything else comes from this file, so the prompt only needs what's different.
 - Before you design anything, propose intake options (audience, objectives, scope, tone) and wait for confirmation. At intake, also check the need (Serious eLearning Manifesto): is training the right fix, or would a job aid or process change do more? Tie the objectives to a performance goal, and propose follow-through after the course (job aid, manager check-in, spaced practice) and how results will be measured.
 - **Build in sprints:** prototype, alpha, beta, gold. Don't build a complete, polished course in the first pass. Choose each sprint's focus, publish it, and get feedback before the next one. Skip a stage only when the context is already strong enough. A typical progression:
   - **Prototype:** the look and feel, the course outline, and one representative page plus the core interactive, so the direction can be judged early.
