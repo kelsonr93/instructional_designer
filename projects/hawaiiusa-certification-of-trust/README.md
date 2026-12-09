@@ -67,7 +67,6 @@
 
 - **Cornerstone test:** done. The client confirmed pass/incomplete reporting works in their SCORM testing (Dec 6).
 - **Upload the rebuilt package to Cornerstone:** the v9 export (build `92cf7ccc-0031-4df0-8521-d392e3045005`) has the menu and glossary drawers. Replace the package that was tested.
-- **Design standards added Dec 9 (on hold):** CLAUDE.md now includes the Serious eLearning Manifesto and Material Design 3, and `standards/learning-interactives.md` adds a planning process and rating rubric for practice activities. This course was built before them, and the client chose to keep it as is for now. If it's revised later, review it against them (for example, 48px touch targets, levels and a toolbox in practice, follow-through after the course) and score it with the rubric.
 
 **For SME review:**
 
