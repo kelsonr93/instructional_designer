@@ -11,6 +11,7 @@
 | Course | Folder | Status | Test link (private) | Parta project |
 |---|---|---|---|---|
 | CoT eCourse (~30 min) | [`courses/cot-ecourse/`](courses/cot-ecourse/index.html) | SCORM package rebuilt with the menu and glossary drawers (Dec 6); pass/incomplete verified in the client's SCORM test; SME review pending | https://claude.ai/artifact/GGGfmjGJwgF8bmwrejHjG4 | [Opening Trust Accounts: Certification of Trust (HTML version)](https://app.parta.io/#/app/6fef4376-0464-4dfb-9e9d-37ff68aead2f/project/68c3d5d2-1893-4bd7-8f87-b58655818e2e) (In-Progress folder) |
+| CoT eCourse v2 (~25 min, 16 pages) | [`courses/cot-ecourse-v2/`](courses/cot-ecourse-v2/index.html) | Alpha build (Dec 10): rebuilt to the current standards; review build with activity locks off; SME review pending | https://claude.ai/artifact/XK7Ro98Cmj5w12VrsZKVhp | Not uploaded (alpha review happens on the artifact page) |
 | Live session (form + member conversation) | — | Not started | — | — |
 
 ### Parta setup (CoT eCourse)
@@ -38,6 +39,39 @@
   3. Point `embedded/0` at it: `{sourceType:"zip", zipFile:{id:<fileMetaId>, source:"file", url:null}, zipPath:"index.html", completion:"scormPassed"}`.
   4. Rebuild the export with `update_project_export`.
   5. Download it, run the mock-LMS test, and delete the old zip from the library.
+
+## Sprints (CoT eCourse v2)
+
+v2 rebuilds the eCourse to the standards added since v1 was published (Serious eLearning Manifesto, Material Design 3, learning interactives, scenario-based branching, Dewey). v1 stays in Cornerstone until v2 reaches gold.
+
+| Sprint | Scope | Status |
+|---|---|---|
+| Prototype | Skipped: v1's look, objectives and content were already approved, so the direction was clear. | Skipped |
+| Alpha | Every page and activity in rough form (16 pages), with content complete enough to review. `BUILD_STAGE="alpha"`: locks off (`?locks=on` to test them). | Published Dec 10, awaiting feedback |
+| Beta | Apply alpha and SME feedback, full verification and rubric. | Not started |
+| Gold | `BUILD_STAGE="gold"`, final polish, Parta zip embed, SCORM export and mock-LMS test. | Not started |
+
+### v2 design (alpha)
+
+- **One family, start to finish:** the Akanas carry the course. Kainoa helps them in the worked example (2019); you then serve them across five levels as their trust changes: Leilani alone (who acts today), a 2020 amendment (must act together), a second, irrevocable trust for the grandkids, a 2023 restatement, and Noelani taking over after both parents die.
+- **Levels (learning interactive):** each level has the member's own words, a CoT key-facts form with a live "filled" readout, two tiered hints, a worked solution that opens only after the first try, per-field feedback, and a consequence for each outcome. A short tour runs on Level 1. Each level ends with a member question (a branching decision with its own consequence).
+- **Animated demonstrations:** the worked example plays as a conversation that fills in the CoT step by step (Play all or step through), and "When a trust changes" animates a timeline of amendments and a restatement after the learner predicts which documents set today's terms.
+- **Activation:** a prediction ("Can it open today?") and a POD question instead of confidence ratings.
+- **Cut from v1 (Dewey):** click-to-reveal role cards, confidence ratings and required reflections; 27 pages became 16.
+- **Navigation:** a side rail of sections and pages replaces the Menu; a Toolbox drawer (Walkthrough, Roles, Types, Changes, Words) replaces the Glossary, and glossary terms in the text open it at the word.
+- **Make it yours:** "At your desk" asks which step the learner will slow down on and why (optional note), and the last page holds the walkthrough with Copy. The same walkthrough is in [`job-aids/cot-walkthrough.md`](job-aids/cot-walkthrough.md).
+- **Verified (alpha):** gated playthrough with `?locks=on` (every page blocks until its activity is done, every level solves with the intended answers, Finish records completion), no console errors, layouts at 1366, 1920 and 2560, correct-answer positions B A D C B D A C with varied length ranks.
+
+### Rubric (alpha self-score, `standards/learning-interactives.md`)
+
+Acceptance checks (technical, UX and visual, pedagogical) all pass. Objectives: factuality 2 (pending SME), alignment 2, SMART 2, clarity 3, progression 3. Learning and UX: alignment 3, cognitive load 2, metacognition 2, usability and accessibility 2, aesthetics 2. **Average 2.3, no Fail.** To raise in beta: SME-confirmed facts, a learner test of the level load, and a keyboard and screen-reader pass.
+
+### Follow-through and measures (proposed)
+
+- **Job aid:** the CoT walkthrough at every new-accounts desk.
+- **Manager check-in:** in the first week, the branch manager sits in on one trust opening, using the walkthrough.
+- **Spaced practice:** short refreshers at 1 and 3 weeks (one new member scenario each).
+- **Measures:** share of trust accounts opened the same day, and CoTs returned by New Share Audit, before and after the pilot.
 
 ## Intake decisions (eCourse)
 
@@ -74,6 +108,15 @@
 - Trust assets usually pass outside probate.
 - A revocable trust switches from the settlor's SSN to its own EIN once the settlor dies.
 - Routing: RSS for New Accounts questions, Deposit Servicing for CoT questions.
+
+**For SME review (v2 alpha):**
+
+- **Consequences:** a wrong CoT gets caught in New Share Audit's next-day review, and the member has to come back to correct it. Is that how it plays out?
+- **"Once no settlor is living, the trust is irrevocable"** (Toolbox and Level 5).
+- **A restated trust keeps its original name and date** on the CoT (Level 4).
+- **The 2–5 business-day review** as the "old way" in the opening prediction.
+- **The Akana storyline** replaces v1's separate cases (Grace, Malia, Robert). Confirm the irrevocable grandchildren's trust in Level 3 is realistic for a branch to open.
+- **Level 2:** when co-trustees must act together and only one is present, the course says to check with RSS on next steps. Confirm the routing.
 
 ## Source
 
