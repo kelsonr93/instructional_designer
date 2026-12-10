@@ -19,7 +19,7 @@ This is the working standard for practice activities in our courses. It adapts G
 |---|---|
 | Alignment with approved objectives, and factual accuracy | Precise, measurable objectives, approved by the client or SME before anything is built. Every fact is checked against the source. |
 | Inquiry and motivation (self-efficacy, task value) | Levels: a short series of goals that get progressively harder, so learners succeed early and build confidence. |
-| Guidance and scaffolding | An intro tour of the controls, a toolbox (key rules, terms, steps) open while learners work, tiered hints, and feedback on each response. |
+| Guidance and scaffolding | An intro tour of the controls, help where learners need it (quick definitions on the word, a refresher of the key rule beside the practice; a toolbox only when they need to look things up across pages), tiered hints, and feedback on each response. |
 | Formative feedback | A prior-knowledge prompt before the activity. Feedback explains why a response works or doesn't, linking the action to the concept. A debrief and worked solution follow the learner's own attempt. |
 
 ## Planning, in four stages
@@ -77,7 +77,7 @@ Score each criterion **Fail 0, Pass 1, Good 2, Excellent 3**. Our bar: no Fail a
 
 ## Build rules from the Generative UI research
 
-- **Interactive first, no walls of text.** Prefer something learners do or explore over long passages. Keep reading short and put details in the toolbox or glossary.
+- **Interactive first, no walls of text.** Prefer something learners do or explore over long passages. Keep reading short: as short as possible, as long as necessary. Put details where they're needed, such as a definition on the word or a refresher beside the practice.
 - **No placeholders.** Every control does something real. Remove anything that's only for show.
 - **Plan before building.** Interpret the request, plan the concept and the content (story, cast, script), then build.
 - **Be explicit about style.** A detailed style spec (colors, fonts, shapes) produces consistent results across the course, so state the client's brand settings up front.

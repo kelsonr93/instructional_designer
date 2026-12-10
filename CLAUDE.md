@@ -58,6 +58,12 @@ tools/
 
 ## Design defaults
 
+- **As short as possible, as long as necessary.** Learners' time is the cost of every course, so each page, activity and paragraph must earn its place by serving an objective.
+  - At intake, estimate the length from the objectives, not from the source material, and say what's out of scope.
+  - Cut what doesn't change what learners do on the job: background they won't use, repeated practice, a second page that makes the same point.
+  - Don't cut what performance needs: the conceptual model, one worked example, enough practice to reach the skill, and feedback that explains why.
+  - Prefer help at the moment it's needed over front-loaded content, so reading stays short.
+  - At each sprint, ask what could go. For example, the Trust Account Opening rebuild went from 27 pages to 16 with more practice, not less.
 - Use Merrill's First Principles: problem-centered, then activation, demonstration, application and integration.
 - **Doing that demands thinking (Dewey):** "Give the pupils something to do, not something to learn; and the doing is of such a nature as to demand thinking, or the intentional noting of connections; learning naturally results."
   - Every activity must make learners think, decide or notice a connection.
@@ -76,11 +82,12 @@ tools/
 - Build practice as learning interactives, following [`standards/learning-interactives.md`](standards/learning-interactives.md) (adapted from Google Research). In short:
   - Get the objectives approved, then write the interactive's concept (challenge, entities, controls, live readouts) before building.
   - About five levels, each concrete, clear, a step harder than the last, and never a big jump.
-  - Scaffolding: an intro tour, a toolbox of key rules and terms, tiered hints, feedback on correct and incorrect attempts, and a worked solution only after an attempt.
+  - Scaffolding: an intro tour, help where it's needed (a quick definition on the word, a refresher of the rule beside the practice), tiered hints, feedback on correct and incorrect attempts, and a worked solution only after an attempt.
   - Keep the productive challenge: hints guide, never give the answer. Discourage mindless trial and error.
   - If the topic is mostly memorization, use scenario decisions, sorting or error-spotting instead of a simulation.
 - Use [Material Design 3](https://m3.material.io/) for interface structure, with the client's brand for color and type:
   - **Color roles:** map brand colors to roles (primary, secondary, surface, error, outline) and always pair each fill with its "on" color for text and icons. Container colors are fills, never text. Check contrast: 4.5:1 for body text, 3:1 for large text, icons and borders.
+  - **Surfaces that stay apart:** light tints alone don't separate sections (white on a sand background is about 1.3:1). Give every section an edge of at least 3:1 against white, controls (answer options, form choices) a darker edge, and lines inside a section a lighter divider. Text keeps its contrast in every state (hover, open, selected) and on every background it can sit on, including colored banners; don't fade content with opacity to show a state.
   - **Breakpoints:** compact under 600px (phone), medium 600–839, expanded 840–1199, large 1200–1599, extra-large 1600+. Design for expanded and wider (laptops and desktops). Go from one pane to two as width grows (the document beside the question from 1200px).
   - **States:** show hover, focus and pressed with a state layer in the content color (hover 8%, focus 10%, pressed 10% opacity; disabled content at 38%). Always keep a visible focus ring as well.
   - **Shape:** use one corner scale: 4, 8, 12, 16 and 28px, plus fully rounded for chips and primary Back/Next buttons. Dialogs use the 16–28px end. Drawers are plain rectangles with square corners (0px).
@@ -88,6 +95,7 @@ tools/
   - **Motion:** enter with emphasized decelerate `cubic-bezier(.05,.7,.1,1)`, exit with emphasized accelerate `cubic-bezier(.3,0,.8,.15)`, in about 200–350ms. Turn motion off under `prefers-reduced-motion`.
   - **Dialogs:** 280–560px wide over a dimmed scrim. **Landmarks:** one banner (header), one main, one contentinfo (footer), and a labeled nav; headings in order.
 - Voice: present tense, active voice, conversational.
+- **Write for the life of the course.** Describe how the work is done, not how it changed: no "until now," "the new process," old turnaround times, launch dates or pilot names. A course outlives its launch, and change framing goes stale. Keep the before/after story (the problem and what it cost) in the project README and the intake, where it drives the design.
 - Scenarios align to the objectives. Distractors are plausible mistakes. Each option gets its own explanatory feedback.
 - **Scenario-based branching:** build every scenario and practice case to these rules:
   - **Begin with the end in mind:** know what learners should be able to do when they finish it.
@@ -104,8 +112,8 @@ Reference build: `projects/hawaiiusa-certification-of-trust/courses/cot-ecourse/
 
 - **Fresh design per course:** courses should not all look and feel the same. Choose the visual style, layout, navigation pattern and interaction formats that make each topic easiest to digest for its audience. Use a shared look only when courses are bundled together and the user says so. The rules below are the defaults for the reference pattern. Keep the requirements (accessibility, gating, completion, feedback quality, factual accuracy), but treat the visual and structural patterns as options, not a template.
 - **Header controls fit the course:** decide per course which controls belong in the header and menu.
-  - Include a glossary only when the topic has enough terminology to need one.
-  - Add other learner tools when they help, for example a toolbox or cheat sheet, a progress or objectives view, a notes panel, or a replay of the intro tour.
+  - Put help where it's needed before adding a header tool: define a term on the word itself, and put a refresher of the rule beside the practice that uses it. Add a glossary or toolbox drawer only when learners need to look things up across many pages.
+  - Add other learner tools when they help, for example a cheat sheet, a progress or objectives view, a notes panel, or a replay of the intro tour.
   - Don't add controls that do nothing useful for this course.
   - Add a button only when it's needed and its purpose isn't better served elsewhere in the course. For example, if a side rail lists the pages, don't also add a Menu that repeats it; put the remaining options in the rail.
   - Depart from any template, including the patterns below, whenever that helps learning.
@@ -118,12 +126,13 @@ Reference build: `projects/hawaiiusa-certification-of-trust/courses/cot-ecourse/
 - **One worked example:** prefer one simple, relatable example project carried through the demonstration, worked example and template example, rather than a new case on every page.
 - **Practice on the learner's own work:** when the skill is producing something (a prompt, a plan, a message), give a quick builder: fields with example placeholders, the output assembling live beside them, direct edits kept until the learner rebuilds from the fields, Copy always in view, Try an example and Start over, all saved in localStorage. Add a "Check with Claude" button through the artifact's `sample` capability (`window.claude.use("sample")`) that rates each part generously and asks a guiding question for each gap, never giving the answer. Where Claude isn't available (another viewer, Parta, an LMS), fall back to a quick check that each part is filled in, and say so.
 - **Clipboard:** race `navigator.clipboard.writeText` against a short timeout (about 1.5s) and fall back to selecting the text with a "press Ctrl+C" status, because the clipboard can hang or be blocked in sandboxes.
-- **Audiences new to a tool:** use plain words on first use and define each term in the toolbox; walk through one realistic round step by step before asking for decisions; end with a first-session checklist. If the course depends on this workspace's CLAUDE.md, say so in an "About this course" note and tell learners starting from scratch to add what matters to their own messages.
+- **Audiences new to a tool:** use plain words on first use and define each term where it first appears; walk through one realistic round step by step before asking for decisions; end with a first-session checklist. If the course depends on this workspace's CLAUDE.md, say so in an "About this course" note and tell learners starting from scratch to add what matters to their own messages.
 - **Scenario context:** every case gives learners all the facts the questions depend on. Use a "Who's who" list (full names and relationships) and an "In their words" list of what the member says, including each role, any changes, and signing rules. Don't ask about anything the case doesn't state.
 - **Frontline scope:** match the job. If employees guide a member through a form rather than interpret source documents, show what the member tells them, not document excerpts.
 - **Cover every tested point:** if a question tests a fact (for example, which products a form covers), teach it on a content page first.
 - **Rating tables:** keep the rating labels on one line with equal-width columns (`table-layout: fixed`).
 - **Menu and glossary:** open as drawers from the right (`<dialog>` with `showModal()`, full height, about 440px wide, square corners) over a dimmed `::backdrop`. A backdrop click or Esc closes them and returns focus to the button that opened them. Keep the drawer heading out of the scroll area and scroll only the body, so icons in the list never paint over the heading. The menu scrolls to the current page when it opens.
+- **Defined terms (toggletips):** a term is a button styled as a soft highlight (the brand's light accent on light pages, a white tint on colored banners) with a small info icon, in the surrounding text color. Selecting it opens a card that points at the word: a header with the term and a Close button (at least 44px), then the definition and any other names for the term. Esc, Close or a click elsewhere closes it, and Esc and Close return focus to the word. Only one card is open at a time, and it stays inside the content area.
 - **"Viewed" states:** show opened cards, tabs and similar items with a color and border change, not check marks, plus hidden "(viewed)" text for screen readers.
 - **Referrals:** use the client's exact referral wording (for HawaiiUSA loans: "a qualified NMLS loan officer").
 - **Learn more:** end with a resources list (title, source, time estimate) when the client supplies links. External links open in a new tab through `openExternal` (works inside Parta's sandbox), with the address shown as a fallback.
@@ -133,6 +142,7 @@ Reference build: `projects/hawaiiusa-certification-of-trust/courses/cot-ecourse/
   - Script a full playthrough with Playwright: every gated page blocks until its activity is done, and every level can be solved with the intended answer.
   - Measure the header and footer and check screenshots at the three desktop sizes.
   - Critique four areas, fixing and re-checking all of them until they pass: visual (no overflow, overlap or clutter), solution, readouts and mechanics (every control works, no console errors, no placeholders).
+  - Run an accessibility pass: an axe-core scan of every page (WCAG 2.2 A and AA, plus best practices) with each activity's feedback showing; a contrast check of every section and control edge; and a keyboard pass that confirms every focus stop shows a ring and the skip link reaches the content. Record the results in the project README.
   - Score the course with the rubric in `standards/learning-interactives.md`: no Fail, and an average of Good (2) or better.
   - At final production, also run the mock-LMS test on the exported package.
 
