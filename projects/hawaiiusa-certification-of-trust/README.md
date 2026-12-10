@@ -11,7 +11,7 @@
 | Course | Folder | Status | Test link (private) | Parta project |
 |---|---|---|---|---|
 | CoT eCourse (~30 min) | [`courses/cot-ecourse/`](courses/cot-ecourse/index.html) | SCORM package rebuilt with the menu and glossary drawers (Dec 6); pass/incomplete verified in the client's SCORM test; SME review pending | https://claude.ai/artifact/GGGfmjGJwgF8bmwrejHjG4 | [Opening Trust Accounts: Certification of Trust (HTML version)](https://app.parta.io/#/app/6fef4376-0464-4dfb-9e9d-37ff68aead2f/project/68c3d5d2-1893-4bd7-8f87-b58655818e2e) (In-Progress folder) |
-| CoT eCourse v2 (~25 min, 16 pages) | [`courses/cot-ecourse-v2/`](courses/cot-ecourse-v2/index.html) | Alpha build (Dec 10): rebuilt to the current standards; review build with activity locks off; SME review pending | https://claude.ai/artifact/XK7Ro98Cmj5w12VrsZKVhp | Not uploaded (alpha review happens on the artifact page) |
+| Trust Account Opening (CoT eCourse v2, ~25 min, 16 pages) | [`courses/cot-ecourse-v2/`](courses/cot-ecourse-v2/index.html) | Alpha build (Dec 10), revised the same day: Toolbox removed, renamed, wording made evergreen; activity locks off; SME review pending | https://claude.ai/artifact/XK7Ro98Cmj5w12VrsZKVhp | Not uploaded (alpha review happens on the artifact page) |
 | Live session (form + member conversation) | — | Not started | — | — |
 
 ### Parta setup (CoT eCourse)
@@ -58,7 +58,9 @@ v2 rebuilds the eCourse to the standards added since v1 was published (Serious e
 - **Animated demonstrations:** the worked example plays as a conversation that fills in the CoT step by step (Play all or step through), and "When a trust changes" animates a timeline of amendments and a restatement after the learner predicts which documents set today's terms.
 - **Activation:** a prediction ("Can it open today?") and a POD question instead of confidence ratings.
 - **Cut from v1 (Dewey):** click-to-reveal role cards, confidence ratings and required reflections; 27 pages became 16.
-- **Navigation:** a side rail of sections and pages replaces the Menu; a Toolbox drawer (Walkthrough, Roles, Types, Changes, Words) replaces the Glossary, and glossary terms in the text open it at the word.
+- **Title:** Trust Account Opening.
+- **Navigation:** a side rail of sections and pages replaces the Menu. There's no Toolbox or Glossary: help sits where it's needed. Underlined words open a quick definition in place, and each level has hints plus a refresher of the rule it practices (roles, changes, or trust types).
+- **Evergreen wording:** the course describes how trust accounts open, not a change from an older process (no "until now" or 2–5 day comparison), so it stays accurate after launch.
 - **Make it yours:** "At your desk" asks which step the learner will slow down on and why (optional note), and the last page holds the walkthrough with Copy. The same walkthrough is in [`job-aids/cot-walkthrough.md`](job-aids/cot-walkthrough.md).
 - **Verified (alpha):** gated playthrough with `?locks=on` (every page blocks until its activity is done, every level solves with the intended answers, Finish records completion), no console errors, layouts at 1366, 1920 and 2560, correct-answer positions B A D C B D A C with varied length ranks.
 
@@ -112,9 +114,8 @@ Acceptance checks (technical, UX and visual, pedagogical) all pass. Objectives: 
 **For SME review (v2 alpha):**
 
 - **Consequences:** a wrong CoT gets caught in New Share Audit's next-day review, and the member has to come back to correct it. Is that how it plays out?
-- **"Once no settlor is living, the trust is irrevocable"** (Toolbox and Level 5).
+- **"Once no settlor is living, the trust is irrevocable"** (Level 5 refresher, quick definitions and the walkthrough).
 - **A restated trust keeps its original name and date** on the CoT (Level 4).
-- **The 2–5 business-day review** as the "old way" in the opening prediction.
 - **The Akana storyline** replaces v1's separate cases (Grace, Malia, Robert). Confirm the irrevocable grandchildren's trust in Level 3 is realistic for a branch to open.
 - **Level 2:** when co-trustees must act together and only one is present, the course says to check with RSS on next steps. Confirm the routing.
 

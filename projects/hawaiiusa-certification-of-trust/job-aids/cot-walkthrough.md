@@ -1,6 +1,6 @@
 # CoT walkthrough (desk job aid)
 
-Keep this beside you when a member opens a trust account. It's the same walkthrough learners copy at the end of the v2 eCourse, and the Toolbox in the course shows it too.
+Keep this beside you when a member opens a trust account. It's the same walkthrough learners copy at the end of the Trust Account Opening eCourse.
 
 1. **Explain the CoT first.** It's a short summary of the trust that confirms who can act. The member keeps the rest private, and the account opens today.
 2. **Name and date.** Exactly as they appear on the trust's first page. A restated trust keeps its original name and date.
