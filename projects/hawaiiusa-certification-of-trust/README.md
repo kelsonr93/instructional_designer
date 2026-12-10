@@ -67,7 +67,7 @@ v2 rebuilds the eCourse to the standards added since v1 was published (Serious e
 ### Accessibility pass (alpha, Dec 10)
 
 - **Surfaces:** the page background is a deeper warm neutral (`#E6E1D7`), so white sections stand apart (1.3:1), and every section has an edge of at least 3:1 against white (`#9C927F`). Answer options and form choices use a 5.25:1 edge (`#756B59`). Callouts, hints and stat boxes, which had no edge, now have a border plus a colored left bar. Lines inside a section use a lighter divider.
-- **Text:** defined terms keep the surrounding text color (7.16:1 or better everywhere, including the red welcome banner). "Replaced" documents on the timeline are struck through in readable gray instead of faded to 45% opacity (was 2.0:1).
+- **Text:** defined terms are a soft highlight (brand sage on light pages, a white tint on the red banner) with an info icon, and keep the surrounding text color (7.16:1 or better everywhere). Definitions open as a card that points at the word, with a header and a Close button (Esc also closes and returns focus). "Replaced" documents on the timeline are struck through in readable gray instead of faded to 45% opacity (was 2.0:1).
 - **Structure:** the course title is the page's `h1`; the empty table header has screen-reader text.
 - **Verified:** axe-core 4.10 (WCAG 2.0/2.1/2.2 A and AA, plus best practices) reports no violations on any of the 16 pages, including with every activity's feedback showing. All 673 keyboard stops checked show a visible focus ring, and the skip link moves focus into the main content.
 
