@@ -62,6 +62,18 @@ v2 rebuilds the eCourse to the standards added since v1 was published (Serious e
 - **Objective 5 (revised):** "Explain what a Certification of Trust is for, and where it fits when you open a trust account." It no longer covers what the CoT contains or walking a member through it.
 - **Job aid:** [`job-aids/trust-basics-key-ideas.md`](job-aids/trust-basics-key-ideas.md) matches the last page. [`job-aids/cot-walkthrough.md`](job-aids/cot-walkthrough.md) is kept for the live session team.
 
+**Objective map (beta 2):** every objective is taught, then practiced.
+
+| Objective | Taught | Practiced |
+|---|---|---|
+| 1. What a trust is; revocable vs. irrevocable | p3 (rulebook definition), p4 intro | p4 sort |
+| 2. The roles in a trust | p3 role cards | p3 role matrix (activated by p2 POD) |
+| 3. Who can change a trust; amendments vs. restatements | p4, p5 timeline | p5 prediction; visits 2 and 4 on p7 |
+| 4. Who can sign and act today | p3, p5 | p7 five visits |
+| 5. What the CoT is for and where it fits | p6 definition and flow | p6 advice and scope decisions |
+
+Page 1 states the objectives; page 8 brings all five together as key ideas. No page falls outside the map.
+
 **Self-review log (beta 2):**
 
 | Finding | Fix |

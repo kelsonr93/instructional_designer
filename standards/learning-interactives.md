@@ -82,3 +82,5 @@ Score each criterion **Fail 0, Pass 1, Good 2, Excellent 3**. Our bar: no Fail a
 - **Plan before building.** Interpret the request, plan the concept and the content (story, cast, script), then build.
 - **Be explicit about style.** A detailed style spec (colors, fonts, shapes) produces consistent results across the course, so state the client's brand settings up front.
 - **Verify facts.** Every fact on screen traces back to the client's source material or the SME, never to memory.
+- **Keep it light.** Build the simplest interactive that fully practices the objective: plain HTML, CSS and JavaScript, reused code, no decorative assets. Never trade away accessibility, feedback or scoring to save weight.
+- **Self-review before handing over.** Review each build against `CLAUDE.md` and this file (objectives, length, questions, scenarios, writing, client direction), fix what you find, re-verify, and log the findings in the project README.
