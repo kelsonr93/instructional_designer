@@ -11,7 +11,7 @@
 | Course | Folder | Status | Test link (private) | Parta project |
 |---|---|---|---|---|
 | CoT eCourse (~30 min) | [`courses/cot-ecourse/`](courses/cot-ecourse/index.html) | SCORM package rebuilt with the menu and glossary drawers (Dec 6); pass/incomplete verified in the client's SCORM test; SME review pending | https://claude.ai/artifact/GGGfmjGJwgF8bmwrejHjG4 | [Opening Trust Accounts: Certification of Trust (HTML version)](https://app.parta.io/#/app/6fef4376-0464-4dfb-9e9d-37ff68aead2f/project/68c3d5d2-1893-4bd7-8f87-b58655818e2e) (In-Progress folder) |
-| Trust Account Opening (CoT eCourse v2, ~25 min, 16 pages) | [`courses/cot-ecourse-v2/`](courses/cot-ecourse-v2/index.html) | Alpha build (Dec 10), revised the same day: Toolbox removed, renamed, wording made evergreen; activity locks off; SME review pending | https://claude.ai/artifact/XK7Ro98Cmj5w12VrsZKVhp | Not uploaded (alpha review happens on the artifact page) |
+| Trust Account Opening (CoT eCourse v2, ~30 min, 15 pages) | [`courses/cot-ecourse-v2/`](courses/cot-ecourse-v2/index.html) | **Beta** (Dec 10): alpha feedback applied, length pass, full verification; ready for learner testing and SME review; activity locks off | https://claude.ai/artifact/XK7Ro98Cmj5w12VrsZKVhp | Not uploaded (alpha review happens on the artifact page) |
 | Live session (form + member conversation) | — | Not started | — | — |
 
 ### Parta setup (CoT eCourse)
@@ -47,8 +47,8 @@ v2 rebuilds the eCourse to the standards added since v1 was published (Serious e
 | Sprint | Scope | Status |
 |---|---|---|
 | Prototype | Skipped: v1's look, objectives and content were already approved, so the direction was clear. | Skipped |
-| Alpha | Every page and activity in rough form (16 pages), with content complete enough to review. `BUILD_STAGE="alpha"`: locks off (`?locks=on` to test them). | Published Dec 10, awaiting feedback |
-| Beta | Apply alpha and SME feedback, full verification and rubric. | Not started |
+| Alpha | Every page and activity in rough form (16 pages), with content complete enough to review. `BUILD_STAGE="alpha"`: locks off (`?locks=on` to test them). | Done Dec 10. Feedback applied: Toolbox removed (help in place), renamed Trust Account Opening, evergreen wording, accessibility pass, restyled definitions |
+| Beta | Length pass against "as short as possible, as long as necessary," full verification and rubric. `BUILD_STAGE="beta"`: locks off. | Published Dec 10, ready for learner testing and SME review |
 | Gold | `BUILD_STAGE="gold"`, final polish, Parta zip embed, SCORM export and mock-LMS test. | Not started |
 
 ### v2 design (alpha)
@@ -61,19 +61,27 @@ v2 rebuilds the eCourse to the standards added since v1 was published (Serious e
 - **Title:** Trust Account Opening.
 - **Navigation:** a side rail of sections and pages replaces the Menu. There's no Toolbox or Glossary: help sits where it's needed. Underlined words open a quick definition in place, and each level has hints plus a refresher of the rule it practices (roles, changes, or trust types).
 - **Evergreen wording:** the course describes how trust accounts open, not a change from an older process (no "until now" or 2–5 day comparison), so it stays accurate after launch.
-- **Make it yours:** "At your desk" asks which step the learner will slow down on and why (optional note), and the last page holds the walkthrough with Copy. The same walkthrough is in [`job-aids/cot-walkthrough.md`](job-aids/cot-walkthrough.md).
+- **Make it yours:** one last page, "At your desk." The walkthrough's seven steps are the choices for "Which step will you slow down on?", each with a tip. Copy the walkthrough, an optional question for a trainer or RSS, Learn more, and Finish course. The same walkthrough is in [`job-aids/cot-walkthrough.md`](job-aids/cot-walkthrough.md).
+- **Verified (beta):** gated playthrough with `?locks=on` on all 15 pages, Finish records completion, no console errors; layouts at 1366, 1920 and 2560; axe-core clean; every term 7:1 or better; every keyboard stop shows a ring; Copy falls back to selected text where the clipboard is blocked.
 - **Verified (alpha):** gated playthrough with `?locks=on` (every page blocks until its activity is done, every level solves with the intended answers, Finish records completion), no console errors, layouts at 1366, 1920 and 2560, correct-answer positions B A D C B D A C with varied length ranks.
 
-### Accessibility pass (alpha, Dec 10)
+### Accessibility pass (Dec 10, re-run at beta)
 
 - **Surfaces:** the page background is a deeper warm neutral (`#E6E1D7`), so white sections stand apart (1.3:1), and every section has an edge of at least 3:1 against white (`#9C927F`). Answer options and form choices use a 5.25:1 edge (`#756B59`). Callouts, hints and stat boxes, which had no edge, now have a border plus a colored left bar. Lines inside a section use a lighter divider.
 - **Text:** defined terms are a soft highlight (brand sage on light pages, a white tint on the red banner) with an info icon, and keep the surrounding text color (7.16:1 or better everywhere). Definitions open as a card that points at the word, with a header and a Close button (Esc also closes and returns focus). "Replaced" documents on the timeline are struck through in readable gray instead of faded to 45% opacity (was 2.0:1).
 - **Structure:** the course title is the page's `h1`; the empty table header has screen-reader text.
-- **Verified:** axe-core 4.10 (WCAG 2.0/2.1/2.2 A and AA, plus best practices) reports no violations on any of the 16 pages, including with every activity's feedback showing. All 673 keyboard stops checked show a visible focus ring, and the skip link moves focus into the main content.
+- **Verified:** axe-core 4.10 (WCAG 2.0/2.1/2.2 A and AA, plus best practices) reports no violations on any of the 15 pages, including with every activity's feedback showing. All 673 keyboard stops checked show a visible focus ring, and the skip link moves focus into the main content.
 
-### Rubric (alpha self-score, `standards/learning-interactives.md`)
+### Length pass (beta)
 
-Acceptance checks (technical, UX and visual, pedagogical) all pass. Objectives: factuality 2 (pending SME), alignment 2, SMART 2, clarity 3, progression 3. Learning and UX: alignment 3, cognitive load 2, metacognition 2, usability and accessibility 2, aesthetics 2. **Average 2.3, no Fail.** To raise in beta: SME-confirmed facts, a learner test of the level load, and a keyboard and screen-reader pass.
+Against "as short as possible, as long as necessary":
+- **Cut:** "At your desk" no longer has its own page; its reflection now uses the walkthrough itself as the choices, on the last page (16 pages became 15). The Welcome page's "How this course works" is one short paragraph, and the "You're the MSR now" instructions show only on Level 1. Visible reading dropped from about 4,000 words to 3,800 (about 19 minutes of reading; about 30 minutes with the activities).
+- **Kept, because performance needs it:** the conceptual model (roles, trust types, changes), one worked example, one error-spotting counterexample, five levels that each add one new idea, and a member decision with a consequence on every level.
+- **For learner testing:** time each tester. If Levels 2–5 feel repetitive, the next cut is to fold Level 2 (amendment) into Level 4 (restatement), since the timeline page already demonstrates both.
+
+### Rubric (beta self-score, `standards/learning-interactives.md`)
+
+Acceptance checks (technical, UX and visual, pedagogical) all pass. Objectives: factuality 2 (pending SME), alignment 2 (pending SME), SMART 2, clarity 3, progression 3. Learning and UX: alignment 3, cognitive load 3 (length pass), metacognition 2, usability and accessibility 3 (axe-clean, keyboard pass), aesthetics 3. **Average 2.6, no Fail** (alpha was 2.3). To raise before gold: SME-confirmed facts and a learner test of the level load and timing.
 
 ### Follow-through and measures (proposed)
 
