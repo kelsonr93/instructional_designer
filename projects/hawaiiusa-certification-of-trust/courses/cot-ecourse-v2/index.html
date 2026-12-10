@@ -148,9 +148,12 @@ footer{position:sticky;bottom:0;z-index:15;background:var(--surface);border-top:
 .pcs{display:grid;gap:.75rem;margin:1rem 0}
 @media (min-width:840px){.pcs{grid-template-columns:repeat(3,1fr)}}
 .pcs .card b{display:block;color:var(--primary);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.25rem}
-.term{font:inherit;color:inherit;background:none;border:0;padding:0;border-bottom:2px dotted var(--secondary);cursor:help}
-.term:hover,.term[aria-expanded="true"]{color:var(--primary)}
-.term:focus-visible{outline:3px solid var(--primary);outline-offset:2px;border-radius:var(--r4)}
+/* Terms keep the surrounding text color, so they read on any background; state shows in the underline and a currentColor layer */
+.term{font:inherit;font-weight:600;color:inherit;background:none;border:0;padding:0 .05em;border-bottom:2px dotted currentColor;border-radius:var(--r4) var(--r4) 0 0;cursor:help}
+.term:hover{border-bottom-style:solid;background:color-mix(in srgb,currentColor 10%,transparent)}
+.term[aria-expanded="true"]{border-bottom-style:solid;background:color-mix(in srgb,currentColor 14%,transparent)}
+.term:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.hero a{color:#fff}
 .term-wrap{position:relative}
 .tip{position:absolute;left:0;top:calc(100% + 6px);z-index:30;width:min(22rem,70vw);background:var(--surface);color:var(--ink);border:1px solid var(--outline-strong);border-radius:var(--r12);box-shadow:0 6px 20px rgba(27,27,27,.18);padding:.7rem .85rem;font-size:.92rem;line-height:1.45;font-weight:400;text-align:left;white-space:normal;animation:tipIn .2s var(--enter)}
 .tip[hidden]{display:none}
