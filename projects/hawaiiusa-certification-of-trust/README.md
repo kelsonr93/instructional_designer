@@ -11,7 +11,7 @@
 | Course | Folder | Status | Test link (private) | Parta project |
 |---|---|---|---|---|
 | CoT eCourse (~30 min) | [`courses/cot-ecourse/`](courses/cot-ecourse/index.html) | SCORM package rebuilt with the menu and glossary drawers (Dec 6); pass/incomplete verified in the client's SCORM test; SME review pending | https://claude.ai/artifact/GGGfmjGJwgF8bmwrejHjG4 | [Opening Trust Accounts: Certification of Trust (HTML version)](https://app.parta.io/#/app/6fef4376-0464-4dfb-9e9d-37ff68aead2f/project/68c3d5d2-1893-4bd7-8f87-b58655818e2e) (In-Progress folder) |
-| Trust Account Opening (CoT eCourse v2, ~30 min, 15 pages) | [`courses/cot-ecourse-v2/`](courses/cot-ecourse-v2/index.html) | **Beta** (Dec 10): alpha feedback applied, length pass, full verification; ready for learner testing and SME review; activity locks off | https://claude.ai/artifact/XK7Ro98Cmj5w12VrsZKVhp | Not uploaded (alpha review happens on the artifact page) |
+| Trust Account Opening (CoT eCourse v2, ~15 min, 8 pages) | [`courses/cot-ecourse-v2/`](courses/cot-ecourse-v2/index.html) | **Beta 2** (Dec 10): rebuilt as the knowledge course that leads into the live session; self-reviewed and fully verified; awaiting client review; activity locks off | https://claude.ai/artifact/XK7Ro98Cmj5w12VrsZKVhp | Not uploaded (review happens on the artifact page) |
 | Live session (form + member conversation) | — | Not started | — | — |
 
 ### Parta setup (CoT eCourse)
@@ -48,8 +48,34 @@ v2 rebuilds the eCourse to the standards added since v1 was published (Serious e
 |---|---|---|
 | Prototype | Skipped: v1's look, objectives and content were already approved, so the direction was clear. | Skipped |
 | Alpha | Every page and activity in rough form (16 pages), with content complete enough to review. `BUILD_STAGE="alpha"`: locks off (`?locks=on` to test them). | Done Dec 10. Feedback applied: Toolbox removed (help in place), renamed Trust Account Opening, evergreen wording, accessibility pass, restyled definitions |
-| Beta | Length pass against "as short as possible, as long as necessary," full verification and rubric. `BUILD_STAGE="beta"`: locks off. | Published Dec 10, ready for learner testing and SME review |
+| Beta | Length pass against "as short as possible, as long as necessary," full verification and rubric. `BUILD_STAGE="beta"`: locks off. | Published Dec 10; superseded by beta 2 |
+| Beta 2 (knowledge focus) | Client direction: simplify, and teach the knowledge that leads into the live session, which builds the skills. Don't cover the CoT document itself, only what it means and where it fits. 15 pages became 8 (~15 min). Self-reviewed, fully re-verified. `BUILD_STAGE="beta"`: locks off. | Published Dec 10, awaiting client review |
 | Gold | `BUILD_STAGE="gold"`, final polish, Parta zip embed, SCORM export and mock-LMS test. | Not started |
+
+### Beta 2 design (knowledge focus)
+
+- **Split with the live session:** the eCourse builds the mental model (what a trust is, the roles, revocable vs. irrevocable, how changes stack up, who signs today, and what the CoT is for). The live session teaches the HawaiiUSA CoT form and practices the member conversation. The course never mentions the live session.
+- **Pages (8):** Welcome · Who can use the money? (POD activation) · One trust, four roles (role matrix) · Revocable or irrevocable? (sort) · When a trust changes (predict, then an animated timeline of the Akanas' four documents) · Where the CoT fits (what it is, the 5-step flow, your part and not your part, plus two decisions: a member asks for advice, and what the CoT covers) · Who can sign today? (five visits from 2019 to 2026, each one recognition decision with a consequence) · Key ideas to keep (seven ideas, Copy, Learn more, Finish).
+- **A little skill where it fits:** the advice question (explain the terms, send trust questions to the member's attorney) and the five "who can sign" visits, which are decisions at the desk rather than recall.
+- **Departure from "about five levels":** one short recognition stepper with five visits replaces the five CoT-filling levels, because skills practice happens live. Each visit adds one idea (act alone, act together, a separate irrevocable trust, a restatement replacing an amendment, a successor taking over), and visits unlock in order when locks are on.
+- **Removed:** the worked example and its CoT animation, the five CoT-filling levels, the error-spotting counterexample, the "Can it open today?" prediction, the walkthrough reflection and the tour.
+- **Objective 5 (revised):** "Explain what a Certification of Trust is for, and where it fits when you open a trust account." It no longer covers what the CoT contains or walking a member through it.
+- **Job aid:** [`job-aids/trust-basics-key-ideas.md`](job-aids/trust-basics-key-ideas.md) matches the last page. [`job-aids/cot-walkthrough.md`](job-aids/cot-walkthrough.md) is kept for the live session team.
+
+**Self-review log (beta 2):**
+
+| Finding | Fix |
+|---|---|
+| Each visit showed its year twice (a badge and the heading) | Badge removed; the year stays in the heading |
+| Visit 1's correct answer echoed Leilani's own words, a giveaway | Reworded so it states the rule, not her quote |
+| Visit 3's "parent" distractor was half right | Replaced with a plainly wrong "everyone signs together" option |
+| "Where the CoT fits" repeated the deposit-only line twice | One short routing callout; the "Your part" bullet tightened |
+| Visit 2's correct answer was the longest option | Shortened |
+| "Next visit" and "Play again" showed before they should (`.btn` overrode `hidden`) | Global `[hidden]{display:none!important}`; verified hidden before and after a wrong answer |
+
+**Verified (beta 2):** gated playthrough with `?locks=on` on all 8 pages (every gated page starts locked; visit 2 stays disabled until visit 1 is solved; the page stays locked until all five visits are done; Finish records completion); no console errors; axe-core 4.10 (WCAG 2.2 A/AA plus best practices) clean on every page; layouts at 1366, 1920 and 2560 with no overflow. Correct answers: pod A, advice B, scope D, visits B C A D C, with varied length ranks. About 1,750 words of reading (about 9 minutes; about 15 with the activities).
+
+**Rubric (beta 2 self-score):** factuality 2 (pending SME), alignment 3 (each page maps to one objective), SMART 2, clarity 3, progression 3, cognitive load 3, metacognition 2, usability and accessibility 3, aesthetics 3. **Average 2.7, no Fail.**
 
 ### v2 design (alpha)
 
@@ -85,7 +111,7 @@ Acceptance checks (technical, UX and visual, pedagogical) all pass. Objectives: 
 
 ### Follow-through and measures (proposed)
 
-- **Job aid:** the CoT walkthrough at every new-accounts desk.
+- **Job aid:** the key ideas from the eCourse, plus the CoT walkthrough from the live session, at every new-accounts desk.
 - **Manager check-in:** in the first week, the branch manager sits in on one trust opening, using the walkthrough.
 - **Spaced practice:** short refreshers at 1 and 3 weeks (one new member scenario each).
 - **Measures:** share of trust accounts opened the same day, and CoTs returned by New Share Audit, before and after the pilot.
@@ -130,9 +156,9 @@ Acceptance checks (technical, UX and visual, pedagogical) all pass. Objectives: 
 
 - **Consequences:** a wrong CoT gets caught in New Share Audit's next-day review, and the member has to come back to correct it. Is that how it plays out?
 - **"Once no settlor is living, the trust is irrevocable"** (Level 5 refresher, quick definitions and the walkthrough).
-- **A restated trust keeps its original name and date** on the CoT (Level 4).
-- **The Akana storyline** replaces v1's separate cases (Grace, Malia, Robert). Confirm the irrevocable grandchildren's trust in Level 3 is realistic for a branch to open.
-- **Level 2:** when co-trustees must act together and only one is present, the course says to check with RSS on next steps. Confirm the routing.
+- **The Akana storyline** replaces v1's separate cases (Grace, Malia, Robert). Confirm the irrevocable grandchildren's trust (visit 3 in beta 2) is realistic for a branch to open, with Noelani signing alone as its trustee.
+- **Visit 2 (beta 2):** when co-trustees must act together and only one is present, the course says RSS can help with next steps for the second signature. Confirm the routing.
+- **Key idea 6:** "HawaiiUSA doesn't keep or review the trust" when a CoT is used.
 
 ## Source
 
