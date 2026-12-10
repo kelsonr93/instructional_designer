@@ -64,6 +64,13 @@ v2 rebuilds the eCourse to the standards added since v1 was published (Serious e
 - **Make it yours:** "At your desk" asks which step the learner will slow down on and why (optional note), and the last page holds the walkthrough with Copy. The same walkthrough is in [`job-aids/cot-walkthrough.md`](job-aids/cot-walkthrough.md).
 - **Verified (alpha):** gated playthrough with `?locks=on` (every page blocks until its activity is done, every level solves with the intended answers, Finish records completion), no console errors, layouts at 1366, 1920 and 2560, correct-answer positions B A D C B D A C with varied length ranks.
 
+### Accessibility pass (alpha, Dec 10)
+
+- **Surfaces:** the page background is a deeper warm neutral (`#E6E1D7`), so white sections stand apart (1.3:1), and every section has an edge of at least 3:1 against white (`#9C927F`). Answer options and form choices use a 5.25:1 edge (`#756B59`). Callouts, hints and stat boxes, which had no edge, now have a border plus a colored left bar. Lines inside a section use a lighter divider.
+- **Text:** defined terms keep the surrounding text color (7.16:1 or better everywhere, including the red welcome banner). "Replaced" documents on the timeline are struck through in readable gray instead of faded to 45% opacity (was 2.0:1).
+- **Structure:** the course title is the page's `h1`; the empty table header has screen-reader text.
+- **Verified:** axe-core 4.10 (WCAG 2.0/2.1/2.2 A and AA, plus best practices) reports no violations on any of the 16 pages, including with every activity's feedback showing. All 673 keyboard stops checked show a visible focus ring, and the skip link moves focus into the main content.
+
 ### Rubric (alpha self-score, `standards/learning-interactives.md`)
 
 Acceptance checks (technical, UX and visual, pedagogical) all pass. Objectives: factuality 2 (pending SME), alignment 2, SMART 2, clarity 3, progression 3. Learning and UX: alignment 3, cognitive load 2, metacognition 2, usability and accessibility 2, aesthetics 2. **Average 2.3, no Fail.** To raise in beta: SME-confirmed facts, a learner test of the level load, and a keyboard and screen-reader pass.
