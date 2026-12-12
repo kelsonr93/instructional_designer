@@ -12,6 +12,7 @@ projects/
     job-aids/                     follow-through materials learners keep (templates, checklists), when a course has them
     courses/
       <course-name>/index.html    one folder per course; single-file HTML eCourses use index.html
+    version-history/              gold-stage zips of each course, one per update (<course>-gold-vNN.zip, committed)
     exports/                      downloaded LMS packages (gitignored; rebuild from Parta)
 standards/
   learning-interactives.md        how to plan, build and score practice activities (with rubric)
@@ -48,6 +49,10 @@ tools/
 - **Keep Parta calls to a minimum.** Review happens on the private artifact page through prototype, alpha and beta. Don't touch Parta during those sprints. Plan each Parta step before you make the calls, and don't use exports or previews to probe.
 - **Two phases in Parta.** Package for the LMS only when the client is ready for final production and export.
   - **Gold review:** send the gold HTML to Parta for the first time, uploaded as plain HTML and embedded by link with `completion:"none"`. Don't zip, don't export SCORM, and don't run the mock-LMS test.
+- **Gold-stage zips:** from gold review on, every time a course's `index.html` changes, also save a zip in the project's `version-history/` folder.
+  - The zip holds only `index.html`, at the top level. Name it `<course>-gold-vNN.zip` (v01, v02, ...) and never overwrite an earlier one.
+  - Commit it with the change, log it in the project README's "Version history" table (version, date, what changed, commit), and send it to the user with SendUserFile.
+  - Don't make zips for prototype, alpha or beta builds.
 - **Ask before any Parta step:** when a build reaches gold review, or is ready for the LMS, ask the user: "Push it to Parta for you, or send you the file to upload by hand?"
   - **Push:** follow the steps below.
   - **Manual:** send the file with SendUserFile. At gold review that's `index.html`, renamed after the course (for example `trust-account-opening-gold.html`). For the LMS it's a zip that holds only `index.html`. Point the user to [`standards/parta-manual-upload.md`](standards/parta-manual-upload.md).
