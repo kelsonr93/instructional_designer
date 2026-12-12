@@ -149,6 +149,7 @@ Reference build: `projects/hawaiiusa-certification-of-trust/courses/cot-ecourse/
 - **Referrals:** use the client's exact referral wording (for HawaiiUSA loans: "a qualified NMLS loan officer").
 - **Learn more:** end with a resources list (title, source, time estimate) when the client supplies links. External links open in a new tab through `openExternal` (works inside Parta's sandbox), with the address shown as a fallback.
 - **Finish:** the last page has a "One last step" callout telling learners to select **Finish course** to record completion. Finish checks that every gated activity is done (if not, it sends the learner to the first open one), then confirms in the footer status. The LMS calls in `finishCourse()` are harmless outside a SCORM player, so keep them in every build.
+- **Aligned pages:** every page in a course shares one content column (the same width and left and right edges). Text, cards and activities line up to that column; formats can vary by page, but don't mix narrow and wide pages or cap text narrower than the content beside it.
 - **Layout:** use a fluid root font size, put the document beside the question at 1200px and wider, and progress is saved in localStorage.
 - **Verify:** never ship the first build. Before publishing:
   - Script a full playthrough with Playwright: every gated page blocks until its activity is done, and every level can be solved with the intended answer.

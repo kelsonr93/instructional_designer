@@ -84,6 +84,7 @@ Page 1 states the objectives; page 8 brings all five together as key ideas. No p
 | "Where the CoT fits" repeated the deposit-only line twice | One short routing callout; the "Your part" bullet tightened |
 | Visit 2's correct answer was the longest option | Shortened |
 | "Next visit" and "Play again" showed before they should (`.btn` overrode `hidden`) | Global `[hidden]{display:none!important}`; verified hidden before and after a wrong answer |
+| Client review: some pages were a narrow centered column and others wide, with intro text capped narrower than the cards below it | One 60rem column on every page; text spans it; the role matrix pane gets more room so its headers fit |
 
 **Verified (beta 2):** gated playthrough with `?locks=on` on all 8 pages (every gated page starts locked; visit 2 stays disabled until visit 1 is solved; the page stays locked until all five visits are done; Finish records completion); no console errors; axe-core 4.10 (WCAG 2.2 A/AA plus best practices) clean on every page; layouts at 1366, 1920 and 2560 with no overflow. Correct answers: pod A, advice B, scope D, visits B C A D C, with varied length ranks. About 1,750 words of reading (about 9 minutes; about 15 with the activities).
 
