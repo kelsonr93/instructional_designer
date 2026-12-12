@@ -168,6 +168,7 @@ Acceptance checks (technical, UX and visual, pedagogical) all pass. Objectives: 
 ## Open items
 
 - **Cornerstone test:** done. The client confirmed pass/incomplete reporting works in their SCORM testing (Dec 6).
+- **Gold fix (Dec 12): option B in "Who can use the money?"** called Kai "Rose's son", but the case makes him her nephew. It now says "Rose's nephew". It's fixed in the HTML and on the private artifact page. The Parta review copy still has the old text: re-upload at the next Parta step. (The company's Parta MCP limit of 500 calls a month was reached on Dec 12, so no Parta changes can be made until it resets.)
 - **Upload the rebuilt package to Cornerstone:** the v9 export (build `92cf7ccc-0031-4df0-8521-d392e3045005`) has the menu and glossary drawers. Replace the package that was tested.
 
 **For SME review:**
