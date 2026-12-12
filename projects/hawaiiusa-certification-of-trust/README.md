@@ -11,7 +11,7 @@
 | Course | Folder | Status | Test link (private) | Parta project |
 |---|---|---|---|---|
 | CoT eCourse (~30 min) | [`courses/cot-ecourse/`](courses/cot-ecourse/index.html) | SCORM package rebuilt with the menu and glossary drawers (Dec 6); pass/incomplete verified in the client's SCORM test; SME review pending | https://claude.ai/artifact/GGGfmjGJwgF8bmwrejHjG4 | [Opening Trust Accounts: Certification of Trust (HTML version)](https://app.parta.io/#/app/6fef4376-0464-4dfb-9e9d-37ff68aead2f/project/68c3d5d2-1893-4bd7-8f87-b58655818e2e) (In-Progress folder) |
-| Trust Account Opening (CoT eCourse v2, ~15 min, 8 pages) | [`courses/cot-ecourse-v2/`](courses/cot-ecourse-v2/index.html) | **Beta 2** (Dec 10): rebuilt as the knowledge course that leads into the live session; self-reviewed and fully verified; awaiting client review; activity locks off | https://claude.ai/artifact/XK7Ro98Cmj5w12VrsZKVhp | Not uploaded (review happens on the artifact page) |
+| Trust Account Opening (CoT eCourse v2, ~15 min, 8 pages) | [`courses/cot-ecourse-v2/`](courses/cot-ecourse-v2/index.html) | **Gold review** (Dec 12): `BUILD_STAGE="gold"`, activity locks on, beta labels removed; fully re-verified; in Parta for review and testing (link embed, no LMS completion yet) | https://claude.ai/artifact/XK7Ro98Cmj5w12VrsZKVhp | [Trust Account Opening (HTML version)](https://app.parta.io/#/app/6fef4376-0464-4dfb-9e9d-37ff68aead2f/project/cd527133-f144-4eb4-9c0c-1cbe7fc4882c) (In-Progress folder) |
 | Live session (form + member conversation) | — | Not started | — | — |
 
 ### Parta setup (CoT eCourse)
@@ -21,6 +21,14 @@
 - **Embed:** the block's `embedded/0` is a **zip archive** of the course (`sourceType: zip`, entry `index.html`, completion "On completion" / `scormPassed`). The SCORM package carries the course itself, so learners never reach Amazon S3, which HawaiiUSA's firewall blocks. Zip embeds render only inside the SCORM export, not in Parta's web preview.
 - **Library file:** `cot-ecourse-v9.zip` (fileMetaId `46dc60d1-0991-44c6-8dc8-872ce87a31b8`). Superseded versions were deleted from the library; the source is `courses/cot-ecourse/index.html` in git.
 - **Block layout:** the root node is `position: fixed` on all four edges, with one `1fr` row and `rowsGap` 0, so the course fills the browser window at every size. With the default grid, the iframe was a fixed ~792px tall.
+
+### Parta setup (Trust Account Opening, v2)
+
+- **Project:** `cd527133-f144-4eb4-9c0c-1cbe7fc4882c`, "Trust Account Opening (HTML version)", in the In-Progress folder. It's a copy of the v1 project, so it keeps the "Blank for HTML Creations" branding and the full-screen block layout (root node `position: fixed`, one `1fr` row).
+- **Structure:** one landing section (`88df3b8b-e13a-4dff-954d-f257771d6b1c`) with one view block (`8d7aade3-a2d1-4701-b130-f04032984015`).
+- **Embed (review phase):** `embedded/0` links to the uploaded HTML, `trust-account-opening-gold.html` (fileMetaId `04f51086-f51a-43f1-8da0-4e0112f67cb5`), with `completion:"none"`. The v1 zip that came with the copy was deleted from this project's library.
+- **Checked:** the block preview fills the window at 1366, 1920 and 2560, shows the gold build (locks on, no review note) and loads with no errors.
+- **For the LMS:** when the client says it's ready, zip `index.html`, upload it, switch `embedded/0` to the zip with `completion:"scormPassed"`, create the Cornerstone export (SCORM 2004 3rd Edition, course completion, 100%, Passed/Incomplete) and run the mock-LMS test.
 
 ### LMS completion (Cornerstone: SCORM 2004 3rd Edition, Passed/Incomplete)
 
@@ -50,7 +58,7 @@ v2 rebuilds the eCourse to the standards added since v1 was published (Serious e
 | Alpha | Every page and activity in rough form (16 pages), with content complete enough to review. `BUILD_STAGE="alpha"`: locks off (`?locks=on` to test them). | Done Dec 10. Feedback applied: Toolbox removed (help in place), renamed Trust Account Opening, evergreen wording, accessibility pass, restyled definitions |
 | Beta | Length pass against "as short as possible, as long as necessary," full verification and rubric. `BUILD_STAGE="beta"`: locks off. | Published Dec 10; superseded by beta 2 |
 | Beta 2 (knowledge focus) | Client direction: simplify, and teach the knowledge that leads into the live session, which builds the skills. Don't cover the CoT document itself, only what it means and where it fits. 15 pages became 8 (~15 min). Self-reviewed, fully re-verified. `BUILD_STAGE="beta"`: locks off. | Published Dec 10, awaiting client review |
-| Gold | `BUILD_STAGE="gold"`, final polish, Parta zip embed, SCORM export and mock-LMS test. | Not started |
+| Gold | `BUILD_STAGE="gold"` (locks on), beta labels removed, gold self-review and full verification, Parta review copy (link embed). LMS packaging (zip embed, SCORM export, mock-LMS test) follows once the client says it's ready for the LMS. | Gold review published Dec 12; awaiting client review and testing in Parta |
 
 ### Beta 2 design (knowledge focus)
 
@@ -89,6 +97,8 @@ Page 1 states the objectives; page 8 brings all five together as key ideas. No p
 | Client review: step 4 of "Where the CoT fits" said Deposit Servicing keeps the trust documents, which contradicted "we don't keep or review the whole trust" | Now "Deposit Servicing images and keeps the CoT." |
 
 **Verified (beta 2):** gated playthrough with `?locks=on` on all 8 pages (every gated page starts locked; visit 2 stays disabled until visit 1 is solved; the page stays locked until all five visits are done; Finish records completion); no console errors; axe-core 4.10 (WCAG 2.2 A/AA plus best practices) clean on every page; layouts at 1366, 1920 and 2560 with no overflow. Correct answers: pod A, advice B, scope D, visits B C A D C, with varied length ranks. About 1,750 words of reading (about 9 minutes; about 15 with the activities).
+
+**Verified (gold review, Dec 12):** with locks on by default (no query string): every gated page starts locked, the visits unlock in order, every activity solves with the intended answer, Finish records completion, and the review note is hidden. axe-core clean on all 8 pages; no console errors; no overflow at 1366, 1920 and 2560; 60 keyboard stops, all with a visible focus ring; the skip link moves focus into the main content. Gold self-review: no stale or tool wording, exact referral wording, every page on the objective map.
 
 **Rubric (beta 2 self-score):** factuality 2 (pending SME), alignment 3 (each page maps to one objective), SMART 2, clarity 3, progression 3, cognitive load 3, metacognition 2, usability and accessibility 3, aesthetics 3. **Average 2.7, no Fail.**
 
