@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trust Account Opening | HawaiiUSA FCU</title>
+<meta name="claude:search" content="A self-paced eCourse for credit union branch staff on opening trust accounts with a Certification of Trust. Learners follow one fictional family to learn trust roles, revocable and irrevocable trusts, amendments and restatements, and who can sign, then decide who can sign at five family visits. It has a side rail of pages, quick definitions and refreshers where they're needed, and warm red and olive branding.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE   a friendly senior MSR coaching a newer one, at the desk
+   IDEA    one family's trust over the years: you meet the Akanas with Kainoa, then serve them yourself as their trust changes
+   PICTURE the member's words on one side, the CoT key facts assembling on the other
+   COLOUR  HawaiiUSA red primary, sage containers, sand ground (M3 roles mapped from the Parta brand)
+   TYPE    Montserrat
+   LAYOUT  page rail on the left, content beside it; member and CoT side by side from 1200px */
+:root{
+  color-scheme:light;
+  --primary:#A22D22; --on-primary:#fff; --primary-dark:#7E2219;
+  --container:#EEF2D9; --on-container:#3F4A28; --sage:#D0DC9D;
+  --secondary:#535E3C; --gold:#83762E;
+  --surface:#fff; --bg:#E6E1D7; --surface-2:#F2EEE7;
+  --ink:#1B1B1B; --muted:#595959; --outline:#9C927F; --outline-strong:#756B59; --divider:#D3CBBD;
+  /* Accessibility: white surfaces are 1.3:1 on --bg, so every section also gets an --outline edge (3.07:1 on white).
+     Controls use --outline-strong (5.25:1). --divider is only for lines inside a section. */
+  --ok:#2E5A1C; --ok-bg:#E8F5DF; --no:#7E2219; --no-bg:#FBEAE8;
+  --r4:4px; --r8:8px; --r12:12px; --r16:16px; --r28:28px;
+  --enter:cubic-bezier(.05,.7,.1,1); --exit:cubic-bezier(.3,0,.8,.15);
+  --fsm:1; --lh:1.6; --rail:16rem;
+  --i-check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E");
+  --i-lock:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zm-6 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm3.1-9H8.9V6a3.1 3.1 0 0 1 6.2 0z'/%3E%3C/svg%3E");
+  --i-tool:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 7h-4V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zM10 5h4v2h-4zm10 14H4v-5h6v2h4v-2h6zm0-7h-6v-1h-4v1H4V9h16z'/%3E%3C/svg%3E");
+  --i-info:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z'/%3E%3C/svg%3E");
+  --i-close:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z'/%3E%3C/svg%3E");
+  --i-ext:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14 3v2h3.6l-9.8 9.8 1.4 1.4L19 6.4V10h2V3zM19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2z'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{font-size:calc(clamp(16px, calc(9.5px + .5vw), 21px) * var(--fsm));scroll-padding-top:calc(var(--hh,60px) + 16px);scroll-padding-bottom:calc(var(--fh,90px) + 16px)}
+body{margin:0;font-family:Montserrat,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:var(--lh);font-size:1rem;overflow-x:clip}
+body.spacious{--lh:1.9;letter-spacing:.02em;word-spacing:.08em}
+h1,h2,h3,h4{line-height:1.2;margin:0;text-wrap:balance}
+h2{font-size:1.85rem;color:var(--primary);margin-bottom:.7rem}
+h2:focus{outline:none}
+h3{font-size:1.15rem;margin:1.4rem 0 .5rem}
+h4{font-size:1rem;margin:0 0 .4rem}
+p{margin:0 0 .85rem}
+ul,ol{padding-left:1.3rem;margin:0 0 .9rem}
+li{margin-bottom:.3rem}
+a{color:var(--primary)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:.75rem 1rem;z-index:100;border-radius:var(--r8)}
+.skip:focus{left:.5rem;top:.5rem}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+/* Radios and checkboxes drawn by the course, so they look the same in every browser and theme */
+input[type=radio],input[type=checkbox]{-webkit-appearance:none;appearance:none;margin:0;flex:0 0 auto;width:1.25rem;height:1.25rem;border:2px solid var(--outline-strong);background:#fff;display:inline-grid;place-content:center;cursor:pointer;vertical-align:middle}
+input[type=radio]{border-radius:50%}
+input[type=checkbox]{border-radius:4px}
+input[type=radio]::before{content:"";width:.6rem;height:.6rem;border-radius:50%;background:var(--primary);transform:scale(0)}
+input[type=checkbox]::before{content:"";width:.75rem;height:.75rem;background:#fff;clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0,43% 62%);transform:scale(0)}
+input[type=radio]:checked{border-color:var(--primary)}
+input[type=checkbox]:checked{background:var(--primary);border-color:var(--primary)}
+input[type=radio]:checked::before,input[type=checkbox]:checked::before{transform:scale(1)}
+input[type=radio]:focus-visible,input[type=checkbox]:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:50%}
+input[type=checkbox]:focus-visible{border-radius:4px}
+@media (forced-colors:active){input[type=radio],input[type=checkbox]{appearance:auto;-webkit-appearance:auto}}
+.small{font-size:.9rem}
+.muted{color:var(--muted)}
+.lead{font-size:1.12rem}
+.ico{display:inline-block;width:1.1em;height:1.1em;vertical-align:-.18em;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;flex:0 0 auto}
+.ico.check{--m:var(--i-check)} .ico.lock{--m:var(--i-lock)} .ico.tool{--m:var(--i-tool)} .ico.ext{--m:var(--i-ext);width:.9em;height:.9em;margin-left:.3em}
+
+/* ---------- Header ---------- */
+header.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--outline)}
+.top-row{display:flex;align-items:center;gap:1rem;padding:6px 16px}
+.top-row img{height:clamp(26px,1.75rem,34px);width:auto;display:block}
+.course-name{font-weight:600;font-size:.95rem;color:var(--muted);margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:1px solid var(--outline);padding-left:1rem}
+.course-name .tag{display:inline-block;margin-left:.5rem;font-size:.75rem;font-weight:700;color:var(--on-container);background:var(--container);border-radius:var(--r4);padding:.05rem .45rem;vertical-align:.1em}
+.progress-wrap{height:4px;background:var(--container)}
+.progress-bar{height:100%;width:0;background:var(--primary);transition:width .35s var(--enter)}
+
+/* ---------- Shell: page rail + content ---------- */
+.shell{display:grid;grid-template-columns:var(--rail) minmax(0,1fr)}
+@media (max-width:1199px){:root{--rail:14rem}}
+@media (max-width:839px){.shell{grid-template-columns:minmax(0,1fr)} .rail{display:none!important}}
+.rail{display:flex;flex-direction:column;justify-content:space-between;gap:1rem;position:sticky;top:var(--hh,60px);align-self:start;height:calc(100vh - var(--hh,60px) - var(--fh,90px));overflow:auto;background:var(--surface);border-right:1px solid var(--outline);padding:1rem .7rem 1.25rem}
+.route{list-style:none;margin:0;padding:0}
+.route .sec{font-weight:700;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--secondary);padding:.9rem .6rem .3rem;margin:0}
+.route .sec:first-child{padding-top:0}
+.route li{margin:0}
+.route button{position:relative;width:100%;text-align:left;font:inherit;font-size:.88rem;line-height:1.3;color:var(--ink);background:none;border:0;border-radius:var(--r12);min-height:44px;padding:.4rem .6rem .4rem 2.3rem;cursor:pointer;display:flex;align-items:center}
+.route button::before{content:"";position:absolute;left:1rem;top:-2px;bottom:-2px;width:3px;background:var(--divider)}
+.route li.first-of-sec button::before{top:50%}
+.route li.last-of-sec button::before{bottom:50%}
+.route li.first-of-sec.last-of-sec button::before{display:none}
+.route .pip{position:absolute;left:.55rem;top:50%;width:1.05rem;height:1.05rem;margin-top:-.525rem;border-radius:50%;background:var(--surface);border:3px solid var(--outline-strong);display:grid;place-items:center}
+.route button.visited .pip{background:var(--secondary);border-color:var(--secondary)}
+.route button.visited .pip::after{content:"";width:.7rem;height:.7rem;background:#fff;-webkit-mask:var(--i-check) center/contain no-repeat;mask:var(--i-check) center/contain no-repeat}
+.route button[aria-current="step"]{background:var(--container);color:var(--on-container);font-weight:700}
+.route button[aria-current="step"] .pip{background:var(--primary);border-color:var(--primary)}
+.route button[aria-current="step"] .pip::after{content:none}
+.route button.locked{color:var(--muted);cursor:not-allowed}
+.route button.locked .pip{border-color:var(--outline);background:var(--surface-2)}
+.route button.locked .pip::after{content:"";width:.62rem;height:.62rem;background:var(--outline-strong);-webkit-mask:var(--i-lock) center/contain no-repeat;mask:var(--i-lock) center/contain no-repeat}
+.route button:not(.locked):not([aria-current]):hover{box-shadow:inset 0 0 0 100vmax rgba(27,27,27,.08)}
+details.reading{border-top:1px solid var(--divider);padding-top:.6rem}
+details.reading summary{font-weight:700;font-size:.9rem;cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 .6rem;border-radius:var(--r12)}
+details.reading summary:hover{box-shadow:inset 0 0 0 100vmax rgba(27,27,27,.08)}
+.reading .inner{padding:.4rem .6rem 0;font-size:.88rem}
+.reading fieldset{border:0;margin:0 0 .6rem;padding:0}
+.reading legend{font-weight:700;margin-bottom:.2rem}
+.reading label{display:flex;align-items:center;gap:.5rem;min-height:36px;cursor:pointer}
+.reading input{width:1.1rem;height:1.1rem;accent-color:var(--primary)}
+
+main{outline:none;min-height:calc(100vh - var(--hh,60px) - var(--fh,90px))}
+.screen{max-width:60rem;margin:0 auto;padding:clamp(1.25rem,2.5vw,2.5rem) clamp(1rem,3vw,3rem) 2.5rem}
+
+.eyebrow{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--on-container);background:var(--container);padding:.25rem .7rem;border-radius:999px;margin-bottom:.7rem}
+
+/* ---------- Footer pager ---------- */
+footer{position:sticky;bottom:0;z-index:15;background:var(--surface);border-top:1px solid var(--outline);box-shadow:0 -2px 10px rgba(27,27,27,.06)}
+.pager{display:flex;flex-direction:column;align-items:center;gap:.25rem;padding:.4rem 16px .55rem}
+.pager-info{display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem .9rem;font-size:.88rem;min-height:1.4em;text-align:center}
+.count{color:var(--muted);font-weight:700}
+.gate{color:var(--muted)}
+.gate.warn{color:var(--no);font-weight:700}
+.gate.ok{color:var(--ok);font-weight:700}
+.review{font-size:.8rem;font-weight:700;color:var(--on-container);background:var(--container);border-radius:var(--r4);padding:.05rem .5rem}
+.pager-btns{display:flex;gap:.75rem}
+
+/* ---------- Buttons ---------- */
+.btn{font:inherit;font-weight:700;font-size:.95rem;min-height:48px;padding:0 1.4rem;border-radius:999px;border:1px solid transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:var(--primary);color:var(--on-primary);text-decoration:none}
+.btn:hover{box-shadow:inset 0 0 0 100vmax rgba(255,255,255,.08)}
+.btn:active{box-shadow:inset 0 0 0 100vmax rgba(255,255,255,.10)}
+.btn.secondary{background:var(--surface);color:var(--primary);border-color:var(--outline-strong)}
+.btn.secondary:hover{box-shadow:inset 0 0 0 100vmax rgba(162,45,34,.08)}
+.btn.tonal{background:var(--container);color:var(--on-container);border-radius:var(--r12)}
+.btn.tonal:hover{box-shadow:inset 0 0 0 100vmax rgba(63,74,40,.08)}
+.btn.text{background:none;color:var(--primary);padding:0 .8rem}
+.btn.text:hover{box-shadow:inset 0 0 0 100vmax rgba(162,45,34,.08)}
+.btn:disabled{opacity:.38;cursor:not-allowed;box-shadow:none}
+.btn.locked{background:#E3DCD0;color:#4A4538;border-color:var(--outline-strong)}
+.btn.locked::after{content:"";width:1em;height:1em;background:currentColor;-webkit-mask:var(--i-lock) center/contain no-repeat;mask:var(--i-lock) center/contain no-repeat}
+.btn-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.8rem 0}
+
+/* ---------- Content blocks ---------- */
+.panel{background:var(--surface);border:1px solid var(--outline);border-radius:var(--r16);padding:1.1rem 1.25rem;margin-bottom:1rem}
+.panel.tint{background:var(--surface-2)}
+.callout{background:var(--container);color:var(--on-container);border:1px solid var(--outline);border-left:5px solid var(--secondary);border-radius:var(--r12);padding:.85rem 1.1rem;margin:1rem 0}
+.callout strong{display:block;margin-bottom:.2rem}
+.callout.red{background:var(--no-bg);color:var(--no);border-left-color:var(--primary)}
+.grid{display:grid;gap:1rem}
+@media (min-width:840px){.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:repeat(3,1fr)}.grid.four{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1200px){.grid.four{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--surface);border:1px solid var(--outline);border-radius:var(--r12);padding:.9rem 1rem}
+.card h3,.card h4{margin-top:0}
+.split{display:grid;gap:1.25rem;align-items:start}
+@media (min-width:1200px){.split{grid-template-columns:minmax(0,5fr) minmax(0,6fr)} .split .stick{position:sticky;top:calc(var(--hh,60px) + 1rem)}}
+@media (min-width:1200px){.split.split-wide{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}}
+
+.hero{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;border-radius:var(--r16);padding:1.75rem 2rem;margin-bottom:1.25rem}
+.hero h2{color:#fff;font-size:2.1rem}
+
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
+.chip{background:rgba(255,255,255,.18);border-radius:999px;padding:.2rem .8rem;font-size:.85rem;font-weight:600}
+.pcs{display:grid;gap:.75rem;margin:1rem 0}
+@media (min-width:840px){.pcs{grid-template-columns:repeat(3,1fr)}}
+.pcs .card b{display:block;color:var(--primary);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.25rem}
+/* Defined terms: a soft highlight in the surrounding text color (readable on any background) with a small info icon.
+   The definition opens as a card that points at its word. */
+.term{font:inherit;font-weight:600;color:inherit;background:color-mix(in srgb,currentColor 9%,transparent);border:0;border-radius:var(--r8);padding:.02em .3em .02em .35em;cursor:pointer;display:inline;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background .15s}
+.term::after{content:"";display:inline-block;width:.85em;height:.85em;margin-left:.22em;vertical-align:-.08em;background:currentColor;opacity:.75;-webkit-mask:var(--i-info) center/contain no-repeat;mask:var(--i-info) center/contain no-repeat}
+.term:hover{background:color-mix(in srgb,currentColor 16%,transparent)}
+.term[aria-expanded="true"]{background:color-mix(in srgb,currentColor 20%,transparent)}
+/* On light surfaces, use the brand sage tint instead of gray (text stays the surrounding color) */
+main .term{background:color-mix(in srgb,var(--sage) 50%,transparent)}
+main .term:hover{background:color-mix(in srgb,var(--sage) 80%,transparent)}
+main .term[aria-expanded="true"]{background:var(--sage)}
+main .hero .term{background:color-mix(in srgb,currentColor 14%,transparent)}
+main .hero .term:hover{background:color-mix(in srgb,currentColor 22%,transparent)}
+main .hero .term[aria-expanded="true"]{background:color-mix(in srgb,currentColor 28%,transparent)}
+.term:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.term-wrap{position:relative}
+.tip{position:absolute;left:0;top:calc(100% + 12px);z-index:30;width:min(21rem,72vw);display:block;background:var(--surface);color:var(--ink);border:1px solid var(--outline);border-radius:var(--r16);box-shadow:0 10px 28px rgba(27,27,27,.22),0 2px 6px rgba(27,27,27,.12);font-size:.92rem;line-height:1.5;font-weight:400;text-align:left;white-space:normal;letter-spacing:normal;text-transform:none;transform-origin:var(--caret,1.5rem) -8px;animation:tipIn .22s var(--enter)}
+.tip::before{content:"";position:absolute;top:-8px;left:calc(var(--caret,1.5rem) - 8px);width:14px;height:14px;background:var(--container);border-left:1px solid var(--outline);border-top:1px solid var(--outline);transform:rotate(45deg);border-radius:3px 0 0 0}
+.tip[hidden]{display:none}
+.tip-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;background:var(--container);color:var(--on-container);border-radius:var(--r16) var(--r16) 0 0;padding:.3rem .3rem .3rem 1rem;border-bottom:1px solid var(--divider)}
+.tip-head b{font-size:1rem;font-weight:700;position:relative}
+.tip-x{flex:0 0 auto;width:44px;height:44px;border:0;border-radius:var(--r12);background:none;color:var(--on-container);cursor:pointer;display:grid;place-items:center}
+.tip-x::before{content:"";width:1.1rem;height:1.1rem;background:currentColor;-webkit-mask:var(--i-close) center/contain no-repeat;mask:var(--i-close) center/contain no-repeat}
+.tip-x:hover{background:rgba(63,74,40,.08)} .tip-x:active{background:rgba(63,74,40,.10)}
+.tip-x:focus-visible{outline:3px solid var(--primary);outline-offset:-3px}
+.tip-body{display:block;padding:.75rem 1rem .9rem}
+.tip .aka{display:block;color:var(--muted);font-size:.86rem;font-style:italic;margin-bottom:.35rem}
+@keyframes tipIn{from{opacity:0;transform:scale(.96) translateY(-4px)}to{opacity:1;transform:none}}
+details.refresher{background:var(--surface);border:1px solid var(--outline);border-radius:var(--r12);margin:.75rem 0}
+details.refresher>summary{min-height:48px;display:flex;align-items:center;gap:.5rem;padding:0 1rem;font-weight:700;color:var(--on-container);background:var(--container);border-radius:var(--r12);cursor:pointer}
+details.refresher[open]>summary{border-radius:var(--r12) var(--r12) 0 0}
+details.refresher>summary:hover{box-shadow:inset 0 0 0 100vmax rgba(63,74,40,.08)}
+details.refresher>summary:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+details.refresher .tool{padding:.5rem 1rem 1rem}
+table{border-collapse:collapse;width:100%;background:var(--surface);font-size:.95rem}
+th,td{border:1px solid var(--divider);padding:.55rem .7rem;text-align:left;vertical-align:top}
+thead th{background:var(--container);color:var(--on-container)}
+caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+
+/* ---------- Member voice ---------- */
+.member{background:var(--surface);border:1px solid var(--outline);border-radius:var(--r16);padding:1rem 1.15rem}
+.member .flag{display:inline-block;font-size:.72rem;font-weight:700;color:var(--muted);border:1px solid var(--outline);border-radius:var(--r4);padding:0 .4rem;margin-bottom:.5rem}
+.member h3{margin:0 0 .3rem;font-size:1.05rem}
+.who{list-style:none;padding:0;margin:.3rem 0 .8rem;font-size:.92rem}
+.who li{padding:.2rem 0;border-bottom:1px dashed var(--divider)}
+.who li:last-child{border-bottom:0}
+.says{display:flex;flex-direction:column;gap:.5rem;margin:0;padding:0;list-style:none}
+.bub{position:relative;background:var(--surface-2);border:1px solid var(--outline);border-radius:4px var(--r16) var(--r16) var(--r16);padding:.5rem .8rem;margin:0;max-width:44rem}
+.bub .spk{display:block;font-size:.75rem;font-weight:700;color:var(--secondary);margin-bottom:.1rem}
+.bub.mine{align-self:flex-end;background:var(--container);color:var(--on-container);border-color:transparent;border-radius:var(--r16) 4px var(--r16) var(--r16)}
+.bub.mine .spk{color:var(--on-container)}
+.bub.new{animation:pop .35s var(--enter)}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.scene{background:var(--surface-2);border-left:4px solid var(--gold);border-radius:0 var(--r12) var(--r12) 0;padding:.75rem 1rem;margin:0 0 1rem}
+.scene p:last-child{margin:0}
+.when{display:inline-block;font-weight:700;font-size:.8rem;color:var(--on-container);background:var(--container);border-radius:var(--r4);padding:.05rem .5rem;margin-bottom:.4rem}
+
+/* ---------- Choices and feedback ---------- */
+fieldset.q{border:0;margin:0;padding:0}
+fieldset.q legend{font-weight:700;font-size:1.05rem;margin-bottom:.6rem;padding:0}
+.opt{display:flex;gap:.7rem;align-items:flex-start;border:1px solid var(--outline-strong);border-radius:var(--r12);padding:.65rem .85rem;margin-bottom:.5rem;cursor:pointer;background:var(--surface);min-height:48px}
+.opt:hover{box-shadow:inset 0 0 0 100vmax rgba(162,45,34,.08)}
+.opt input{margin-top:.25rem;width:1.15rem;height:1.15rem;accent-color:var(--primary);flex:0 0 auto}
+.opt.sel{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary)}
+.opt.is-right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.is-wrong{border-color:var(--no);background:var(--no-bg)}
+.letter{font-weight:700;margin-right:.2rem}
+.fb{display:none;border-radius:var(--r12);padding:.8rem 1rem;margin-top:.6rem}
+.fb.show{display:block}
+.fb:focus{outline:3px solid var(--ink);outline-offset:2px}
+.fb.right{background:var(--ok-bg);color:var(--ok)}
+.fb.wrong{background:var(--no-bg);color:var(--no)}
+.fb.neutral{background:var(--surface-2);color:var(--ink);border:1px solid var(--outline)}
+.fb-title{font-weight:700;margin-bottom:.25rem}
+.fb p:last-child{margin-bottom:0}
+.fb details{margin-top:.4rem}
+.fb summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.conseq{display:flex;gap:.6rem;align-items:flex-start;border-radius:var(--r12);padding:.7rem .9rem;margin-top:.6rem;font-weight:600}
+.conseq.good{background:var(--ok-bg);color:var(--ok)}
+.conseq.bad{background:#FFF4DE;color:#5C4300}
+.conseq .tag{flex:0 0 auto;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid currentColor;border-radius:var(--r4);padding:0 .35rem;margin-top:.15rem}
+
+/* Sort rows */
+.sort-row{border:1px solid var(--outline);border-radius:var(--r12);padding:.7rem .9rem;margin-bottom:.6rem;background:var(--surface)}
+.sort-row .stmt{margin:0 0 .4rem;font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--outline-strong);border-radius:999px;overflow:hidden}
+.seg button{font:inherit;font-weight:700;font-size:.9rem;min-height:44px;padding:0 1rem;border:0;background:var(--surface);color:var(--ink);cursor:pointer}
+.seg button+button{border-left:1px solid var(--outline-strong)}
+.seg button:hover{box-shadow:inset 0 0 0 100vmax rgba(27,27,27,.08)}
+.seg button[aria-pressed="true"]{background:var(--secondary);color:#fff}
+.mini{display:none;margin-top:.5rem;padding:.5rem .7rem;border-radius:var(--r8);font-size:.92rem}
+.mini.show{display:block}
+.mini.right{background:var(--ok-bg);color:var(--ok)}
+.mini.wrong{background:var(--no-bg);color:var(--no)}
+
+/* Role matrix */
+.matrix{width:100%;table-layout:fixed}
+.matrix th:first-child{width:22%}
+.matrix thead th{font-size:.85rem;padding:.55rem .35rem;line-height:1.25;vertical-align:bottom;text-align:center}
+.matrix thead th:first-child{text-align:left}
+.matrix td{text-align:center;vertical-align:middle;padding:0}
+.matrix td label{display:flex;align-items:center;justify-content:center;min-height:48px;cursor:pointer}
+.matrix td label:hover{box-shadow:inset 0 0 0 100vmax rgba(162,45,34,.08)}
+.matrix input{width:1.25rem;height:1.25rem;accent-color:var(--primary)}
+.matrix td.right{background:var(--ok-bg)} .matrix td.wrong{background:var(--no-bg)}
+.roles4{display:grid;gap:.6rem;margin:.8rem 0}
+@media (min-width:840px){.roles4{grid-template-columns:repeat(4,1fr)}}
+.roles4 .card b{display:block;color:var(--primary)}
+.roles4 .card span{display:block;font-size:.88rem;color:var(--muted);margin-top:.2rem}
+
+/* Change timeline (animated) */
+.stack{display:grid;gap:.6rem;margin:1rem 0}
+@media (min-width:840px){.stack{grid-template-columns:repeat(4,1fr)}}
+.docx{position:relative;border:2px solid var(--outline-strong);border-radius:var(--r8);background:var(--surface);padding:.7rem .8rem;min-height:8.5rem;transition:opacity .4s var(--enter),transform .4s var(--enter),border-color .3s,background .3s}
+.docx .yr{font-weight:700;color:var(--secondary);font-size:.85rem}
+.docx b{display:block;margin:.15rem 0}
+.docx .what{font-size:.88rem}
+.docx label{display:flex;gap:.5rem;align-items:center;margin-top:.5rem;font-size:.88rem;font-weight:600;min-height:44px;cursor:pointer}
+.docx input{width:1.15rem;height:1.15rem;accent-color:var(--primary)}
+.docx.replaced{transform:scale(.97);border-style:dashed;border-color:var(--outline-strong);background:var(--surface-2);color:var(--muted)}
+.docx.replaced b{text-decoration:line-through;text-decoration-thickness:2px}
+.docx.current{border-color:var(--ok);background:var(--ok-bg)}
+.docx .stamp{position:absolute;right:.5rem;top:.5rem;font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:var(--r4);padding:0 .35rem}
+.docx.replaced .stamp{border:1px solid var(--muted);color:var(--muted)}
+.docx.current .stamp{border:1px solid var(--ok);color:var(--ok)}
+.play-status{font-weight:600;min-height:1.6em}
+
+/* ---------- CoT key facts (demo, spot, levels) ---------- */
+.cot{background:var(--surface);border:2px solid var(--secondary);border-radius:var(--r12);overflow:hidden}
+.cot-head{background:var(--secondary);color:#fff;font-weight:700;padding:.55rem .9rem;display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap}
+.cot-head small{font-weight:600;opacity:.9}
+.cot-row{display:grid;grid-template-columns:minmax(9rem,2fr) 3fr;gap:.6rem;padding:.55rem .9rem;border-top:1px solid var(--divider);align-items:start}
+.cot-row:first-of-type{border-top:0}
+.cot-row .lbl{font-weight:700;font-size:.88rem}
+.cot-row .val{font-size:.95rem}
+.cot-row .val.empty{color:var(--muted);font-style:italic}
+.cot-row.fill{animation:fill 1.2s var(--enter)}
+@keyframes fill{0%{background:#FFF1B8}100%{background:transparent}}
+.cot-row.spot{grid-template-columns:auto minmax(9rem,2fr) 3fr;align-items:center}
+.cot-row.spot input{width:1.25rem;height:1.25rem;accent-color:var(--primary)}
+.cot-row .rfb{grid-column:1/-1;display:none;font-size:.9rem;border-radius:var(--r8);padding:.4rem .6rem}
+.cot-row .rfb.show{display:block}
+.cot-row .rfb.right{background:var(--ok-bg);color:var(--ok)}
+.cot-row .rfb.wrong{background:var(--no-bg);color:var(--no)}
+
+/* Demo player */
+.demo{display:grid;gap:1.25rem;align-items:start}
+@media (min-width:1200px){.demo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.chat{background:var(--surface);border:1px solid var(--outline);border-radius:var(--r16);padding:1rem;min-height:18rem;display:flex;flex-direction:column;gap:.5rem}
+.think{background:var(--ink);color:#fff;border-radius:var(--r12);padding:.75rem 1rem;margin-top:.8rem}
+.think b{display:block;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--sage);margin-bottom:.15rem}
+.player{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.75rem 0}
+.player .pos{font-weight:700;color:var(--muted);margin-left:.25rem}
+
+/* ---------- Practice levels ---------- */
+.levels{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1rem;padding:0;list-style:none}
+.levels li{margin:0;font-size:.8rem;font-weight:700;border-radius:999px;padding:.2rem .7rem;border:1px solid var(--outline-strong);color:var(--muted);background:var(--surface)}
+.levels li.done{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.levels li.now{background:var(--primary);border-color:var(--primary);color:#fff}
+.tour{background:var(--ink);color:#fff;border-radius:var(--r16);padding:.9rem 1.1rem;margin-bottom:1rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;box-shadow:0 6px 20px rgba(27,27,27,.2)}
+.tour .tt{flex:1 1 24rem}
+.tour .tt b{display:block;margin-bottom:.1rem}
+.tour p{margin:0}
+.tour .step{font-size:.85rem;color:#D9D9D9;white-space:nowrap}
+.tour .btn{background:var(--sage);color:var(--ink)}
+.tour .btn.secondary{background:transparent;color:#fff;border-color:#9A9A9A}
+.spot-on{outline:4px solid var(--gold);outline-offset:4px;border-radius:var(--r16)}
+.form .field{padding:.7rem .9rem;border-top:1px solid var(--divider)}
+.form .field:first-of-type{border-top:0}
+.form .field>.fl{display:block;font-weight:700;font-size:.92rem;margin-bottom:.35rem}
+.form .field .fl small{font-weight:500;color:var(--muted)}
+.form .opts{display:flex;flex-wrap:wrap;gap:.4rem}
+.form .pick{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--outline-strong);border-radius:var(--r8);padding:.3rem .7rem;min-height:44px;cursor:pointer;background:var(--surface);font-size:.92rem}
+.form .pick:hover{box-shadow:inset 0 0 0 100vmax rgba(162,45,34,.08)}
+.form .pick input{width:1.1rem;height:1.1rem;accent-color:var(--primary)}
+.form .pick:has(input:checked){border-color:var(--primary);background:#FBF0EE;box-shadow:0 0 0 1px var(--primary)}
+.form .field.right{background:var(--ok-bg)}
+.form .field.wrong{background:var(--no-bg)}
+.form .ffb{display:none;font-size:.9rem;margin-top:.4rem}
+.form .ffb.show{display:block}
+.form .field.right .ffb{color:var(--ok)}
+.form .field.wrong .ffb{color:var(--no)}
+.readout{display:flex;align-items:center;gap:.75rem;padding:.55rem .9rem;background:var(--surface-2);border-top:1px solid var(--divider);font-size:.9rem;font-weight:600}
+.meter{flex:1;height:8px;background:var(--divider);box-shadow:inset 0 0 0 1px var(--outline);border-radius:999px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--secondary);width:0;transition:width .3s var(--enter)}
+.helpers{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+.hint{display:none;background:#FFF8E1;color:#4A3B00;border:1px solid #C9AE55;border-left:5px solid #8A6D00;border-radius:var(--r12);padding:.7rem .9rem;margin-top:.6rem}
+.hint.show{display:block}
+.hint b{display:block}
+.solution{display:none;background:var(--surface);border:2px dashed var(--secondary);border-radius:var(--r12);padding:.8rem 1rem;margin-top:.75rem}
+.solution.show{display:block}
+.solution ol{margin-bottom:0}
+.decision{margin-top:1.25rem}
+.score{display:flex;flex-wrap:wrap;gap:1rem;margin:1rem 0}
+.stat{background:var(--container);color:var(--on-container);border:1px solid var(--outline);border-radius:var(--r12);padding:.75rem 1rem;min-width:12rem}
+.stat .num{display:block;font-size:1.6rem;font-weight:700}
+
+/* Job aid, resources */
+.jobaid{background:var(--surface);border:2px solid var(--secondary);border-radius:var(--r12);padding:1rem 1.25rem}
+.jobaid h3{margin-top:0;color:var(--secondary)}
+.jobaid ol li{margin-bottom:.45rem}
+.resources{list-style:none;padding:0}
+.resources a{display:block;border:1px solid var(--outline);border-radius:var(--r12);padding:.75rem 1rem;margin-bottom:.6rem;text-decoration:none;color:var(--ink);background:var(--surface)}
+.resources a:hover{box-shadow:inset 0 0 0 100vmax rgba(162,45,34,.06);border-color:var(--primary)}
+.r-title{display:block;font-weight:700;color:var(--primary)}
+.r-meta{display:flex;gap:.6rem;font-size:.85rem;color:var(--muted);margin:.15rem 0}
+.r-desc{display:block;font-size:.92rem}
+textarea{font:inherit;width:100%;min-height:5.5rem;border:1px solid var(--outline-strong);border-radius:var(--r8);padding:.6rem .75rem}
+#copy-fallback{min-height:12rem;margin-top:.5rem;font-size:.9rem}
+textarea:focus{outline:3px solid var(--ink);outline-offset:1px}
+.objectives li{margin-bottom:.45rem}
+.flow{list-style:none;padding:0;display:grid;gap:.5rem;counter-reset:f}
+@media (min-width:1200px){.flow{grid-template-columns:repeat(5,1fr)}}
+.flow li{counter-increment:f;background:var(--surface);border:1px solid var(--outline);border-radius:var(--r12);padding:.6rem .75rem;font-size:.9rem;margin:0}
+.flow li::before{content:counter(f);display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--divider);font-weight:700;font-size:.8rem;margin-right:.4rem}
+.flow li.you{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary)}
+.flow li.you::before{background:var(--primary);color:#fff}
+
+/* ---------- Refresher content ---------- */
+.tool{font-size:.95rem}
+.tool h3{font-size:1.02rem;margin:1rem 0 .35rem}
+.tool h3:first-child{margin-top:0}
+.tool .note{background:var(--container);color:var(--on-container);border-radius:var(--r12);padding:.6rem .8rem;font-size:.92rem}
+.tool table{font-size:.88rem}
+
+body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Visit chips on "Who can sign today?" */
+#m-chips li{border:0;padding:0;background:none}
+.levels .chipbtn{font:inherit;font-weight:700;font-size:.88rem;min-height:44px;min-width:4.5rem;padding:0 1rem;border-radius:999px;border:1px solid var(--outline-strong);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:.35rem}
+.levels .chipbtn:hover:not(:disabled){box-shadow:inset 0 0 0 100vmax rgba(27,27,27,.08)}
+.levels .chipbtn:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.levels .chipbtn.done{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.levels .chipbtn.done::before{content:"";width:1em;height:1em;background:currentColor;-webkit-mask:var(--i-check) center/contain no-repeat;mask:var(--i-check) center/contain no-repeat}
+.levels .chipbtn[aria-current="step"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.levels .chipbtn:disabled{background:var(--surface-2);color:#5E5A52;border-style:dashed;cursor:not-allowed}
+.moment .member h3{margin-bottom:.4rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to course content</a>
+
+<header class="top">
+  <div class="top-row">
+    <img src="data:image/png;base64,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" alt="HawaiiUSA Federal Credit Union">
+    <h1 class="course-name">Trust Account Opening</h1>
+  </div>
+  <div class="progress-wrap" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><div class="progress-bar" id="progress-bar"></div></div>
+</header>
+
+<div class="shell">
+  <aside class="rail" aria-label="Course pages and reading options">
+    <nav aria-label="Course pages"><ul class="route" id="rail"></ul></nav>
+    <details class="reading">
+      <summary>Reading options</summary>
+      <div class="inner">
+        <fieldset><legend>Text size</legend>
+          <label><input type="radio" name="fs" value="100"> Standard</label>
+          <label><input type="radio" name="fs" value="112.5"> Large</label>
+          <label><input type="radio" name="fs" value="125"> Larger</label>
+        </fieldset>
+        <fieldset><legend>Comfort</legend>
+          <label><input type="checkbox" id="opt-spacing"> Extra spacing</label>
+          <label><input type="checkbox" id="opt-motion"> Reduce motion</label>
+        </fieldset>
+        <button class="btn text" type="button" id="btn-reset">Start over</button>
+        <p class="small muted" style="margin:.4rem 0 0">Your progress saves in this browser.</p>
+      </div>
+    </details>
+  </aside>
+  <main id="main" tabindex="-1"><div class="screen" id="screen"></div></main>
+</div>
+
+<footer>
+  <nav class="pager" aria-label="Course navigation">
+    <div class="pager-info">
+      <span class="count" id="count" aria-live="polite"></span>
+      <span id="gate" class="gate" role="status" aria-live="assertive"></span>
+      <span id="review" class="review" hidden></span>
+    </div>
+    <div class="pager-btns">
+      <button class="btn secondary" id="btn-back" type="button" aria-label="Back to the previous page"><span aria-hidden="true">←</span> Back</button>
+      <button class="btn" id="btn-next" type="button" aria-describedby="gate">Next <span aria-hidden="true">→</span></button>
+    </div>
+  </nav>
+</footer>
+
+<script>
+(function(){
+"use strict";
+
+/* Activity locks run only in gold builds. In prototype, alpha and beta builds every page is open for review.
+   Set BUILD_STAGE to "gold" for the final review and every LMS export. ?locks=on forces locks for testing. */
+const BUILD_STAGE="gold";
+const LOCKS=BUILD_STAGE==="gold"||/[?&]locks=on/.test(location.search);
+
+/* ---------------- Words (glossary) ---------------- */
+const WORDS={
+  trust:{term:"Trust",def:"A legal arrangement where the settlor puts assets into the trust, a trustee manages them, and beneficiaries benefit from them, all by the rules written in the trust document."},
+  settlor:{term:"Settlor",aka:"Also called the trustor or grantor. Same role, different names.",def:"The person who creates the trust and puts assets into it. In a revocable trust, the settlor keeps the power to change or cancel it."},
+  trustee:{term:"Trustee",def:"The person (or people) who manage the trust's assets and act for the trust. The currently acting trustee signs on trust accounts."},
+  cotrustee:{term:"Co-trustees",def:"Two or more trustees serving at the same time. The trust says whether any one of them may act alone or whether they must act together."},
+  successor:{term:"Successor trustee",def:"The person named to take over as trustee if the current trustee dies, resigns, or can no longer serve. Until then, the successor trustee has no authority to act."},
+  beneficiary:{term:"Beneficiary",def:"The person or people the trust benefits. Being a beneficiary doesn't give someone authority to sign or act for the trust."},
+  revocable:{term:"Revocable trust",aka:"Often called a living trust.",def:"A trust the settlor can change (amend), rewrite (restate), or cancel (revoke) during their lifetime. Once no settlor is living, no one can change it, so it's irrevocable."},
+  irrevocable:{term:"Irrevocable trust",def:"A trust the settlor generally can't change or cancel on their own. The settlor usually isn't the trustee, and the trust has its own tax ID (EIN)."},
+  amendment:{term:"Amendment",def:"A separate document that changes specific parts of a trust. Everything it doesn't mention stays the same."},
+  restatement:{term:"Restatement",def:"A new document that rewrites the whole trust and replaces all earlier terms, including earlier amendments. It usually keeps the trust's original name and date."},
+  cot:{term:"Certification of Trust (CoT)",def:"A short document, completed and signed by the trustee, that confirms the key facts about a trust (that it exists, who the trustees are, and what they can do), so the member doesn't have to hand over the whole trust. HawaiiUSA's CoT applies only to deposit accounts, not to loans secured by real property."},
+  ein:{term:"EIN",def:"Employer Identification Number, a tax ID the IRS issues. Irrevocable trusts use their own EIN. A revocable trust often uses the settlor's Social Security number while the settlor is alive."},
+  pod:{term:"POD (payable on death)",def:"A beneficiary designation on a deposit account. The POD beneficiary receives the funds after the owner dies but has no access while the owner is alive."}
+};
+function t(key,label){ return `<button type="button" class="term" data-term="${key}">${label}</button>`; }
+
+const WHO_TO_SHORT=`<b>Who to go to:</b> RSS for New Accounts questions · Deposit Servicing for CoT questions · a qualified NMLS loan officer for loans.`;
+const WHO_TO=`<b>Who to go to:</b> RSS for New Accounts questions · Deposit Servicing for CoT questions · a qualified NMLS loan officer for loans. HawaiiUSA's CoT covers deposit accounts only, not loans secured by real property, such as home equity loans.`;
+
+/* ---------------- The Akanas (fictional) ---------------- */
+const P={
+  daniel:"Daniel K. Akana", leilani:"Leilani M. Akana", noelani:"Noelani Akana-Ruiz", makoa:"Makoa Akana", kids:"Kaimana and Lehua Ruiz"
+};
+const WHO_FAMILY=[
+  `<b>${P.daniel}</b> and <b>${P.leilani}</b>, a married couple`,
+  `<b>${P.noelani}</b>, their daughter`,
+  `<b>${P.makoa}</b>, their son`
+];
+function memberPanel(o){
+  return `<div class="member" id="${o.id||""}" role="region" aria-label="${o.label||"What the member tells you"}" tabindex="0">
+  <span class="flag">Training example · fictional</span>
+  ${o.when?`<div><span class="when">${o.when}</span></div>`:""}
+  ${o.scene?`<div class="scene">${o.scene}</div>`:""}
+  <h3>Who's who</h3><ul class="who">${o.who.map(w=>`<li>${w}</li>`).join("")}</ul>
+  <h3>In their words</h3><ul class="says">${o.says.map(([s,x])=>`<li class="bub"><span class="spk">${s}</span>${x}</li>`).join("")}</ul></div>`;
+}
+
+/* ---------------- Questions (decisions with consequences) ---------------- */
+// Each option: t = text, fb = why, c = correct, cq = consequence shown with the feedback
+const Q={
+  pod:{stem:"Auntie Rose has a savings account with her nephew Kai as POD beneficiary. Kai comes to your desk with his ID and asks to withdraw $500. Rose is alive and well. What do you do?",options:[
+    {t:"Explain that Kai has no access while Rose is alive. Only Rose can withdraw.",c:true,fb:"Exactly. Being named to receive something later doesn't give Kai any control today. Keep this idea handy: trust beneficiaries work the same way.",cq:"Rose's money stays safe, and Kai knows why."},
+    {t:"Let him withdraw, since his ID matches the name on the POD designation and he's Rose's nephew.",fb:"ID proves who Kai is, but it doesn't give him authority. A POD beneficiary has no access while the owner is alive.",cq:"Rose's money leaves her account without her say. That's a loss the credit union may have to make good."},
+    {t:"Call Rose, and let Kai withdraw if she doesn't object.",fb:"A phone call doesn't change who owns the account. Only Rose can withdraw. If she wants Kai to have access, she can come in and set that up.",cq:"You'd be giving a non-owner access on the strength of a phone call."},
+    {t:"Add Kai as a joint owner today so he can make the withdrawal next time he comes in.",fb:"Only Rose can decide to add an owner, and she isn't here. Being a POD beneficiary gives Kai nothing to sign today."}
+  ]},
+  scope:{stem:"A member who just opened a trust savings account asks, \"Can I use this same Certification of Trust for the home equity loan I'm applying for?\" What do you tell them?",options:[
+    {t:"\"Yes. Once it's on file, the CoT covers every account and loan the trust has with us, including home equity.\"",fb:"HawaiiUSA's CoT is for deposit accounts only. A home equity loan is secured by real property, so the CoT doesn't apply.",cq:"The loan file would be missing what it needs, and the member would hit a delay later."},
+    {t:"\"Yes, as long as the trustee signs a fresh copy of the CoT for the loan file at closing.\"",fb:"A new signature doesn't change what the form covers. It still applies only to deposit accounts."},
+    {t:"\"Yes, if the loan is in the trust's name and not yours personally.\"",fb:"Whose name is on the loan doesn't matter here. HawaiiUSA's CoT doesn't apply to loans secured by real property."},
+    {t:"\"No, it covers deposit accounts only. I'll connect you with a qualified NMLS loan officer.\"",c:true,fb:"Right. A home equity loan is secured by real property, so the CoT doesn't carry over. A qualified NMLS loan officer can explain what that process needs.",cq:"The member gets to the right person on the first try."}
+  ]},
+  advice:{stem:"While you open a trust account, Leilani Akana asks, \"Our friend made her trust irrevocable for tax reasons. Should we do that too?\" What do you say?",options:[
+    {t:"\"Irrevocable is usually the safer choice for taxes, so it's probably worth doing.\"",fb:"That's advice about how to set up their trust, and it isn't yours to give. The right answer depends on their situation."},
+    {t:"\"Your attorney is the right person to ask. I can explain the terms, though.\"",c:true,fb:"Right. Explaining the terms is part of your job. Recommending how a member should set up or change their trust is legal advice, so it goes to their attorney.",cq:"Leilani gets a clear answer about where to go, and HawaiiUSA stays out of legal advice."},
+    {t:"\"Most of our members keep their trusts revocable, so I'd leave yours the way it is.\"",fb:"What other members do is still a recommendation. How to set up a trust is a question for the member's attorney."},
+    {t:"\"Let me check with Deposit Servicing and call you back with an answer.\"",fb:"Deposit Servicing helps with trust account questions, not with how a member should set up their trust. That's for the member's attorney.",cq:"Leilani waits for a call that can't answer her question."}
+  ]}
+};
+
+/* ---------------- Sort: revocable or irrevocable ---------------- */
+const SORT=[
+  {s:"\"My parents set up our trust so they can change it or cancel it anytime.\"",a:0,fb:"Revocable. The settlors kept the power to change or cancel it."},
+  {s:"\"Our trust says it can't be changed or cancelled, not even by me.\"",a:1,fb:"Irrevocable. The settlor gave up the power to change it."},
+  {s:"\"It's Mom's revocable living trust. She was the only settlor, and she passed away last year.\"",a:1,fb:"Irrevocable now. With no settlor living, no one can change it anymore, whatever its name says."}
+];
+
+/* ---------------- Roles matrix (the Akanas) ---------------- */
+const MX_COLS=["Settlor","Trustee today","Successor trustee","Beneficiary"];
+const MX_ROWS=[
+  {k:"daniel",n:P.daniel,a:[1,1,0,1],fb:"Daniel created the trust with Leilani, serves as trustee, and benefits from it while he's alive."},
+  {k:"leilani",n:P.leilani,a:[1,1,0,1],fb:"Leilani wears the same three hats as Daniel."},
+  {k:"noelani",n:P.noelani,a:[0,0,1,1],fb:"Noelani is next in line as trustee and a future beneficiary. She has no authority today."},
+  {k:"makoa",n:P.makoa,a:[0,0,0,1],fb:"Makoa is a future beneficiary only."}
+];
+const AKANA_SAYS=[
+  ["Leilani","Our trust is The Akana Family Trust, dated March 3, 2018."],
+  ["Daniel","We created it together. The trust calls us the trustors."],
+  ["Leilani","We're both trustees, and the trust says either of us can act alone."],
+  ["Daniel","While we're alive, the trust is for our own benefit."],
+  ["Leilani","If we both die or can't serve, Noelani takes over as successor trustee."],
+  ["Daniel","After we're both gone, everything goes to Noelani and Makoa in equal shares."],
+  ["Leilani","We can change or cancel the trust anytime."]
+];
+
+/* ---------------- Change timeline (the Akanas' documents) ---------------- */
+const STACK=[
+  {y:"2018",n:"Original trust",w:"Daniel and Leilani are trustees. Either may act alone.",cur:false},
+  {y:"2020",n:"Amendment",w:"The trustees must act together.",cur:false},
+  {y:"2023",n:"Restatement",w:"Rewrites the whole trust. Either trustee may act alone again.",cur:true},
+  {y:"2024",n:"Amendment",w:"Names Makoa as the backup successor trustee.",cur:true}
+];
+const STACK_STEPS=[
+  "2018: The original trust sets the terms. Daniel and Leilani are trustees, and either may act alone.",
+  "2020: An amendment changes one part. From now on, the trustees must act together.",
+  "2023: A restatement rewrites the whole trust. Everything before it is replaced, including the 2020 amendment.",
+  "2024: An amendment adds Makoa as backup successor. Today's terms: the 2023 restatement plus the 2024 amendment."
+];
+
+/* ---------------- Who can sign today? Five moments with the Akanas ---------------- */
+const MOMENTS=[
+ {id:"m1",when:"2019",title:"Leilani comes in alone",scene:"Leilani Akana sits down at your desk. She'd like a checking account for the trust, to pay household bills.",
+  says:[["Leilani","Daniel and I are both trustees, and the trust says either of us can act alone."],["Leilani","Daniel's at home today, so it's just me."]],
+  q:{stem:"Who needs to sign for the trust today?",options:[
+    {t:"Leilani and Daniel both, so the account has both trustees on it.",fb:"Their trust lets either trustee act alone, so Daniel doesn't need to come in.",cq:"Leilani goes home and comes back with Daniel for no reason."},
+    {t:"Leilani, on her own, as one of the trustees.",c:true,fb:"Right. Leilani is an acting trustee, and the trust lets either trustee act alone.",cq:"The account opens today."},
+    {t:"Leilani, with Noelani signing too as the successor trustee.",fb:"A successor trustee has no authority until they take over. Noelani doesn't sign today."},
+    {t:"Daniel, because his name comes first on the trust.",fb:"The order of names doesn't decide who signs. Either acting trustee can act alone."}
+  ]}},
+ {id:"m2",when:"2021",title:"An amendment changes the rule",scene:"Daniel Akana comes in alone to open a certificate for the trust.",
+  says:[["Daniel","Last year, Leilani and I signed an amendment. It changed one thing: the trustees must act together."],["Daniel","Leilani's visiting her sister on Maui all week."]],
+  q:{stem:"Daniel wants to sign for the trust on his own today. What do you tell him?",options:[
+    {t:"\"Sure. The original trust says either of you can act alone, and that still counts.\"",fb:"The amendment changed the signing rule. Everything else in the original stays, but not that part.",cq:"The account would open with a signing rule the trust no longer allows."},
+    {t:"\"Sure. You created the trust, so as the settlor you can always act alone on it.\"",fb:"Creating the trust doesn't decide who signs. The trust's current terms do, and they say act together."},
+    {t:"\"Under the trust as it is now, you two act together, so Leilani signs too.\"",c:true,fb:"Right. The amendment replaced the old signing rule, so both trustees act together. It's a frustrating answer, so explain that you're following their own trust. RSS can help with next steps for Leilani's signature.",cq:"The account matches the trust."},
+    {t:"\"Yes, if Leilani calls the branch and says it's OK.\"",fb:"A phone call doesn't change the trust. The trustees must act together, so Leilani signs too."}
+  ]}},
+ {id:"m3",when:"2022",title:"A second trust for the grandkids",scene:"Daniel and Noelani come in together to open a savings account for a new trust.",
+  says:[["Daniel","Leilani and I set up a trust for our grandkids' education. It's irrevocable."],["Noelani","I'm the trustee. My kids, Kaimana and Lehua, are the beneficiaries."],["Daniel","It's our money in there, so I'll sign for it."]],
+  q:{stem:"Who signs for the education trust's account?",options:[
+    {t:"Noelani, the trustee.",c:true,fb:"Right. Noelani is the acting trustee. Daniel and Leilani created the trust, but in an irrevocable trust they generally gave up control. If Daniel wants changes, that's a question for his attorney.",cq:"The account matches the trust, and Daniel knows why."},
+    {t:"Daniel, since he and Leilani are the settlors and it's their money.",fb:"Once the money is in an irrevocable trust, the trustee manages it. Being the settlor doesn't make Daniel a signer."},
+    {t:"Daniel, Leilani and Noelani together, so everyone involved agrees.",fb:"Only the trustee signs. Daniel and Leilani created the trust, but that doesn't make them signers on an irrevocable trust they don't manage."},
+    {t:"Daniel and Noelani together, since one created it and one manages it.",fb:"Only the trustee signs. Daniel is the settlor, which doesn't give him a role in managing an irrevocable trust."}
+  ]}},
+ {id:"m4",when:"2024",title:"A restatement rewrites the trust",scene:"Daniel comes in alone to add a savings account to the family trust.",
+  says:[["Daniel","Last year we restated the whole trust. Under the restatement, either of us can act alone again."],["Daniel","This year we signed an amendment naming Makoa as backup, after Noelani."],["Daniel","Leilani's at a doctor's appointment."]],
+  q:{stem:"Can Daniel sign on his own today?",options:[
+    {t:"No. The 2020 amendment says the trustees must act together.",fb:"The restatement replaced all the earlier terms, including the 2020 amendment.",cq:"Daniel would leave without an account his trust lets him open."},
+    {t:"Yes, but Makoa should co-sign, since the newest amendment names him.",fb:"Makoa is only the backup successor. He has no authority while his parents serve."},
+    {t:"Only after you read all four documents to decide which rule applies.",fb:"You don't read the trust. The member knows their trust, and the rule is simple: the latest restatement plus any amendments after it."},
+    {t:"Yes. The restatement replaced the 2020 amendment.",c:true,fb:"Right. Today's terms are the 2023 restatement plus the 2024 amendment. Neither one requires the trustees to act together, so either can act alone again.",cq:"The account opens today."}
+  ]}},
+ {id:"m5",when:"2026",title:"Noelani takes over",scene:"Noelani and her brother Makoa sit down at your desk. Noelani would like a savings account for the family trust.",
+  says:[["Noelani","Mom passed away last year, and Dad passed in March."],["Noelani","I'm the successor trustee, so I'm handling the trust now. Makoa is next in line if I can't serve."],["Makoa","Everything comes to both of us in the end, so I should be able to sign too."]],
+  q:{stem:"Who can sign for the family trust now?",options:[
+    {t:"Noelani and Makoa together, since they'll share everything equally in the end.",fb:"Sharing the benefit doesn't share the authority. Makoa is a beneficiary and the backup, so he doesn't sign."},
+    {t:"Makoa, as long as Noelani agrees in writing.",fb:"Noelani can't hand her authority to Makoa with a note. He has a role only if she can't serve."},
+    {t:"Noelani. She's the trustee now, and Makoa can't act while she's serving.",c:true,fb:"Right. With both settlors gone, Noelani took over as successor trustee. The trust is irrevocable now, because no settlor is living.",cq:"The account opens today, and Makoa understands why he isn't on it."},
+    {t:"No one, until the trust is restated to name Noelani as the trustee.",fb:"The trust already names Noelani as successor. When the trustees can no longer serve, she takes over by its own terms. With no settlor living, no one can restate it anyway."}
+  ]}}
+];
+MOMENTS.forEach(m=>{ Q[m.id]=m.q; });
+
+/* ---------------- Key ideas (last page and job aid) ---------------- */
+const KEY_IDEAS=[
+  ["A trust is a rulebook for a set of assets.","The account belongs to the trust, and the trust document says who's in charge."],
+  ["Sort by role, not by person.","The settlor creates the trust, the trustee manages and signs, the successor trustee is next in line, and beneficiaries benefit. One person can wear several hats."],
+  ["Only the acting trustees sign.","A successor signs only after they take over. A beneficiary never signs because of that role. The trust says whether co-trustees act alone or together."],
+  ["Revocable can change; irrevocable generally can't.","Once no settlor is living, a revocable trust becomes irrevocable."],
+  ["Today's terms are the latest restatement plus any amendments after it.","Ask every member whether they've signed any amendments or restatements."],
+  ["The CoT lets the account open the same day.","The member certifies the key facts, so HawaiiUSA doesn't keep or review the trust. It covers deposit accounts only."],
+  ["Explain the terms, but don't advise on the trust.","Questions about how to set up or change a trust go to the member's attorney."]
+];
+/* ---------------- Shared renderers ---------------- */
+function mcq(id){
+  const q=Q[id];
+  const opts=q.options.map((o,i)=>`<label class="opt" data-i="${i}"><input type="radio" name="q-${id}" value="${i}"><span><span class="letter">${"ABCD"[i]}.</span> ${o.t}</span></label>`).join("");
+  return `<div class="mcq" data-mcq="${id}"><fieldset class="q"><legend>${q.stem}</legend>${opts}</fieldset>
+  <div class="btn-row"><button type="button" class="btn" data-check="${id}">${q.type==="pred"?"Lock in my prediction":"Check my answer"}</button></div>
+  <div class="fb" id="fb-${id}" role="status" aria-live="polite" tabindex="-1"></div></div>`;
+}
+function conseq(text,good){ return `<div class="conseq ${good?"good":"bad"}"><span class="tag">${good?"What happens":"What would happen"}</span><span>${text}</span></div>`; }
+
+/* ---------------- Pages ---------------- */
+const SECTIONS={start:"Start here",activate:"What you already know",show:"See how it works",apply:"Your turn",integrate:"Wrap up"};
+const S=[
+/* ---------- START ---------- */
+{sec:"start",title:"Welcome",html:()=>`
+<div class="hero"><h2 tabindex="-1">Trust account basics</h2>
+<p>When a member opens an account for their ${t("trust","trust")}, you need to know who's who in it and who can act for it. This course gives you that foundation, with one family to follow along the way.</p>
+<div class="chips"><span class="chip">About 15 minutes</span><span class="chip">One family, start to finish</span><span class="chip">Progress saves automatically</span></div></div>
+<h3>By the end, you can</h3>
+<ol class="objectives">
+<li><b>Explain</b> what a trust is, and how revocable and irrevocable trusts differ.</li>
+<li><b>Describe</b> the roles in a trust: settlor (or trustor), trustee, successor trustee, and beneficiary.</li>
+<li><b>Explain</b> who can change a trust, and how amendments and restatements differ.</li>
+<li><b>Recognize</b> who can sign and act for a trust today.</li>
+<li><b>Explain</b> what a Certification of Trust is for, and where it fits when you open a trust account.</li>
+</ol>
+<p>Highlighted words like ${t("settlor","settlor")} show a quick definition whenever you need one.</p>`},
+
+/* ---------- ACTIVATE ---------- */
+{sec:"activate",title:"Who can use the money?",req:[{t:"mcq",id:"pod"}],html:()=>`
+<span class="eyebrow">What you already know</span><h2 tabindex="-1">Who can use the money?</h2>
+<p>You open accounts with beneficiaries all the time. That experience is your head start on trusts.</p>
+${mcq("pod")}
+<div class="callout"><strong>Hold on to this</strong>Being named isn't the same as being authorized. Trust beneficiaries work the same way as a ${t("pod","POD")} beneficiary.</div>`},
+
+/* ---------- SHOW ---------- */
+{sec:"show",title:"One trust, four roles",req:[{t:"matrix"}],html:()=>`
+<span class="eyebrow">See how it works</span><h2 tabindex="-1">One trust, four roles</h2>
+<p class="lead">A ${t("trust","trust")} is a rulebook for a set of assets. The trust document says who's in charge, who benefits, and whether it can be changed. The account you open holds trust money, so the trust owns it.</p>
+<div class="roles4">
+<div class="card"><b>Settlor</b>Buys the car<span>Creates the trust and puts assets in. Also called trustor or grantor.</span></div>
+<div class="card"><b>Trustee</b>Drives the car<span>Manages the trust and signs for it.</span></div>
+<div class="card"><b>Successor trustee</b>The next driver<span>Takes over only if the trustee can't serve. Until then, no authority.</span></div>
+<div class="card"><b>Beneficiary</b>Rides along<span>Benefits from the trust, but never signs because of it.</span></div>
+</div>
+<p>In a living trust, one person often wears several hats. Meet the Akanas, the family you'll follow through this course. Then sort out who wears which hat <b>today</b>.</p>
+<div class="split split-wide">
+<div class="stick">${memberPanel({label:"What the Akanas say",who:WHO_FAMILY,says:AKANA_SAYS})}</div>
+<div class="panel"><table class="matrix"><caption>Check every hat each person wears today. A beneficiary counts whether they benefit now or later.</caption>
+<thead><tr><th scope="col">Person</th>${MX_COLS.map(c=>`<th scope="col">${c}</th>`).join("")}</tr></thead>
+<tbody>${MX_ROWS.map((r,ri)=>`<tr><th scope="row">${r.n}</th>${MX_COLS.map((c,ci)=>`<td data-cell="${ri}-${ci}"><label><input type="checkbox" data-mx="${ri}-${ci}"><span class="sr">${r.n}: ${c}</span></label></td>`).join("")}</tr>`).join("")}</tbody></table>
+<div class="btn-row"><button type="button" class="btn" id="mx-check">Check my hats</button></div>
+<div class="fb" id="mx-fb" role="status" aria-live="polite" tabindex="-1"></div></div>
+</div>`},
+
+{sec:"show",title:"Revocable or irrevocable?",req:[{t:"sort"}],html:()=>`
+<span class="eyebrow">See how it works</span><h2 tabindex="-1">Revocable or irrevocable?</h2>
+<p>Every trust is one or the other. The answer decides whether anyone can still change the trust, and the member finds it in their trust's section about amending or revoking.</p>
+<table><thead><tr><th scope="col"><span class="sr">Question</span></th><th scope="col">${t("revocable","Revocable")} (often a "living trust")</th><th scope="col">${t("irrevocable","Irrevocable")}</th></tr></thead><tbody>
+<tr><th scope="row">Can the settlor change or cancel it?</th><td>Yes, during their lifetime</td><td>Generally no, not on their own</td></tr>
+<tr><th scope="row">Who's usually the trustee?</th><td>Often the settlor</td><td>Usually someone other than the settlor</td></tr>
+<tr><th scope="row">Tax ID</th><td>Often the settlor's SSN while they're alive</td><td>Its own ${t("ein","EIN")}</td></tr>
+<tr><th scope="row">Once no settlor is living</th><td><b>It's irrevocable</b>, and the successor trustee takes over</td><td>Stays irrevocable</td></tr></tbody></table>
+<h3>What are these members telling you?</h3>
+${SORT.map((it,i)=>`<div class="sort-row" data-sort="${i}"><p class="stmt">${it.s}</p><div class="seg" role="group" aria-label="Revocable or irrevocable?"><button type="button" data-pick="0" aria-pressed="false">Revocable</button><button type="button" data-pick="1" aria-pressed="false">Irrevocable</button></div><div class="mini" role="status" aria-live="polite"></div></div>`).join("")}`},
+
+{sec:"show",title:"When a trust changes",req:[{t:"stack"}],html:()=>`
+<span class="eyebrow">See how it works</span><h2 tabindex="-1">When a trust changes</h2>
+<p>People marry, kids grow up, and a trustee moves away, so trusts change. What counts is the trust's <b>current</b> terms.</p>
+<div class="grid two">
+<div class="card"><h3>${t("amendment","Amendment")}</h3><p style="margin:0">Changes <b>specific parts</b>. Everything it doesn't mention stays the same.</p></div>
+<div class="card"><h3>${t("restatement","Restatement")}</h3><p style="margin:0">Rewrites the <b>whole trust</b> and replaces all earlier terms, including earlier amendments. It usually keeps the original name and date.</p></div>
+</div>
+<h3>Predict, then play it</h3>
+<p>By 2024, the Akanas' trust has four documents. <b>Check the ones that set the trust's terms today</b>, then play the timeline to see what happens.</p>
+<div class="stack" id="stack">${STACK.map((d,i)=>`<div class="docx" data-doc="${i}"><span class="stamp" aria-hidden="true"></span><span class="yr">${d.y}</span><b>${d.n}</b><span class="what">${d.w}</span><label><input type="checkbox" data-pred="${i}"> Sets today's terms</label></div>`).join("")}</div>
+<div class="btn-row"><button type="button" class="btn" id="play">Play the timeline</button><button type="button" class="btn text" id="replay" hidden>Play again</button></div>
+<p class="play-status" id="play-status" role="status" aria-live="polite"></p>
+<div class="fb" id="stack-fb" role="status" aria-live="polite" tabindex="-1"></div>
+<div class="callout"><strong>Who can make changes?</strong>In a revocable trust, the settlor, as the trust allows. In an irrevocable trust, generally not the settlor alone. Trustees, successor trustees and beneficiaries can't rewrite a trust because of their role. <b>Make it a habit:</b> ask every member, "Have you signed any amendments or restatements since the trust was created?"</div>`},
+
+{sec:"show",title:"Where the CoT fits",req:[{t:"mcq",id:"scope"},{t:"mcq",id:"advice"}],html:()=>`
+<span class="eyebrow">See how it works</span><h2 tabindex="-1">Where the CoT fits</h2>
+<p class="lead">To open a trust account, HawaiiUSA needs to rely on a few key facts, like who the trustees are and what they can do. The member certifies those facts on a short ${t("cot","Certification of Trust")} (CoT), so we don't keep or review the whole trust, and the account opens the same day.</p>
+<ol class="flow">
+<li>A member asks to open a trust account.</li>
+<li class="you">You guide the member through the CoT. The trustee completes and signs it.</li>
+<li>The trust account opens the same day.</li>
+<li>Deposit Servicing images and keeps the CoT.</li>
+<li>New Share Audit reviews the opening the next day.</li>
+</ol>
+<div class="grid two">
+<div class="card"><h3>Your part</h3><ul class="small"><li>Know the roles, trust types and changes well enough to explain them.</li><li>Notice when something a member says doesn't fit.</li><li>Know where to send a question.</li></ul></div>
+<div class="card"><h3>Not your part</h3><ul class="small"><li>Reading or interpreting the trust. The member knows it and certifies the facts.</li><li>Advising how to set up or change a trust. That's for the member's attorney.</li><li>Loans secured by real property. The CoT covers deposit accounts only.</li></ul></div>
+</div>
+<div class="callout">${WHO_TO_SHORT}</div>
+<h3>Two questions members ask</h3>
+<div class="panel">${mcq("advice")}</div>
+<div class="panel">${mcq("scope")}</div>`},
+
+/* ---------- APPLY ---------- */
+{sec:"apply",title:"Who can sign today?",req:MOMENTS.map(m=>({t:"mcq",id:m.id})),html:()=>`
+<span class="eyebrow">Your turn</span><h2 tabindex="-1">Who can sign today?</h2>
+<p>Over the years, the Akanas come back to open more accounts, and each visit adds a twist. Listen to what they tell you, then decide who can sign.</p>
+<ul class="levels" id="m-chips" aria-label="Visits">${MOMENTS.map((m,i)=>`<li><button type="button" class="chipbtn" data-moment="${i}">${m.when}<span class="sr"> visit</span></button></li>`).join("")}</ul>
+${MOMENTS.map((m,i)=>`<section class="moment" data-mpanel="${i}" aria-labelledby="mh-${i}" hidden>
+<div class="split">
+<div class="member" role="region" aria-label="What the Akanas tell you" tabindex="0"><span class="flag">Training example · fictional</span>
+<h3 id="mh-${i}" style="margin-top:.4rem">${m.when}: ${m.title}</h3>
+<div class="scene"><p>${m.scene}</p></div>
+<ul class="says">${m.says.map(([s,x])=>`<li class="bub"><span class="spk">${s}</span>${x}</li>`).join("")}</ul></div>
+<div class="panel">${mcq(m.id)}${i<MOMENTS.length-1?`<div class="btn-row"><button type="button" class="btn secondary" data-next-moment="${i+1}" hidden>Next visit: ${MOMENTS[i+1].when} <span aria-hidden="true">→</span></button></div>`:`<p class="small muted" data-last-moment hidden>That's every visit. Select Next to wrap up.</p>`}</div>
+</div></section>`).join("")}`},
+
+/* ---------- INTEGRATE ---------- */
+{sec:"integrate",title:"Key ideas",html:()=>`
+<span class="eyebrow">Wrap up</span><h2 tabindex="-1">Key ideas to keep</h2>
+<p>Everything you practiced, in seven ideas. Copy them into a note to keep at your desk.</p>
+<div class="jobaid" id="jobaid"><ol>${KEY_IDEAS.map(([h,b])=>`<li><b>${h}</b> ${b}</li>`).join("")}</ol><p class="small" style="margin:0">${WHO_TO}</p></div>
+<div class="btn-row"><button type="button" class="btn secondary" id="copy">Copy the key ideas</button><span id="copy-status" role="status" class="small muted"></span></div>
+<textarea id="copy-fallback" readonly hidden aria-label="The key ideas, selected for copying"></textarea>
+<div class="callout"><strong>One last step</strong>Select <b>Finish course</b> below to record your completion.</div>
+<h3>Learn more</h3>
+<p>Optional resources that reinforce what you practiced. Each one opens in a new tab.</p>
+<ul class="resources">
+<li><a href="https://hawaiiusafcu.banzai.org/wellness/resources/trusts" target="_blank" rel="noopener noreferrer"><span class="r-title">Trusts<span class="ico ext" aria-hidden="true"></span></span><span class="r-meta"><span>Banzai</span><span>Article · ~5 min</span></span><span class="r-desc">A quick refresher on what a trust is and why members set one up.</span><span class="sr"> (opens in a new tab)</span></a></li>
+<li><a href="https://www.investopedia.com/terms/t/trust.asp" target="_blank" rel="noopener noreferrer"><span class="r-title">What Is a Legal Trust? Common Purposes, Types, and Structures<span class="ico ext" aria-hidden="true"></span></span><span class="r-meta"><span>Investopedia</span><span>Article · ~10 min</span></span><span class="r-desc">A deeper look at trust types and structures, including revocable and irrevocable trusts.</span><span class="sr"> (opens in a new tab)</span></a></li>
+<li><a href="https://youtu.be/UsQzAzysehI?si=qmU6svCCaZOVaZxE" target="_blank" rel="noopener noreferrer"><span class="r-title">Living Trusts Explained In Under 3 Minutes<span class="ico ext" aria-hidden="true"></span></span><span class="r-meta"><span>YouTube</span><span>Video · ~3 min</span></span><span class="r-desc">A short video overview of how a living trust works.</span><span class="sr"> (opens in a new tab)</span></a></li>
+</ul>
+<p class="lead"><b>Mahalo for completing the course!</b></p>`,
+init(el){
+  const st=el.querySelector("#copy-status"), box=el.querySelector("#copy-fallback");
+  const tmp=document.createElement("div"); tmp.innerHTML=WHO_TO;
+  const text="Trust account basics: key ideas\n"+KEY_IDEAS.map(([h,b],i)=>`${i+1}. ${h} ${b}`).join("\n")+"\n\n"+tmp.textContent;
+  el.querySelector("#copy").addEventListener("click",async()=>{
+    const ok=await Promise.race([navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(()=>true,()=>false):Promise.resolve(false),new Promise(r=>setTimeout(()=>r(false),1500))]);
+    if(ok){ st.textContent="Copied. Paste it wherever you keep notes."; return; }
+    box.value=text; box.hidden=false; box.focus(); box.select();
+    st.textContent="Key ideas selected. Press Ctrl+C (or Cmd+C) to copy.";
+  });
+}}
+];
+
+/* ---------------- State ---------------- */
+const KEY="hiusa-trust-account-opening";
+let store;
+function fresh(){ return {i:0,visited:{},q:{},sort:{},mx:null,stack:{pred:[],played:false},moment:0,done:false,settings:{fs:"100",spacing:false,motion:false}}; }
+try{ store=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||"{}")); }catch(e){ store=fresh(); }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(store)); }catch(e){} if(typeof refreshGate==="function") refreshGate(); }
+const reduced=()=>document.body.classList.contains("reduce-motion")||matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------------- Activity gating (only when LOCKS) ---------------- */
+const MSG={mcq:"answer the question and land on the correct choice",matrix:"check every hat correctly",sort:"sort every statement correctly",stack:"make your prediction and play the timeline"};
+function reqDone(r){
+  switch(r.t){
+    case "mcq": return !!(store.q[r.id]&&store.q[r.id].solved);
+    case "matrix": return !!(store.mx&&store.mx.pass);
+    case "sort": return SORT.every((it,i)=>store.sort[i]===it.a);
+    case "stack": return !!store.stack.played;
+  }
+  return true;
+}
+function unmet(i){ return LOCKS?(S[i].req||[]).filter(r=>!reqDone(r)):[]; }
+function reachable(){ if(!LOCKS) return S.length-1; for(let k=0;k<S.length;k++){ if(unmet(k).length) return k; } return S.length-1; }
+function gateMsg(left){ return "To unlock Next, "+left.map(r=>MSG[r.t]).filter((m,i,a)=>a.indexOf(m)===i).join(", then ")+"."; }
+let gateWasLocked=false;
+function refreshGate(){
+  const nb=$next; if(!nb||store.i==null) return;
+  const left=unmet(store.i), locked=left.length>0;
+  nb.setAttribute("aria-disabled",String(locked)); nb.classList.toggle("locked",locked);
+  const g=document.getElementById("gate");
+  if(locked){ if(g.classList.contains("warn")) g.textContent=gateMsg(left); else { g.className="gate"; g.textContent="Finish the activity on this page to unlock Next."; } }
+  else if(gateWasLocked){ g.className="gate ok"; g.textContent="✓ Activity complete. Select Next to continue."; }
+  gateWasLocked=locked;
+  buildRail();
+}
+
+/* ---------------- Rendering ---------------- */
+const $screen=document.getElementById("screen"), $count=document.getElementById("count");
+const $back=document.getElementById("btn-back"), $next=document.getElementById("btn-next");
+function go(i,focus){
+  closeTip(false);
+  i=Math.max(0,Math.min(S.length-1,i,reachable())); store.i=i; store.visited[i]=true;
+  const s=S[i];
+  $screen.className="screen";
+  $screen.innerHTML=s.html();
+  bind($screen); if(s.init) s.init($screen);
+  const pct=Math.round(((i+1)/S.length)*100);
+  document.getElementById("progress-bar").style.width=pct+"%";
+  const pb=document.getElementById("progress"); pb.setAttribute("aria-valuenow",pct); pb.setAttribute("aria-valuetext",`Page ${i+1} of ${S.length}, ${SECTIONS[s.sec]}`);
+  $count.textContent=`${SECTIONS[s.sec]} · ${i+1} of ${S.length}`;
+  $back.disabled=i===0;
+  $next.innerHTML=i===S.length-1?'Finish course <span aria-hidden="true">✓</span>':'Next <span aria-hidden="true">→</span>';
+  $next.setAttribute("aria-label",i===S.length-1?"Finish the course":"Next page");
+  document.title=`${s.title} | Trust Account Opening | HawaiiUSA FCU`;
+  window.scrollTo(0,0);
+  const g=document.getElementById("gate"); g.className="gate"; g.textContent=""; gateWasLocked=unmet(i).length>0;
+  save(); setChrome();
+  if(focus!==false){ const h=$screen.querySelector("h2"); if(h){ h.setAttribute("tabindex","-1"); h.focus(); } }
+}
+$back.addEventListener("click",()=>go(store.i-1));
+$next.addEventListener("click",()=>{
+  const left=unmet(store.i);
+  if(left.length){ const g=document.getElementById("gate"); g.className="gate warn"; g.textContent=gateMsg(left); return; }
+  if(store.i<S.length-1) go(store.i+1); else finishCourse();
+});
+function buildRail(){
+  const ul=document.getElementById("rail"); if(!ul) return;
+  const reach=reachable(); let html="", last=null;
+  S.forEach((s,i)=>{
+    if(s.sec!==last){ html+=`<li class="sec" aria-hidden="true">${SECTIONS[s.sec]}</li>`; last=s.sec; }
+    const nextSec=S[i+1]&&S[i+1].sec, prevSec=S[i-1]&&S[i-1].sec;
+    const cls=[prevSec!==s.sec?"first-of-sec":"",nextSec!==s.sec?"last-of-sec":""].join(" ");
+    const lock=i>reach, cur=i===store.i, vis=store.visited[i];
+    html+=`<li class="${cls}"><button type="button" data-go="${i}" class="${lock?"locked":vis?"visited":""}" ${cur?'aria-current="step"':""} ${lock?'aria-disabled="true"':""}><span class="pip" aria-hidden="true"></span>${s.title}<span class="sr">${lock?" (locked)":vis&&!cur?" (visited)":""}, ${SECTIONS[s.sec]}</span></button></li>`;
+  });
+  ul.innerHTML=html;
+  ul.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{ if(b.getAttribute("aria-disabled")==="true") return; go(+b.dataset.go); }));
+}
+function setChrome(){
+  const r=document.documentElement.style;
+  r.setProperty("--hh",document.querySelector("header.top").offsetHeight+"px");
+  r.setProperty("--fh",document.querySelector("footer").offsetHeight+"px");
+}
+window.addEventListener("resize",setChrome);
+
+/* ---------------- LMS completion (SCORM 2004 via Parta) ----------------
+   Parta wraps this file in a player that provides a SCORM bridge (API_1484_11) in a parent
+   window and listens for {type:"complete"}. Completion is reported only on Finish course. */
+function allDone(){ return S.every((s,k)=>(s.req||[]).every(reqDone)); }
+function findScorm(){ let w=window; for(let n=0;n<10&&w;n++){ try{ if(w.API_1484_11) return w.API_1484_11; }catch(e){} let p=null; try{ p=w.parent; }catch(e){} if(!p||p===w) break; w=p; } return null; }
+function reportComplete(){
+  const api=findScorm();
+  if(api){ try{ api.Initialize(""); }catch(e){} try{ api.SetValue("cmi.completion_status","completed"); api.SetValue("cmi.success_status","passed"); api.Commit(""); }catch(e){} }
+  try{ if(window.parent&&window.parent!==window) window.parent.postMessage({type:"complete"},"*"); }catch(e){}
+  setTimeout(releasePartaBlock,300);
+}
+/* Parta counts a block as viewed only when its end marker is visible, which never happens inside
+   position:fixed. On completion, put the fixed block wrapper back in normal flow at full size. */
+function releasePartaBlock(){
+  try{
+    let w=window, frame=null;
+    for(let n=0;n<4;n++){ const f=w.frameElement; if(!f) break; frame=f; w=f.ownerDocument.defaultView; if(w.document.querySelector("[data-element-id]")) break; }
+    if(!frame) return;
+    const doc=frame.ownerDocument, view=doc.defaultView; let el=frame, prev=null;
+    while(el&&el!==doc.body){
+      if(view.getComputedStyle(el).position==="fixed"){ el.style.setProperty("position","relative","important"); el.style.setProperty("flex-grow","1"); el.style.setProperty("flex-direction","column"); if(prev) prev.style.setProperty("flex-grow","1"); return; }
+      prev=el; el=el.parentElement;
+    }
+  }catch(e){}
+}
+/* External links open through the nearest window allowed to (Parta's sandbox blocks pop-ups). */
+function openExternal(url){ let w=window; for(let n=0;n<10&&w;n++){ try{ const t=w.open(url,"_blank"); if(t){ try{ t.opener=null; }catch(e){} return true; } }catch(e){} let p=null; try{ p=w.parent; }catch(e){} if(!p||p===w) break; w=p; } return false; }
+document.addEventListener("click",e=>{
+  const a=e.target.closest&&e.target.closest('a[target="_blank"]');
+  if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey) return;
+  e.preventDefault(); if(openExternal(a.href)) return;
+  let st=a.closest("ul").nextElementSibling;
+  if(!st||!st.classList.contains("link-status")){ st=document.createElement("p"); st.className="link-status small"; st.setAttribute("role","status"); a.closest("ul").after(st); }
+  st.textContent="Your system blocked the new tab. Copy this address into your browser: "+a.href;
+});
+function finishCourse(){
+  const g=document.getElementById("gate");
+  if(LOCKS&&!allDone()){ const k=reachable(); go(k); g.className="gate warn"; g.textContent="A few activities are still open. Taking you to the first one."; return; }
+  store.done=true; save(); reportComplete();
+  g.className="gate ok"; g.textContent="✓ Course complete. Your completion is recorded, and you can close this window.";
+  $count.textContent="Course complete. Nice work!";
+}
+
+/* ---------------- Bindings ---------------- */
+function bind(el){
+  el.querySelectorAll("[data-term]").forEach(b=>{
+    const g=WORDS[b.dataset.term]; if(!g) return;
+    const wrap=document.createElement("span"); wrap.className="term-wrap"; b.replaceWith(wrap); wrap.appendChild(b);
+    const tip=document.createElement("span"); tip.className="tip"; tip.id="tip-"+(++tipN); tip.setAttribute("role","note"); tip.hidden=true;
+    tip.setAttribute("aria-label",g.term+" definition");
+    tip.innerHTML=`<span class="tip-head"><b>${g.term}</b><button type="button" class="tip-x" aria-label="Close the definition of ${g.term}"></button></span><span class="tip-body">${g.aka?`<span class="aka">${g.aka}</span>`:""}${g.def}</span>`;
+    tip.querySelector(".tip-x").addEventListener("click",ev=>{ ev.stopPropagation(); closeTip(true); });
+    wrap.appendChild(tip); b.setAttribute("aria-expanded","false"); b.setAttribute("aria-controls",tip.id);
+    b.addEventListener("click",()=>showTip(b,tip));
+  });
+
+  // Multiple choice (decisions and predictions)
+  el.querySelectorAll("[data-mcq]").forEach(box=>{
+    const id=box.dataset.mcq, q=Q[id], fb=box.querySelector("#fb-"+id), labels=[...box.querySelectorAll(".opt")];
+    labels.forEach(l=>l.querySelector("input").addEventListener("change",()=>{ labels.forEach(x=>x.classList.remove("sel","is-right","is-wrong")); l.classList.add("sel"); }));
+    function show(i,announce){
+      const o=q.options[i], st=store.q[id], ci=q.options.findIndex(x=>x.c);
+      labels.forEach(x=>x.classList.remove("sel","is-right","is-wrong"));
+      labels[i].querySelector("input").checked=true;
+      if(q.type==="pred"){
+        labels[i].classList.add(o.c?"is-right":"sel"); if(!o.c) labels[ci].classList.add("is-right");
+        fb.className="fb show "+(o.c?"right":"neutral");
+        fb.innerHTML=`<div class="fb-title">${o.c?"Good prediction.":"Here's what actually happens."}</div><p>${o.fb}</p>${o.c?"":`<p><b>How it works:</b> ${q.options[ci].fb}</p>`}${conseq(q.options[ci].cq,true)}<p class="small" style="margin-top:.6rem">The rest of this course shows you how.</p>`;
+      } else if(o.c){
+        labels[i].classList.add("is-right");
+        fb.className="fb show right";
+        fb.innerHTML=`<div class="fb-title">Correct.</div><p>${o.fb}</p>${o.cq?conseq(o.cq,true):""}<details><summary>Why the other choices don't work</summary><ul>${q.options.map((x,j)=>j===i?"":`<li><b>${"ABCD"[j]}.</b> ${x.fb}</li>`).join("")}</ul></details>`;
+      } else {
+        labels[i].classList.add("is-wrong");
+        fb.className="fb show wrong";
+        fb.innerHTML=`<div class="fb-title">Try again.</div><p>${o.fb}</p>${o.cq?conseq(o.cq,false):""}`;
+      }
+      if(announce) fb.focus();
+    }
+    box.querySelector("[data-check]").addEventListener("click",()=>{
+      const sel=box.querySelector("input:checked");
+      if(!sel){ fb.className="fb show neutral"; fb.innerHTML="<p>Choose an answer first.</p>"; fb.focus(); return; }
+      const i=+sel.value, ok=!!q.options[i].c, st=store.q[id]||(store.q[id]={attempts:0});
+      st.attempts++; if(st.first===undefined) st.first=ok; if(ok||q.type==="pred") st.solved=true; st.last=i; save(); show(i,true);
+      if(st.solved) box.dispatchEvent(new CustomEvent("solved",{bubbles:true,detail:id}));
+    });
+    const st=store.q[id]; if(st&&st.last!=null&&(st.solved)) show(st.last,false);
+  });
+
+  // Roles matrix
+  const mxb=el.querySelector("#mx-check");
+  if(mxb){
+    const boxes=[...el.querySelectorAll("[data-mx]")];
+    if(store.mx&&store.mx.sel) boxes.forEach(b=>b.checked=!!store.mx.sel[b.dataset.mx]);
+    function grade(announce){
+      let wrongRows=[];
+      MX_ROWS.forEach((r,ri)=>{ let rowOk=true; r.a.forEach((a,ci)=>{ const td=el.querySelector(`[data-cell="${ri}-${ci}"]`), c=el.querySelector(`[data-mx="${ri}-${ci}"]`).checked; const ok=(!!a)===c; td.classList.toggle("right",ok); td.classList.toggle("wrong",!ok); if(!ok) rowOk=false; }); if(!rowOk) wrongRows.push(r); });
+      const fb=el.querySelector("#mx-fb"), pass=wrongRows.length===0;
+      store.mx.pass=pass; save();
+      fb.className="fb show "+(pass?"right":"wrong");
+      fb.innerHTML=pass?`<div class="fb-title">Correct.</div><p>Daniel and Leilani each wear three hats today. Noelani's role starts only if they both can't serve, and Makoa only benefits. At the desk, that means only Daniel and Leilani sign.</p>`
+        :`<div class="fb-title">Try again.</div><p>${wrongRows.length} ${wrongRows.length>1?"people need":"person needs"} another look (the red cells). Reread what the Akanas say about who created the trust, who serves now, who's next, and who benefits.</p>`;
+      if(announce) fb.focus();
+    }
+    mxb.addEventListener("click",()=>{ store.mx={sel:Object.fromEntries(boxes.map(b=>[b.dataset.mx,b.checked]))}; grade(true); });
+    if(store.mx&&store.mx.sel) grade(false);
+  }
+
+  // Sort
+  el.querySelectorAll("[data-sort]").forEach(row=>{
+    const i=+row.dataset.sort, it=SORT[i], mf=row.querySelector(".mini"), btns=[...row.querySelectorAll("[data-pick]")];
+    function show(j){ btns.forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.pick===j))); const ok=j===it.a; mf.className="mini show "+(ok?"right":"wrong"); mf.innerHTML=ok?`<b>Correct.</b> ${it.fb}`:`<b>Try again.</b> Look at what the member says about who can change or cancel the trust, and whether that person is still able to.`; }
+    btns.forEach(b=>b.addEventListener("click",()=>{ const j=+b.dataset.pick; store.sort[i]=j; save(); show(j); }));
+    if(store.sort[i]!=null) show(store.sort[i]);
+  });
+
+  // Change timeline
+  const play=el.querySelector("#play");
+  if(play){
+    const preds=[...el.querySelectorAll("[data-pred]")], docs=[...el.querySelectorAll("[data-doc]")], status=el.querySelector("#play-status"), fb=el.querySelector("#stack-fb"), again=el.querySelector("#replay");
+    preds.forEach((p,i)=>{ p.checked=!!store.stack.pred[i]; p.addEventListener("change",()=>{ store.stack.pred=preds.map(x=>x.checked); save(); }); });
+    function reset(){ docs.forEach(d=>{ d.classList.remove("replaced","current"); d.querySelector(".stamp").textContent=""; }); }
+    function finalState(){ docs.forEach((d,i)=>{ const cur=STACK[i].cur; d.classList.toggle("current",cur); d.classList.toggle("replaced",!cur); d.querySelector(".stamp").textContent=cur?"Current":"Replaced"; }); }
+    function verdict(announce){
+      const right=preds.every((p,i)=>p.checked===STACK[i].cur);
+      fb.className="fb show "+(right?"right":"neutral");
+      fb.innerHTML=right?`<div class="fb-title">Your prediction was right.</div><p>The 2023 restatement replaced everything before it, including the 2020 amendment. The 2024 amendment changes one part of the restatement. Together, they're today's terms: either trustee may act alone, and Makoa is the backup successor.</p>`
+        :`<div class="fb-title">Compare with your prediction.</div><p>The 2023 restatement replaced everything before it, <b>including the 2020 amendment</b>, so the trustees no longer have to act together. Only the restatement and the amendment made after it set today's terms.</p>`;
+      if(announce) fb.focus();
+    }
+    const steps=STACK_STEPS.map((txt,k)=>()=>{
+      status.textContent=txt;
+      if(STACK[k].cur&&k>0&&!STACK[k-1].cur){ for(let x=0;x<k;x++){ docs[x].classList.remove("current"); docs[x].classList.add("replaced"); docs[x].querySelector(".stamp").textContent="Replaced"; } }
+      docs[k].classList.add("current"); docs[k].querySelector(".stamp").textContent="Current";
+    });
+    function run(){
+      if(!preds.some(p=>p.checked)){ status.textContent="Check at least one document first: which ones set today's terms?"; preds[0].focus(); return; }
+      store.stack.pred=preds.map(x=>x.checked); reset(); play.disabled=true; again.hidden=true;
+      if(reduced()){ steps.forEach(f=>f()); end(); return; }
+      let k=0; (function tick(){ steps[k](); k++; if(k<steps.length) setTimeout(tick,1700); else setTimeout(end,600); })();
+    }
+    function end(){ play.disabled=false; again.hidden=false; store.stack.played=true; save(); verdict(true); }
+    play.addEventListener("click",run); again.addEventListener("click",run);
+    if(store.stack.played){ finalState(); verdict(false); again.hidden=false; status.textContent=STACK_STEPS[STACK_STEPS.length-1]; }
+  }
+
+
+  // Who can sign today? One visit at a time
+  const chips=[...el.querySelectorAll("[data-moment]")];
+  if(chips.length){
+    const panels=[...el.querySelectorAll("[data-mpanel]")];
+    const solved=n=>!!(store.q[MOMENTS[n].id]&&store.q[MOMENTS[n].id].solved);
+    const open=n=>!LOCKS||n===0||solved(n-1);
+    function showMoment(n,focus){
+      store.moment=n; save();
+      panels.forEach((p,k)=>p.hidden=k!==n);
+      chips.forEach((c,k)=>{ c.setAttribute("aria-current",k===n?"step":"false"); c.classList.toggle("done",solved(k)); c.disabled=!open(k); c.querySelector(".sr").textContent=" visit"+(solved(k)?" (done)":"")+(open(k)?"":" (locked)"); });
+      panels.forEach((p,k)=>{ const nb=p.querySelector("[data-next-moment]"), last=p.querySelector("[data-last-moment]"); if(nb) nb.hidden=!solved(k); if(last) last.hidden=!solved(k); });
+      if(focus) panels[n].querySelector("h3").setAttribute("tabindex","-1"), panels[n].querySelector("h3").focus();
+    }
+    chips.forEach((c,k)=>c.addEventListener("click",()=>showMoment(k,true)));
+    el.querySelectorAll("[data-next-moment]").forEach(b=>b.addEventListener("click",()=>showMoment(+b.dataset.nextMoment,true)));
+    el.addEventListener("solved",()=>showMoment(store.moment||0,false));
+    showMoment(Math.min(store.moment||0,MOMENTS.length-1),false);
+  }
+}
+
+/* ---------------- Quick definitions (toggletips) ---------------- */
+let tipN=0, openTip=null;
+function closeTip(focus){ if(!openTip) return; const [b,tip]=openTip; tip.hidden=true; b.setAttribute("aria-expanded","false"); if(focus) b.focus(); openTip=null; }
+function showTip(b,tip){
+  if(openTip&&openTip[1]===tip){ closeTip(false); return; }
+  closeTip(false); tip.hidden=false; tip.style.left="0px"; b.setAttribute("aria-expanded","true"); openTip=[b,tip];
+  const box=(document.getElementById("main")||document.body).getBoundingClientRect(), r=tip.getBoundingClientRect();
+  if(r.right>box.right-16) tip.style.left=(box.right-16-r.right)+"px";
+  const r2=tip.getBoundingClientRect(); if(r2.left<box.left+16) tip.style.left=(parseFloat(tip.style.left)+(box.left+16-r2.left))+"px";
+  // Point the caret at the word (its first line)
+  const wr=b.getClientRects()[0]||b.getBoundingClientRect(), tr=tip.getBoundingClientRect();
+  tip.style.setProperty("--caret",Math.max(18,Math.min(tr.width-18,wr.left+Math.min(wr.width/2,40)-tr.left))+"px");
+}
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&openTip) closeTip(true); });
+document.addEventListener("click",e=>{ if(openTip&&!e.target.closest(".term-wrap")) closeTip(false); });
+
+/* ---------------- Reading options ---------------- */
+function applySettings(){
+  const st=store.settings;
+  document.documentElement.style.setProperty("--fsm",(+st.fs/100)||1);
+  document.body.classList.toggle("spacious",!!st.spacing);
+  document.body.classList.toggle("reduce-motion",!!st.motion);
+  document.querySelectorAll('input[name="fs"]').forEach(r=>r.checked=(r.value===st.fs));
+  document.getElementById("opt-spacing").checked=!!st.spacing;
+  document.getElementById("opt-motion").checked=!!st.motion;
+  setChrome();
+}
+document.querySelectorAll('input[name="fs"]').forEach(r=>r.addEventListener("change",()=>{ store.settings.fs=r.value; save(); applySettings(); }));
+document.getElementById("opt-spacing").addEventListener("change",e=>{ store.settings.spacing=e.target.checked; save(); applySettings(); });
+document.getElementById("opt-motion").addEventListener("change",e=>{ store.settings.motion=e.target.checked; save(); applySettings(); });
+const $reset=document.getElementById("btn-reset");
+$reset.addEventListener("click",()=>{
+  if($reset.dataset.armed!=="1"){ $reset.dataset.armed="1"; $reset.textContent="Select again to clear all your answers"; return; }
+  const st=store.settings; store=fresh(); store.settings=st; $reset.dataset.armed=""; $reset.textContent="Start over"; save(); go(0);
+});
+
+if(!LOCKS){ const rv=document.getElementById("review"); rv.hidden=false; rv.textContent=BUILD_STAGE.charAt(0).toUpperCase()+BUILD_STAGE.slice(1)+" review build: activity locks are off."; }
+applySettings();
+go(store.i||0,false);
+})();
+</script>
+</body>
+</html>

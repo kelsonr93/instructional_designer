@@ -7,7 +7,7 @@ Each project gets its own folder. A project can contain several courses.
 ```
 projects/
   <client>-<project-name>/        e.g. hawaiiusa-certification-of-trust
-    README.md                     project brief: goal, audience, intake decisions, course list with test links, open items
+    README.md                     project brief: goal, audience, intake decisions, course list with test links, backlog, open items
     source/                       the client's source material (learning plans, SME docs)
     job-aids/                     follow-through materials learners keep (templates, checklists), when a course has them
     courses/
@@ -15,6 +15,7 @@ projects/
     exports/                      downloaded LMS packages (gitignored; rebuild from Parta)
 standards/
   learning-interactives.md        how to plan, build and score practice activities (with rubric)
+  parta-manual-upload.md          how the user uploads a course to Parta by hand (call limit reached, or their choice)
 tools/
   scorm-mock-lms/run.js           plays a Parta SCORM export end to end against a mock SCORM 2004 LMS
 ```
@@ -35,13 +36,25 @@ tools/
   - **Gold:** final polish, plus LMS packaging if it's needed.
   Record each sprint's scope and status in the project README. Fold stages together when the project doesn't need all four (for example, apply each round of alpha feedback and re-verify, with no separate beta), and record that in the README.
 - **Activity locks only in gold:** in prototype, alpha and beta builds, gated navigation is off so reviewers can move freely. Set one constant at the top of the course script (`BUILD_STAGE`), show a footer note such as "Alpha review build: activity locks are off.", and support `?locks=on` to test the gates early. Set `BUILD_STAGE="gold"` for the gold review and every LMS export.
+- **Work from a backlog (SAM, with a little agile):** the sprints above follow the Successive Approximation Model. Borrow only what helps a small team: a backlog, a definition of done and a sprint review. Skip stand-ups, story points, velocity and fixed-length sprints. Size each sprint by what's worth reviewing, not by the calendar.
+  - **Backlog:** keep a "Backlog" section in the project README with three lists: **Next** (ordered, top item first), **Later**, and **Parked** (dropped or on hold, with the reason). Each item is a short outcome, not a task list.
+  - **Definition of done:** a sprint is done only when it passes the self-review below and is published for the user to test.
+  - **Sprint review:** end every sprint by giving the user what was built, what the self-review found, and the top of the updated backlog. Then ask for feedback before starting the next item. Re-order the backlog from that feedback.
+  - **Stakeholders:** clients and SMEs don't review every sprint. Collect their questions in the README's open items and bring them in at alpha, beta or gold.
 - **Self-review every sprint:** before you publish a sprint, review the build against this file and `standards/learning-interactives.md` (see "Self-review" under Verify), fix what it finds, and re-check. Then publish and ask for the user's feedback.
 - After each build, publish the course as a **private artifact page** so the user can test it quickly. Keep the same artifact across revisions, and record its link in the project README.
 - Check the layout at 1366×768, 1920×1080 and 2560×1440. Learners take courses on laptops and desktop computers, not phones, so don't test or optimize for phone widths unless the user asks.
-- **Two phases in Parta.** Use whatever is easiest and cheapest while the course is still changing. Package for the LMS only when the client is ready for final production and export.
-  - **Development and iteration (default):** upload the plain HTML and embed it by link with `completion:"none"`. Don't zip, don't export SCORM, and don't run the mock-LMS test. Most review happens on the private artifact page anyway.
+- **Build fully in HTML; no native Parta builds.** Courses are single-file HTML eCourses. Don't rebuild a course with native Parta blocks: native blocks can't match the HTML's look and behavior, and every Parta tool call counts against the company's monthly MCP limit (500 calls).
+- **Keep Parta calls to a minimum.** Review happens on the private artifact page through prototype, alpha and beta. Don't touch Parta during those sprints. Plan each Parta step before you make the calls, and don't use exports or previews to probe.
+- **Two phases in Parta.** Package for the LMS only when the client is ready for final production and export.
+  - **Gold review:** send the gold HTML to Parta for the first time, uploaded as plain HTML and embedded by link with `completion:"none"`. Don't zip, don't export SCORM, and don't run the mock-LMS test.
+- **Ask before any Parta step:** when a build reaches gold review, or is ready for the LMS, ask the user: "Push it to Parta for you, or send you the file to upload by hand?"
+  - **Push:** follow the steps below.
+  - **Manual:** send the file with SendUserFile. At gold review that's `index.html`, renamed after the course (for example `trust-account-opening-gold.html`). For the LMS it's a zip that holds only `index.html`. Point the user to [`standards/parta-manual-upload.md`](standards/parta-manual-upload.md).
+  - If a Parta call fails on the monthly limit, stop calling Parta and switch to the manual path.
+  - Afterwards, record the project link and the file names in the project README.
   - **Final production (only when the user says it's ready for the LMS):** switch to the zip embed, export SCORM and run the mock-LMS test, as described under "LMS completion" below.
-- **Sending to Parta for development (HTML kept as is):**
+- **Sending to Parta at gold review (HTML kept as is):**
   1. Create a COURSE project (named "<Course> (HTML version)") in the client's company.
   2. Assign a branding with no Parta navigation or padding (for HawaiiUSA: "Blank for HTML Creations"), because the HTML has its own header and navigation. Move the project to the In-Progress folder.
   3. Upload the HTML to the project library (S3 multipart: `create_s3_upload` with the exact byte size, PUT the part, then `complete_s3_upload` with its ETag).
@@ -149,6 +162,7 @@ Reference build: `projects/hawaiiusa-certification-of-trust/courses/cot-ecourse/
 - **Referrals:** use the client's exact referral wording (for HawaiiUSA loans: "a qualified NMLS loan officer").
 - **Learn more:** end with a resources list (title, source, time estimate) when the client supplies links. External links open in a new tab through `openExternal` (works inside Parta's sandbox), with the address shown as a fallback.
 - **Finish:** the last page has a "One last step" callout telling learners to select **Finish course** to record completion. Finish checks that every gated activity is done (if not, it sends the learner to the first open one), then confirms in the footer status. The LMS calls in `finishCourse()` are harmless outside a SCORM player, so keep them in every build.
+- **Aligned pages:** every page in a course shares one content column (the same width and left and right edges). Text, cards and activities line up to that column; formats can vary by page, but don't mix narrow and wide pages or cap text narrower than the content beside it.
 - **Layout:** use a fluid root font size, put the document beside the question at 1200px and wider, and progress is saved in localStorage.
 - **Verify:** never ship the first build. Before publishing:
   - Script a full playthrough with Playwright: every gated page blocks until its activity is done, and every level can be solved with the intended answer.
