@@ -170,7 +170,7 @@ Acceptance checks (technical, UX and visual, pedagogical) all pass. Objectives: 
 **Next**
 
 1. **Client gold review:** collect the client's feedback on the gold build and apply it as one sprint.
-2. **Parta review copy:** re-upload the gold HTML with the "Rose's nephew" fix (manual, see `standards/parta-manual-upload.md`), then delete the old file.
+2. **Parta review copy:** re-upload the gold HTML with the "Rose's nephew" fix and the Learn more link fix (manual, see `standards/parta-manual-upload.md`), then delete the old file.
 3. **LMS package:** once the client says it's ready, zip the course, switch the embed to the zip, export for Cornerstone and run the mock-LMS test.
 
 **Later**
@@ -186,6 +186,7 @@ Acceptance checks (technical, UX and visual, pedagogical) all pass. Objectives: 
 ## Open items
 
 - **Cornerstone test:** done. The client confirmed pass/incomplete reporting works in their SCORM testing (Dec 6).
+- **Gold fix (Dec 12): Learn more links.** On the review page, every link showed "Your system blocked the new tab": the course always used `window.open`, which the artifact viewer refuses. The course now uses `window.open` (through the player window) only inside Parta's player, and lets the plain link open everywhere else. Tested in a browser tab, a sandboxed cross-origin frame (like the review page) and a same-origin frame with pop-ups blocked (like Parta). The v1 course (`cot-ecourse`) keeps the old handler; it only runs inside Parta, where that handler works.
 - **Gold fix (Dec 12): option B in "Who can use the money?"** called Kai "Rose's son", but the case makes him her nephew. It now says "Rose's nephew". It's fixed in the HTML and on the private artifact page. The Parta review copy still has the old text: re-upload at the next Parta step. (The company's Parta MCP limit of 500 calls a month was reached on Dec 12, so no Parta changes can be made until it resets.)
 - **Upload the rebuilt package to Cornerstone:** the v9 export (build `92cf7ccc-0031-4df0-8521-d392e3045005`) has the menu and glossary drawers. Replace the package that was tested.
 
