@@ -165,6 +165,16 @@ Acceptance checks (technical, UX and visual, pedagogical) all pass. Objectives: 
 - [What Is a Legal Trust? Common Purposes, Types, and Structures](https://www.investopedia.com/terms/t/trust.asp) (Investopedia), ~10 min
 - [Living Trusts Explained In Under 3 Minutes](https://youtu.be/UsQzAzysehI?si=qmU6svCCaZOVaZxE) (YouTube), ~3 min
 
+## Version history (gold zips)
+
+Each zip in [`version-history/`](version-history/) holds only that version's `index.html`, ready to upload to Parta.
+
+| Version | Date | What changed | Commit |
+|---|---|---|---|
+| [v01](version-history/trust-account-opening-gold-v01.zip) | Dec 12 | Gold review build (locks on, beta labels removed) | `aa0e3bd` |
+| [v02](version-history/trust-account-opening-gold-v02.zip) | Dec 12 | "Who can use the money?" option B says Kai is Rose's nephew | `b5697e2` |
+| [v03](version-history/trust-account-opening-gold-v03.zip) | Dec 12 | Learn more links open normally outside Parta's player | `8716d0d` |
+
 ## Backlog
 
 **Next**
