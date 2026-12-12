@@ -38,10 +38,12 @@ tools/
 - **Self-review every sprint:** before you publish a sprint, review the build against this file and `standards/learning-interactives.md` (see "Self-review" under Verify), fix what it finds, and re-check. Then publish and ask for the user's feedback.
 - After each build, publish the course as a **private artifact page** so the user can test it quickly. Keep the same artifact across revisions, and record its link in the project README.
 - Check the layout at 1366×768, 1920×1080 and 2560×1440. Learners take courses on laptops and desktop computers, not phones, so don't test or optimize for phone widths unless the user asks.
-- **Two phases in Parta.** Use whatever is easiest and cheapest while the course is still changing. Package for the LMS only when the client is ready for final production and export.
-  - **Development and iteration (default):** upload the plain HTML and embed it by link with `completion:"none"`. Don't zip, don't export SCORM, and don't run the mock-LMS test. Most review happens on the private artifact page anyway.
+- **Build fully in HTML; no native Parta builds.** Courses are single-file HTML eCourses. Don't rebuild a course with native Parta blocks: native blocks can't match the HTML's look and behavior, and every Parta tool call counts against the company's monthly MCP limit (500 calls).
+- **Keep Parta calls to a minimum.** Review happens on the private artifact page through prototype, alpha and beta. Don't touch Parta during those sprints. Plan each Parta step before you make the calls, and don't use exports or previews to probe.
+- **Two phases in Parta.** Package for the LMS only when the client is ready for final production and export.
+  - **Gold review:** send the gold HTML to Parta for the first time, uploaded as plain HTML and embedded by link with `completion:"none"`. Don't zip, don't export SCORM, and don't run the mock-LMS test.
   - **Final production (only when the user says it's ready for the LMS):** switch to the zip embed, export SCORM and run the mock-LMS test, as described under "LMS completion" below.
-- **Sending to Parta for development (HTML kept as is):**
+- **Sending to Parta at gold review (HTML kept as is):**
   1. Create a COURSE project (named "<Course> (HTML version)") in the client's company.
   2. Assign a branding with no Parta navigation or padding (for HawaiiUSA: "Blank for HTML Creations"), because the HTML has its own header and navigation. Move the project to the In-Progress folder.
   3. Upload the HTML to the project library (S3 multipart: `create_s3_upload` with the exact byte size, PUT the part, then `complete_s3_upload` with its ETag).
