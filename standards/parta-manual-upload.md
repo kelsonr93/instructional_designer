@@ -19,9 +19,9 @@ Use this for a revision, such as a fix after gold review.
 2. Open the project's file library and upload the new file.
 3. Copy the new file's link from the library.
 4. Open the only page and select its one block. Then select the embed inside it.
-5. Point the embed at the new file:
-   - **Gold review:** source **Link**, the new file's link, completion **None**.
-   - **LMS:** source **Zip archive**, the new zip, entry file `index.html`, completion **On completion**.
+5. Point the embed at the new file in the **Embedded code** panel:
+   - **Gold review:** **Type** Link, the new file's link, **Completion Tracking** No tracking.
+   - **LMS:** **Type** Archive, the new zip (use **Replace** to swap the file), **Path to HTML** `index.html`, **Completion Tracking** On completion. With No tracking, the course runs but never reports completion to the LMS.
 6. Preview the page. Check that:
    - the course fills the window, with no Parta buttons or white bands around it;
    - the course's own header, Back and Next work.
@@ -42,7 +42,7 @@ The full-screen layout can't be set up in Parta's normal editor (Claude sets it 
 
 ## 4. Package for the LMS (only when the client is ready)
 
-1. Follow section 2 with the zip: embed source **Zip archive**, completion **On completion**.
+1. Follow section 2 with the zip: **Type** Archive, **Path to HTML** `index.html`, **Completion Tracking** On completion.
 2. Export the project as SCORM with the client's LMS settings. For HawaiiUSA (Cornerstone), use:
    - SCORM 2004 3rd Edition;
    - track by course completion;
