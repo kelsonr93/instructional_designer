@@ -872,13 +872,22 @@ function releasePartaBlock(){
 }
 /* External links open through the nearest window allowed to (Parta's sandbox blocks pop-ups). */
 function openExternal(url){ let w=window; for(let n=0;n<10&&w;n++){ try{ const t=w.open(url,"_blank"); if(t){ try{ t.opener=null; }catch(e){} return true; } }catch(e){} let p=null; try{ p=w.parent; }catch(e){} if(!p||p===w) break; w=p; } return false; }
+/* Inside Parta's player the course frame shares an origin with its parent, and pop-ups only open through it.
+   Anywhere else (a browser tab, the review page) the plain link opens on its own. */
+function inPartaFrame(){ try{ return window.parent!==window && !!window.parent.document; }catch(e){ return false; } }
+function linkStatus(a,msg){
+  let st=a.closest("ul").nextElementSibling;
+  if(!st||!st.classList.contains("link-status")){ st=document.createElement("p"); st.className="link-status small"; st.setAttribute("role","status"); a.closest("ul").after(st); }
+  st.textContent=msg;
+}
 document.addEventListener("click",e=>{
   const a=e.target.closest&&e.target.closest('a[target="_blank"]');
   if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey) return;
-  e.preventDefault(); if(openExternal(a.href)) return;
-  let st=a.closest("ul").nextElementSibling;
-  if(!st||!st.classList.contains("link-status")){ st=document.createElement("p"); st.className="link-status small"; st.setAttribute("role","status"); a.closest("ul").after(st); }
-  st.textContent="Your system blocked the new tab. Copy this address into your browser: "+a.href;
+  if(inPartaFrame()){
+    e.preventDefault(); if(openExternal(a.href)) return;
+    linkStatus(a,"Your system blocked the new tab. Copy this address into your browser: "+a.href);
+  }
+  /* Anywhere else, the plain link opens on its own. */
 });
 function finishCourse(){
   const g=document.getElementById("gate");
