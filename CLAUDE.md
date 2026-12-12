@@ -35,6 +35,7 @@ tools/
   - **Gold:** final polish, plus LMS packaging if it's needed.
   Record each sprint's scope and status in the project README. Fold stages together when the project doesn't need all four (for example, apply each round of alpha feedback and re-verify, with no separate beta), and record that in the README.
 - **Activity locks only in gold:** in prototype, alpha and beta builds, gated navigation is off so reviewers can move freely. Set one constant at the top of the course script (`BUILD_STAGE`), show a footer note such as "Alpha review build: activity locks are off.", and support `?locks=on` to test the gates early. Set `BUILD_STAGE="gold"` for the gold review and every LMS export.
+- **Self-review every sprint:** before you publish a sprint, review the build against this file and `standards/learning-interactives.md` (see "Self-review" under Verify), fix what it finds, and re-check. Then publish and ask for the user's feedback.
 - After each build, publish the course as a **private artifact page** so the user can test it quickly. Keep the same artifact across revisions, and record its link in the project README.
 - Check the layout at 1366×768, 1920×1080 and 2560×1440. Learners take courses on laptops and desktop computers, not phones, so don't test or optimize for phone widths unless the user asks.
 - **Two phases in Parta.** Use whatever is easiest and cheapest while the course is still changing. Package for the LMS only when the client is ready for final production and export.
@@ -58,6 +59,17 @@ tools/
 
 ## Design defaults
 
+- **Objectives first, always.** The approved learning objectives drive every decision: what goes in, what gets cut, what each activity practices and what feedback says.
+  - Map every page and activity to the objective it serves, and keep that map in the project README.
+  - Content that serves no objective goes, however interesting or accurate it is.
+  - Check that every objective is taught and then practiced. If an objective has no page or no practice, fix that before adding anything else.
+  - When a request changes scope (for example, moving a skill to a live session), revise the objectives first, then the course.
+- **Lightweight builds that keep their function.** Build the simplest thing that fully does the job.
+  - Use plain HTML, CSS and JavaScript in one file. No frameworks, libraries or build tools unless a feature truly needs one.
+  - Reuse working code (the reference build, earlier sprints) instead of writing new machinery.
+  - No decorative images, fonts, effects or features. Every asset and control earns its weight by helping learners reach an objective.
+  - Prefer one flexible activity type used well over several one-off types.
+  - Never cut function to save weight: accessibility, gating, feedback, saved progress, completion and the LMS calls stay.
 - **As short as possible, as long as necessary.** Learners' time is the cost of every course, so each page, activity and paragraph must earn its place by serving an objective.
   - At intake, estimate the length from the objectives, not from the source material, and say what's out of scope.
   - Cut what doesn't change what learners do on the job: background they won't use, repeated practice, a second page that makes the same point.
@@ -144,6 +156,14 @@ Reference build: `projects/hawaiiusa-certification-of-trust/courses/cot-ecourse/
   - Critique four areas, fixing and re-checking all of them until they pass: visual (no overflow, overlap or clutter), solution, readouts and mechanics (every control works, no console errors, no placeholders).
   - Run an accessibility pass: an axe-core scan of every page (WCAG 2.2 A and AA, plus best practices) with each activity's feedback showing; a contrast check of every section and control edge; and a keyboard pass that confirms every focus stop shows a ring and the skip link reaches the content. Record the results in the project README.
   - Score the course with the rubric in `standards/learning-interactives.md`: no Fail, and an average of Good (2) or better.
+  - **Self-review against the .md files:** read this file, `standards/learning-interactives.md` and the project README (intake decisions, objectives, client feedback), then review the build as a critical reviewer would. Check at least:
+    - **Objectives:** every page and activity maps to an objective, every objective is taught and practiced, and nothing is off-objective or out of scope.
+    - **Length and weight:** anything that could go (as short as possible, as long as necessary), and no code, assets or controls that don't earn their place.
+    - **Questions:** the correct answer's position and length vary, distractors are plausible, no option echoes the scenario's wording, and every option has its own feedback.
+    - **Scenarios:** the 3 C's, show don't tell, all facts given, plain words from characters.
+    - **Writing:** voice, evergreen wording, no repeated points, referral wording.
+    - **Client direction:** every piece of user feedback from earlier sprints is still honored.
+    Fix each finding, re-run the checks above, and record a self-review log (finding and fix) in the project README. Tell the user what the review found when you hand the build over.
   - At final production, also run the mock-LMS test on the exported package.
 
 ## Environment
