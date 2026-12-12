@@ -15,6 +15,7 @@ projects/
     exports/                      downloaded LMS packages (gitignored; rebuild from Parta)
 standards/
   learning-interactives.md        how to plan, build and score practice activities (with rubric)
+  parta-manual-upload.md          how the user uploads a course to Parta by hand (call limit reached, or their choice)
 tools/
   scorm-mock-lms/run.js           plays a Parta SCORM export end to end against a mock SCORM 2004 LMS
 ```
@@ -42,6 +43,11 @@ tools/
 - **Keep Parta calls to a minimum.** Review happens on the private artifact page through prototype, alpha and beta. Don't touch Parta during those sprints. Plan each Parta step before you make the calls, and don't use exports or previews to probe.
 - **Two phases in Parta.** Package for the LMS only when the client is ready for final production and export.
   - **Gold review:** send the gold HTML to Parta for the first time, uploaded as plain HTML and embedded by link with `completion:"none"`. Don't zip, don't export SCORM, and don't run the mock-LMS test.
+- **Ask before any Parta step:** when a build reaches gold review, or is ready for the LMS, ask the user: "Push it to Parta for you, or send you the file to upload by hand?"
+  - **Push:** follow the steps below.
+  - **Manual:** send the file with SendUserFile. At gold review that's `index.html`, renamed after the course (for example `trust-account-opening-gold.html`). For the LMS it's a zip that holds only `index.html`. Point the user to [`standards/parta-manual-upload.md`](standards/parta-manual-upload.md).
+  - If a Parta call fails on the monthly limit, stop calling Parta and switch to the manual path.
+  - Afterwards, record the project link and the file names in the project README.
   - **Final production (only when the user says it's ready for the LMS):** switch to the zip embed, export SCORM and run the mock-LMS test, as described under "LMS completion" below.
 - **Sending to Parta at gold review (HTML kept as is):**
   1. Create a COURSE project (named "<Course> (HTML version)") in the client's company.
