@@ -7,7 +7,7 @@ Each project gets its own folder. A project can contain several courses.
 ```
 projects/
   <client>-<project-name>/        e.g. hawaiiusa-certification-of-trust
-    README.md                     project brief: goal, audience, intake decisions, course list with test links, open items
+    README.md                     project brief: goal, audience, intake decisions, course list with test links, backlog, open items
     source/                       the client's source material (learning plans, SME docs)
     job-aids/                     follow-through materials learners keep (templates, checklists), when a course has them
     courses/
@@ -36,6 +36,11 @@ tools/
   - **Gold:** final polish, plus LMS packaging if it's needed.
   Record each sprint's scope and status in the project README. Fold stages together when the project doesn't need all four (for example, apply each round of alpha feedback and re-verify, with no separate beta), and record that in the README.
 - **Activity locks only in gold:** in prototype, alpha and beta builds, gated navigation is off so reviewers can move freely. Set one constant at the top of the course script (`BUILD_STAGE`), show a footer note such as "Alpha review build: activity locks are off.", and support `?locks=on` to test the gates early. Set `BUILD_STAGE="gold"` for the gold review and every LMS export.
+- **Work from a backlog (SAM, with a little agile):** the sprints above follow the Successive Approximation Model. Borrow only what helps a small team: a backlog, a definition of done and a sprint review. Skip stand-ups, story points, velocity and fixed-length sprints. Size each sprint by what's worth reviewing, not by the calendar.
+  - **Backlog:** keep a "Backlog" section in the project README with three lists: **Next** (ordered, top item first), **Later**, and **Parked** (dropped or on hold, with the reason). Each item is a short outcome, not a task list.
+  - **Definition of done:** a sprint is done only when it passes the self-review below and is published for the user to test.
+  - **Sprint review:** end every sprint by giving the user what was built, what the self-review found, and the top of the updated backlog. Then ask for feedback before starting the next item. Re-order the backlog from that feedback.
+  - **Stakeholders:** clients and SMEs don't review every sprint. Collect their questions in the README's open items and bring them in at alpha, beta or gold.
 - **Self-review every sprint:** before you publish a sprint, review the build against this file and `standards/learning-interactives.md` (see "Self-review" under Verify), fix what it finds, and re-check. Then publish and ask for the user's feedback.
 - After each build, publish the course as a **private artifact page** so the user can test it quickly. Keep the same artifact across revisions, and record its link in the project README.
 - Check the layout at 1366×768, 1920×1080 and 2560×1440. Learners take courses on laptops and desktop computers, not phones, so don't test or optimize for phone widths unless the user asks.

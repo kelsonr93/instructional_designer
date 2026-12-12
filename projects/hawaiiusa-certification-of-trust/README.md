@@ -165,6 +165,24 @@ Acceptance checks (technical, UX and visual, pedagogical) all pass. Objectives: 
 - [What Is a Legal Trust? Common Purposes, Types, and Structures](https://www.investopedia.com/terms/t/trust.asp) (Investopedia), ~10 min
 - [Living Trusts Explained In Under 3 Minutes](https://youtu.be/UsQzAzysehI?si=qmU6svCCaZOVaZxE) (YouTube), ~3 min
 
+## Backlog
+
+**Next**
+
+1. **Client gold review:** collect the client's feedback on the gold build and apply it as one sprint.
+2. **Parta review copy:** re-upload the gold HTML with the "Rose's nephew" fix (manual, see `standards/parta-manual-upload.md`), then delete the old file.
+3. **LMS package:** once the client says it's ready, zip the course, switch the embed to the zip, export for Cornerstone and run the mock-LMS test.
+
+**Later**
+
+- **SME answers:** fold in the answers to the "For SME review" questions below.
+- **Cornerstone:** upload the rebuilt v9 package for the v1 course (see open items).
+- **Follow-through:** set up the job aid, manager check-in and measures (see "Follow-through and measures").
+
+**Parked**
+
+- **Native Parta rebuild:** dropped Dec 12. Native blocks couldn't match the HTML activities (a grid of checkboxes, per-item sort feedback, the animated timeline), and the build used up the company's monthly Parta MCP calls. The test project "Trust Account Opening (native Parta)" is being deleted.
+
 ## Open items
 
 - **Cornerstone test:** done. The client confirmed pass/incomplete reporting works in their SCORM testing (Dec 6).
